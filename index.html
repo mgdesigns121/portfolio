@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites for dog businesses</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="A web designer's portfolio page for dog businesses such as trainers, groomers, dog walkers, sitters and rescues. It shows three website projects as screenshots in browser frames, each marked Live or Concept, with what was built and a link to view the site. Warm golden and white design with paw prints, a services list and a contact section at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and friendly, a local designer talking to local dog people
+   IDEA a dog-show bench: each website is an entry with its own rosette (Live / Concept)
+   PICTURE the three real sites in browser frames, fanned out on a golden field with paw prints
+   COLOUR white ground, golden-retriever gold field, dark coat-brown ink, lead-red accent
+   TYPE Gabarito 800 for headings, Nunito Sans for text
+   LAYOUT laptop: title across the top, fanned screens full width beneath; phone: title, screens stacked tighter, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110d);--ink:light-dark(#241a14,#f6ede4);--soft:light-dark(#6b5a4d,#c8b8aa);--gold:light-dark(#e9a83c,#b9791d);--goldp:light-dark(#fbe7bf,#3a2a17);--red:light-dark(#c4361f,#ff7a5c);--card:light-dark(#fff,#221912);--line:light-dark(#ecdfd2,#3a2d23);--live:light-dark(#1f7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+h3{font-size:24px;font-weight:800}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Gabarito,sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px;flex:none}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;color:var(--soft)}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p.lead{font-size:19px;color:var(--soft);margin:0 0 22px;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.who li{padding:6px 14px;border-radius:999px;background:var(--goldp);font-weight:600;font-size:15px}
+.stage{position:relative;margin-top:clamp(28px,4vw,48px);background:var(--gold);border-radius:28px 28px 0 0;padding:clamp(28px,5vw,64px) clamp(12px,4vw,48px) 0;overflow:hidden;min-height:clamp(260px,40vw,470px)}
+.stage svg.paws{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.fan{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:end;max-width:1100px;margin:0 auto}
+.frame{background:var(--card);border-radius:14px 14px 0 0;box-shadow:0 -2px 0 rgba(0,0,0,.08),0 18px 40px rgba(60,30,0,.28);overflow:hidden;transform-origin:bottom center}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:light-dark(#f3ebe2,#2c2119)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:light-dark(#d9c6b4,#5a4636);flex:none}
+.frame .bar span{margin-left:8px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%}
+.fan .frame:nth-child(1){transform:rotate(-4deg) translateY(18px)}
+.fan .frame:nth-child(2){transform:translateY(-14px);z-index:1}
+.fan .frame:nth-child(3){transform:rotate(4deg) translateY(18px)}
+.strip{background:var(--ink);color:var(--bg);padding-block:18px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-weight:700}
+.strip span{display:flex;align-items:center;gap:10px}
+.strip b{color:var(--gold);font-family:Gabarito,sans-serif;font-size:22px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:32px}
+.head p{margin:0;color:var(--soft);max-width:30em}
+.work{display:grid;gap:clamp(28px,4vw,48px)}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.proj:nth-child(even) .shot{order:2}
+.shot{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,0,.16);border:1px solid var(--line)}
+.shot img{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:12px}
+.tag.live{background:color-mix(in srgb,var(--live) 14%,transparent);color:var(--live)}
+.tag.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 var(--live);animation:pulse 2s infinite}
+.tag.concept{background:var(--goldp);color:var(--ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.proj .kind{color:var(--soft);font-weight:600;margin:6px 0 12px}
+.proj p{margin:0 0 14px}
+.did{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.did li{display:flex;gap:10px;align-items:flex-start}
+.did li svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--red)}
+.gets{background:var(--goldp)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g{background:var(--card);border-radius:20px;padding:24px}
+.g svg{width:40px;height:40px;color:var(--red);margin-bottom:12px}
+.g h3{font-size:21px;margin-bottom:6px}
+.g p{margin:0;color:var(--soft);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{border-top:4px solid var(--gold);padding-top:16px}
+.steps b{display:block;font-family:Gabarito,sans-serif;font-size:21px;margin-bottom:4px}
+.steps p{margin:0;color:var(--soft)}
+.cta{background:var(--ink);color:var(--bg)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cta p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));margin:14px 0 0}
+.contact{background:color-mix(in srgb,var(--bg) 8%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));border-radius:20px;padding:24px;display:grid;gap:14px}
+.contact .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.contact .row span{color:color-mix(in srgb,var(--bg) 70%,var(--ink));font-size:15px}
+.contact .row b{font-size:18px;overflow-wrap:anywhere}
+.contact .btn{background:var(--gold);border-color:var(--gold);color:#241a14;justify-content:center}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero .top,.proj,.cta .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}.grid,.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.grid,.steps{grid-template-columns:minmax(0,1fr)}.fan{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.frame .bar{padding:6px 8px}.frame .bar span{display:none}.stage{border-radius:18px 18px 0 0}}
+@media(prefers-reduced-motion:reduce){.tag.live::before{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="8"/><ellipse cx="9" cy="16" rx="4" ry="5.5" transform="rotate(-20 9 16)"/><ellipse cx="16.5" cy="9" rx="4" ry="5.5"/><ellipse cx="23.5" cy="9" rx="4" ry="5.5"/><ellipse cx="31" cy="16" rx="4" ry="5.5" transform="rotate(20 31 16)"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--gold)"/><use href="#paw" x="8" y="8" width="24" height="24" fill="var(--ink)"/></svg>Magdalena Zajac</a>
+    <div class="links"><a href="#work">My work</a><a href="#what">What you get</a><a href="#how">How it works</a></div>
+    <a class="btn small" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Lovely websites for people who work with dogs</h1>
+      </div>
+      <div>
+        <p class="lead">Hi, I'm Magdalena. I design and build websites for local dog businesses. Simple to use, great on a phone, and made so new clients can find you, trust you and book you.</p>
+        <div class="acts"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Have a chat</a></div>
+      </div>
+    </div>
+    <ul class="who" aria-label="Who I work with">
+      <li>Dog trainers</li><li>Groomers</li><li>Dog walkers</li><li>Dog sitters</li><li>Doggy daycare</li><li>Boarding</li><li>Rescues and charities</li>
+    </ul>
+  </div>
+  <div class="stage">
+    <svg class="paws" id="paws" aria-hidden="true"></svg>
+    <div class="fan" id="fan"></div>
+  </div>
+</header>
+
+<div class="strip band" style="padding-block:18px">
+  <div class="wrap">
+    <span><b>2</b> sites live for real dog businesses</span>
+    <span><b>1</b> concept with working online booking</span>
+    <span><b>100%</b> dog-focused</span>
+  </div>
+</div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Recent work</h2>
+      <p>Two are up and running for real businesses in Greater Manchester. The third is a concept I built to show what a grooming site with online booking can do.</p>
+    </div>
+    <div class="work" id="projects"></div>
+  </div>
+</section>
+
+<section class="band gets" id="what">
+  <div class="wrap">
+    <div class="head">
+      <h2>What you get</h2>
+      <p>Everything a small dog business needs, without the faff.</p>
+    </div>
+    <div class="grid" id="gets"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>No jargon, no hard sell. Just a friendly chat to start.</p></div>
+    <ol class="steps">
+      <li><b>We have a chat</b><p>You tell me about your business, your clients and what you'd like the website to do.</p></li>
+      <li><b>I design and build it</b><p>I send you a first look to try on your phone, and we tweak it together until you love it.</p></li>
+      <li><b>You go live</b><p>Your new site goes online and I show you how everything works. I'm still here if you need help later.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Fancy a site like this for your business?</h2>
+      <p>Drop me a message and tell me a bit about what you do. And if you know a trainer, groomer, walker or sitter who needs a website, I'd be ever so grateful if you passed my details on.</p>
+    </div>
+    <div class="contact">
+      <div class="row"><span>Email</span><b><a href="mailto:maggiemgdesigns@gmail.com">maggiemgdesigns@gmail.com</a></b></div>
+      <div class="row"><span>Phone / WhatsApp</span><b><a href="tel:+447365537514" style="white-space:nowrap">07365 537514</a></b></div>
+      <a class="btn ghost" href="https://wa.me/447365537514" target="_blank" rel="noopener" style="color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,var(--ink));justify-content:center">Message me on WhatsApp</a>
+      <button class="btn" id="copy" type="button">Copy email address</button>
+    </div>
+  </div>
+</section>
+
+<footer>Magdalena Zajac · Websites for trainers, groomers, walkers, sitters and rescues across the UK.</footer>
+
+<script>
+{
+const P=[
+ {name:"Smart Bark Academy",url:"https://www.smartbarkacademy.com",host:"smartbarkacademy.com",img:"img/smartbark.jpg",live:true,
+  kind:"Reactive and aggressive dog training · Bolton",
+  text:"A specialist trainer who takes on the dogs other trainers give up on. The site needed to speak straight to worried owners and get them booking a call.",
+  did:["Warm, honest copy that talks to owners of reactive dogs","Clear services and prices, each with its own booking button","About section so clients get to know the trainer first","Real photos of dogs at the indoor training facility"]},
+ {name:"Greater Manchester Dobermann Rescue",url:"https://gmdobermannrescue.org.uk/",host:"gmdobermannrescue.org.uk",img:"img/gmdr.jpg",live:true,
+  kind:"Registered dog rescue charity · Greater Manchester",
+  text:"A breed-specialist rescue that needed a site as strong as its mission, with clear routes for adopters, fosterers, donors and volunteers.",
+  did:["Bold black and gold design to match the breed","Separate paths to adopt, foster, surrender, donate and volunteer","Charity details and Gift Aid shown up front to build trust","Founder story and the rescue, rehab, rehome approach"]},
+ {name:"Suds & Pups",url:"https://claude.ai/artifact/KqV2RouEwFUCipR8mbUDzu",host:"Suds & Pups · concept",img:"img/suds.jpg",live:false,
+  kind:"Mobile dog grooming · concept project",
+  text:"A made-up mobile groomer I designed to show what a grooming site can be: playful, friendly and with booking built right in.",
+  did:["Working online booking: pick a service, date and time","Soft, cheerful colours that suit a grooming brand","Packages and prices laid out clearly","Designed phone-first, as most clients book on the go"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tick='<svg aria-hidden="true"><use href="#tick"/></svg>';
+document.getElementById('fan').innerHTML=P.map(p=>`<a class="frame" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}"><div class="bar"><i></i><i></i><i></i><span>${esc(p.host)}</span></div><img src="${esc(p.img)}" alt="${esc(p.name)} homepage"></a>`).join('');
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj"><a class="shot" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="Homepage of ${esc(p.name)}" loading="lazy"></a><div><span class="tag ${p.live?'live':'concept'}">${p.live?'Live':'Concept project'}</span><h3>${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div><p>${esc(p.text)}</p><ul class="did">${p.did.map(d=>`<li>${tick}<span>${esc(d)}</span></li>`).join('')}</ul><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">View the site →</a></div></article>`).join('');
+const G=[
+ ["Looks great on a phone","Most of your clients will find you on their mobile, so that's where I start.",'<rect x="12" y="3" width="16" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="31" r="2" fill="currentColor"/>'],
+ ["Easy booking and enquiries","Book-a-call buttons, enquiry forms or full online booking, whatever suits you.",'<rect x="5" y="8" width="30" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 16h30M13 4v8M27 4v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'],
+ ["Found on Google locally","Set up so people searching for a groomer or trainer near them can find you.",'<circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 25l10 10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'],
+ ["Clear services and prices","No guessing: people see what you offer and what it costs before they get in touch.",'<path d="M6 20l14-14h13v13L19 33z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="13" r="2.5" fill="currentColor"/>'],
+ ["Your story, your dogs","Real photos and words that sound like you, so clients trust you before you meet.",'<use href="#paw" x="2" y="2" width="36" height="36" fill="currentColor"/>'],
+ ["Friendly help after launch","Need a price changed or a new photo added? Just message me.",'<path d="M6 9h28v18H16l-8 7v-7H6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>']
+];
+document.getElementById('gets').innerHTML=G.map(g=>`<div class="g"><svg viewBox="0 0 40 40" aria-hidden="true">${g[2]}</svg><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+const sv=document.getElementById('paws');
+const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;let s=7,o='';const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let y=10;y<H;y+=70)for(let x=(y/70%2)*40;x<W;x+=95){const z=26+r()*14;o+=`<use href="#paw" x="${x+r()*20}" y="${y+r()*16}" width="${z}" height="${z}" fill="#fff" transform="rotate(${(r()*60-30).toFixed(0)} ${x+z/2} ${y+z/2})"/>`}
+ sv.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(sv);
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('maggiemgdesigns@gmail.com');b.textContent='Copied!'}catch(_){b.textContent='maggiemgdesigns@gmail.com'}setTimeout(()=>b.textContent='Copy email address',2200)});
+}
+</script>
+</body>
+</html>
