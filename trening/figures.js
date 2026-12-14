@@ -104,7 +104,8 @@ function propSvg(pr, J) {
 }
 
 function figureInner(ex, k) {
-  const F = FIG[ex]; if (!F) return '';
+  const F = FIG[ex];
+  if (!F) return `<line x1="0" y1="${G + 4}" x2="200" y2="${G + 4}" class="floor"/><g transform="translate(100,78)"><rect x="-34" y="-5" width="68" height="10" class="hub"/><rect x="-50" y="-22" width="14" height="44" rx="4" class="wt"/><rect x="36" y="-22" width="14" height="44" rx="4" class="wt"/></g><text x="100" y="128" fill="#9aa3ae" font-size="14" text-anchor="middle" font-family="system-ui">własne ćwiczenie</text>`;
   const J = solve(lerpPose(F.A, F.B, k), F.anchor);
   const back = F.front ? 'limb' : 'limb2';
   let s = `<line x1="0" y1="${G + 4}" x2="200" y2="${G + 4}" class="floor"/>`;
@@ -144,3 +145,22 @@ function animateFigures(root) {
   };
   figRAF = requestAnimationFrame(loop);
 }
+
+Object.assign(FIG, {
+  back_squat: { A: { t: -86, th: 92, sh: 92, ua: 140, fa: -30 }, B: { t: -52, th: 8, sh: 110, ua: 170, fa: 0 }, props: [{ t: 'plate', at: 'sh', dx: -9, dy: -1, r: 13 }] },
+  bench_press: { anchor: 'none', A: { hip: [80, 112], t: 180, th: 0, sh: 90, ua: 40, fa: -80 }, B: { hip: [80, 112], t: 180, th: 0, sh: 90, ua: -80, fa: -90 },
+    props: [{ t: 'raw', s: BENCH(10, 95, 117) }, { t: 'plate', at: 'ha', r: 13 }] },
+  barbell_rdl: { A: { t: -90, th: 90, sh: 90, ua: 92, fa: 90 }, B: { t: -15, th: 75, sh: 95, ua: 90, fa: 90 }, props: [{ t: 'plate', at: 'ha', r: 13 }] },
+  leg_extension: { anchor: 'none', A: { hip: [80, 108], t: -95, th: 0, sh: 95, ua: 110, fa: 30 }, B: { hip: [80, 108], t: -95, th: 0, sh: 5, ua: 110, fa: 30 },
+    props: [{ t: 'raw', s: SEAT(80, 110, 44) + '<rect x="62" y="50" width="8" height="58" rx="3" class="eq"/>' }, { t: 'pad', at: 'an', dy: -6, r: 6 }] },
+  leg_curl: { anchor: 'none', A: { hip: [80, 108], t: -95, th: 0, sh: 5, ua: 110, fa: 30 }, B: { hip: [80, 108], t: -95, th: 0, sh: 120, ua: 110, fa: 30 },
+    props: [{ t: 'raw', s: SEAT(80, 110, 44) + '<rect x="62" y="50" width="8" height="58" rx="3" class="eq"/>' }, { t: 'pad', at: 'an', dx: -4, dy: 6, r: 6 }, { t: 'pad', at: 'kn', dx: -12, dy: -9, r: 6 }] },
+  lateral_raise: { anchor: 'none', front: true, A: { hip: [100, 76], t: -90, th: 86, sh: 90, f: 0, th2: 94, sh2: 90, f2: 180, ua: 95, fa: 88, ua2: 85, fa2: 92 },
+    B: { hip: [100, 76], t: -90, th: 86, sh: 90, f: 0, th2: 94, sh2: 90, f2: 180, ua: 0, fa: -5, ua2: 180, fa2: 185 }, props: [{ t: 'db', at: 'ha', ang: 90 }, { t: 'db', at: 'ha2', ang: 90 }] },
+  calf_raise: { anchor: 'none', A: { hip: [100, 76], t: -90, th: 90, sh: 90, f: 0, ua: 92, fa: 90 }, B: { hip: [100, 69], t: -90, th: 90, sh: 90, f: 35, ua: 92, fa: 90 },
+    props: [{ t: 'db', at: 'ha' }] },
+  glute_bridge: { anchor: 'none', A: { hip: [80, 136], t: 180, th: -40, sh: 80, ua: 10, fa: 0 }, B: { hip: [84, 116], t: 152, th: -10, sh: 95, ua: 30, fa: 0 }, props: [] },
+  cable_kickback: { A: { t: -70, th: 90, sh: 90, ua: 15, fa: 0, th2: 95, sh2: 95 }, B: { t: -70, th: 90, sh: 90, ua: 15, fa: 0, th2: 150, sh2: 155 },
+    props: [{ t: 'raw', s: '<line x1="150" y1="20" x2="150" y2="146" class="eqB"/>' }, { t: 'cable', from: [150, 140], at: 'an2' }] },
+  crunch: { anchor: 'none', A: { hip: [90, 140], t: 180, th: -50, sh: 75, ua: -40, fa: 170 }, B: { hip: [90, 140], t: -150, th: -50, sh: 75, ua: -10, fa: -160 }, props: [] }
+});

@@ -18,6 +18,13 @@ const cur = users.some(u => u.id === localStorage.getItem('tr_cur')) ? localStor
 const K = k => cur === 'u1' ? 'tr_' + k : `tr_${cur}_${k}`;
 let sessions = store.get(K('sessions'), []);
 let draft = store.get(K('draft'), null);
+// Własne ćwiczenia i własny plan (każda osoba osobno)
+let customEx = store.get(K('customEx'), {});
+Object.assign(EXERCISES, customEx);
+let PLAN = store.get(K('plan'), null) || TRAINER_PLAN;
+const ownPlan = () => !!localStorage.getItem(K('plan'));
+if (draft && !PLAN.some(d => d.id === draft.day)) draft = null;
+const dayLabel = s => { const d = PLAN.find(x => x.id === s.day); return d ? `${d.name}${d.title ? ': ' + d.title : ''}` : (s.dayName || 'Trening'); };
 let links = store.get('tr_links', {});
 const saveSessions = () => store.set(K('sessions'), sessions);
 const saveDraft = () => store.set(K('draft'), draft);
@@ -145,7 +152,8 @@ function setHead(title, back) {
 
 function nextDayId() {
   const last = [...sessions].sort((a, b) => b.date - a.date)[0];
-  if (!last) return 'd1';
+  if (!last) return PLAN[0]?.id;
+  if (!PLAN.length) return null;
   const i = PLAN.findIndex(d => d.id === last.day);
   return PLAN[(i + 1) % PLAN.length].id;
 }
@@ -166,6 +174,7 @@ function viewHome() {
     const d = PLAN.find(x => x.id === draft.day);
     html += `<a class="card day" href="#/day/${d.id}" style="border-color:var(--acc)"><span class="tag">W TRAKCIE</span><h2>${d.name}: ${d.title}</h2><p class="muted small" style="margin:6px 0 0">Kontynuuj rozpoczęty trening</p></a>`;
   }
+  if (!PLAN.length) html += '<div class="empty">📋<br>Twój plan jest pusty – dodaj dni i ćwiczenia.</div>';
   for (const d of PLAN) {
     const last = sessions.filter(s => s.day === d.id).sort((a, b) => b.date - a.date)[0];
     html += `<a class="card day" href="#/day/${d.id}">${d.id === nxt && !draft ? '<span class="tag">NASTĘPNY</span>' : ''}
@@ -173,6 +182,7 @@ function viewHome() {
       <ol>${d.items.map(i => `<li>${esc(EXERCISES[i.ex].name)} – ${i.sets}×${i.min === i.max ? i.max : i.min + '–' + i.max}${EXERCISES[i.ex].time ? ' s' : ''}</li>`).join('')}</ol>
       <p class="muted small" style="margin:8px 0 0">${last ? 'Ostatnio: ' + dateStr(last.date) : 'Jeszcze nie robiony'}</p></a>`;
   }
+  html += `<a class="btn wide" href="#/plan" style="margin-top:4px">📋 ${ownPlan() ? 'Edytuj mój plan' : 'Plan od trenera · wpisz własny plan'}</a>`;
   app.innerHTML = html;
 }
 
@@ -259,7 +269,8 @@ function viewDay(dayId) {
     const total = draft.items.reduce((a, x) => a + x.sets.length, 0);
     if (done < total && !confirm(`Odhaczone ${done} z ${total} serii. Zapisać mimo to?`)) return;
     const before = countPRs();
-    const s = { id: Date.now(), day: draft.day, date: Date.now(), minutes: Math.round((Date.now() - draft.start) / 60000), items: draft.items.map(x => ({ ...x, sets: x.sets.filter(y => y.done) })) };
+    const dd = PLAN.find(x => x.id === draft.day);
+    const s = { id: Date.now(), day: draft.day, dayName: `${dd.name}${dd.title ? ': ' + dd.title : ''}`, date: Date.now(), minutes: Math.round((Date.now() - draft.start) / 60000), items: draft.items.map(x => ({ ...x, sets: x.sets.filter(y => y.done) })) };
     sessions.push(s); saveSessions(); draft = null; saveDraft();
     $('#timer').hidden = true; clearInterval(timerInt);
     const newPr = countPRs() - before;
@@ -295,10 +306,10 @@ async function viewExercise(ex) {
     <p class="muted small" style="margin:6px 0 0">YouTube i linki wymagają internetu. Film dodany z telefonu działa offline.</p>
     <div class="row" style="margin-top:10px"><input class="txt" id="lnk" placeholder="Wklej własny link do filmu" value="${esc(links[ex] || '')}"><button class="btn" id="lsave">Zapisz</button></div>
   </div>
-  <div class="card sec"><h3>Ustawienie</h3><ol>${E.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="card sec"><h3>Wykonanie</h3><ol>${E.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="card sec"><h3 style="color:var(--bad)">Najczęstsze błędy</h3><ul>${E.errors.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  <div class="card sec"><h3 style="color:var(--warn)">Wskazówka</h3><p style="margin:0">${esc(E.tip)}</p>
+  ${E.setup?.length ? `<div class="card sec"><h3>Ustawienie</h3><ol>${E.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+  ${E.steps?.length ? `<div class="card sec"><h3>Wykonanie</h3><ol>${E.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+  ${E.errors?.length ? `<div class="card sec"><h3 style="color:var(--bad)">Najczęstsze błędy</h3><ul>${E.errors.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  <div class="card sec"><h3 style="color:var(--warn)">Wskazówka</h3><p style="margin:0">${esc(E.tip || 'Dodaj film z telefonu albo link, żeby mieć instrukcję pod ręką.')}</p>
   ${!E.time ? `<p class="muted small" style="margin:8px 0 0">Skok ciężaru: ${fmt(E.inc)} kg${E.db ? ' (na hantlę)' : ''}. Tempo: ok. 2 s w dół, kontrolowanie w górę.</p>` : ''}</div>
   <div class="card"><h3 style="font-size:16px;margin-bottom:8px">Twój progres</h3>${chartFor(ex)}</div>`;
   animateFigures(app);
@@ -374,7 +385,7 @@ function viewProgress(sel) {
   app.innerHTML = `<div class="card"><select id="sel">${used.map(ex => `<option value="${ex}" ${ex === sel ? 'selected' : ''}>${esc(EXERCISES[ex].name)}</option>`).join('')}</select>
     <div style="margin-top:12px">${chartFor(sel)}</div></div>
     <h2 style="font-size:17px;margin:18px 0 10px">Historia treningów</h2>
-    ${sorted.map(s => { const d = PLAN.find(x => x.id === s.day); return `<div class="card row"><div class="grow"><b>${d.name}: ${d.title}</b><div class="muted small">${new Date(s.date).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long' })}${s.minutes ? ' · ' + s.minutes + ' min' : ''} · objętość ${Math.round(vol(s)).toLocaleString('pl-PL')} kg</div></div><button class="link" data-del="${s.id}" style="color:var(--soft)">Usuń</button></div>`; }).join('')}`;
+    ${sorted.map(s => { return `<div class="card row"><div class="grow"><b>${esc(dayLabel(s))}</b><div class="muted small">${new Date(s.date).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long' })}${s.minutes ? ' · ' + s.minutes + ' min' : ''} · objętość ${Math.round(vol(s)).toLocaleString('pl-PL')} kg</div></div><button class="link" data-del="${s.id}" style="color:var(--soft)">Usuń</button></div>`; }).join('')}`;
   $('#sel').onchange = e => viewProgress(e.target.value);
   app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Usunąć ten trening z historii?')) { sessions = sessions.filter(s => s.id != b.dataset.del); saveSessions(); viewProgress(sel); } });
 }
@@ -389,6 +400,7 @@ function viewSettings() {
       <li>Nie wyjdzie 2 razy z rzędu → cofnięcie o ok. 10%.</li>
       <li>Lat pull down 4×6 i 3×12 są liczone osobno, ale z jednego wyniku aplikacja wyliczy start do drugiego.</li>
     </ul></div>
+  <a class="btn wide" href="#/plan" style="margin-bottom:12px">📋 Plan treningowy – edytuj / wpisz własny</a>
   <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Kopia zapasowa</h3>
     <p class="muted small" style="margin-top:0">Dane są tylko w tym telefonie. Zrób kopię co jakiś czas (zawiera treningi, profil i pomiary; filmy i zdjęcia zostają tylko w telefonie).</p>
     <div class="row"><button class="btn grow" id="exp">⬇ Eksportuj</button><label class="btn grow">⬆ Importuj<input type="file" accept=".json,application/json" id="imp" hidden></label></div></div>
@@ -396,7 +408,7 @@ function viewSettings() {
     <p class="small muted" style="margin:0">Android (Chrome): menu ⋮ → „Dodaj do ekranu głównego” / „Zainstaluj aplikację”.<br>iPhone (Safari): Udostępnij → „Do ekranu początkowego”.<br>Po pierwszym otwarciu działa bez internetu.</p></div>
   <button class="btn danger wide" id="wipe">Usuń wszystkie dane</button>`;
   $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({ v: 2, sessions, links, profile, meas }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ v: 3, sessions, links, profile, meas, plan: ownPlan() ? PLAN : null, customEx }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `trening-${(profile.name || 'kopia').replace(/[^\p{L}\d]+/gu, '_')}-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
   $('#imp').onchange = async e => {
@@ -404,7 +416,7 @@ function viewSettings() {
       const d = JSON.parse(await e.target.files[0].text());
       if (!Array.isArray(d.sessions)) throw 0;
       if (!confirm(`Zaimportować ${d.sessions.length} treningów? Obecna historia zostanie zastąpiona.`)) return;
-      sessions = d.sessions; links = d.links || {}; profile = d.profile || profile; meas = d.meas || meas; saveSessions(); store.set('tr_links', links); store.set(K('profile'), profile); store.set(K('meas'), meas); toast('Zaimportowano');
+      sessions = d.sessions; links = d.links || {}; profile = d.profile || profile; meas = d.meas || meas; saveSessions(); store.set('tr_links', links); store.set(K('profile'), profile); store.set(K('meas'), meas); if (d.customEx) store.set(K('customEx'), d.customEx); if (d.plan) store.set(K('plan'), d.plan); toast('Zaimportowano'); setTimeout(() => location.reload(), 800);
     } catch { toast('To nie jest plik kopii'); }
   };
   $('#wipe').onclick = () => { if (confirm('Usunąć całą historię? Tego nie da się cofnąć.')) { sessions = []; draft = null; saveSessions(); saveDraft(); toast('Wyczyszczono'); } };
@@ -576,6 +588,98 @@ function switchUser(id) {
   localStorage.setItem('tr_cur', id); location.hash = '#/'; location.reload();
 }
 
+// ---------- Edytor planu ----------
+const savePlan = () => store.set(K('plan'), PLAN);
+const exOptions = sel => {
+  const all = Object.entries(EXERCISES).sort((a, b) => a[1].name.localeCompare(b[1].name, 'pl'));
+  const own = all.filter(([id]) => customEx[id]), lib = all.filter(([id]) => !customEx[id]);
+  const o = ([id, E]) => `<option value="${id}" ${id === sel ? 'selected' : ''}>${esc(E.name)}</option>`;
+  return (own.length ? `<optgroup label="★ Moje ćwiczenia">${own.map(o).join('')}</optgroup>` : '') + `<optgroup label="Biblioteka">${lib.map(o).join('')}</optgroup>`;
+};
+
+function viewPlan() {
+  setHead('Plan treningowy', '#/');
+  if (!ownPlan()) {
+    app.innerHTML = `<div class="card"><h2 style="font-size:19px">Teraz: plan od trenera</h2>
+      <p class="muted">Możesz wpisać własny plan – np. od swojego trenera. Historia treningów i ciężary zostają.</p>
+      <button class="btn pri wide" id="copyPlan">✏️ Edytuj, zaczynając od planu trenera</button><div style="height:8px"></div>
+      <button class="btn wide" id="emptyPlan">📄 Zacznij od pustego planu</button></div>
+      <div class="card small muted">W planie wybierasz ćwiczenia z biblioteki (${Object.keys(EXERCISES).length} ćwiczeń z ilustracjami i instrukcją) albo dopisujesz własne. Dla każdego ustawiasz liczbę serii i powtórzeń.</div>`;
+    $('#copyPlan').onclick = () => { PLAN = JSON.parse(JSON.stringify(TRAINER_PLAN)); savePlan(); viewPlan(); };
+    $('#emptyPlan').onclick = () => { PLAN = [{ id: 'c' + Date.now(), name: 'Dzień 1', title: '', items: [] }]; savePlan(); viewPlan(); };
+    return;
+  }
+  app.innerHTML = `<p class="muted small" style="margin-top:0">Zmiany zapisują się od razu.</p>` + PLAN.map((d, di) => `<section class="card pday" data-d="${di}">
+    <div class="row"><input class="txt" data-f="name" value="${esc(d.name)}" placeholder="Nazwa, np. Dzień 1" style="font-weight:800">
+      <button class="iconb" data-dmove="-1" ${di ? '' : 'disabled'}>↑</button><button class="iconb" data-dmove="1" ${di < PLAN.length - 1 ? '' : 'disabled'}>↓</button><button class="iconb del" data-ddel>✕</button></div>
+    <input class="txt" data-f="title" value="${esc(d.title || '')}" placeholder="Opis, np. Dół – pośladki" style="margin-top:6px">
+    ${d.items.map((it, ii) => { const E = EXERCISES[it.ex] || {}; return `<div class="pitem" data-i="${ii}">
+      <div class="row"><span class="thumb sm">${figureSvg(it.ex, 1)}</span><select data-k="ex" class="grow">${exOptions(it.ex)}</select></div>
+      <div class="pnums"><label>Serie<input class="txt" inputmode="numeric" data-k="sets" value="${it.sets}"></label>
+        <label>${E.time ? 'Sekundy od' : 'Powt. od'}<input class="txt" inputmode="numeric" data-k="min" value="${it.min}"></label>
+        <label>do<input class="txt" inputmode="numeric" data-k="max" value="${it.max}"></label></div>
+      <div class="row" style="margin-top:6px"><input class="txt grow" data-k="note" value="${esc(it.note || '')}" placeholder="Uwaga, np. na nogę, pauza 1 s">
+        <button class="iconb" data-move="-1" ${ii ? '' : 'disabled'}>↑</button><button class="iconb" data-move="1" ${ii < d.items.length - 1 ? '' : 'disabled'}>↓</button><button class="iconb del" data-del>✕</button></div>
+    </div>`; }).join('')}
+    <button class="btn wide" data-add style="margin-top:10px">＋ Dodaj ćwiczenie</button>
+  </section>`).join('') + `
+  <button class="btn pri wide" id="addDay">＋ Dodaj dzień treningowy</button><div style="height:8px"></div>
+  <a class="btn wide" href="#/newex">★ Dopisz własne ćwiczenie (spoza listy)</a>
+  ${Object.keys(customEx).length ? `<div class="card" style="margin-top:12px"><b>★ Moje ćwiczenia</b>${Object.entries(customEx).map(([id, E]) => `<div class="row person"><span class="grow">${esc(E.name)}</span><a class="link" href="#/newex/${id}">Edytuj</a></div>`).join('')}</div>` : ''}
+  <div style="height:16px"></div><button class="btn danger wide" id="resetPlan">↺ Wróć do planu od trenera</button>`;
+
+  app.querySelectorAll('.pday').forEach(sec => {
+    const d = PLAN[+sec.dataset.d];
+    sec.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => { d[inp.dataset.f] = inp.value; savePlan(); });
+    sec.querySelectorAll('.pitem').forEach(row => {
+      const it = d.items[+row.dataset.i];
+      row.querySelectorAll('[data-k]').forEach(el => el[el.tagName === 'SELECT' ? 'onchange' : 'oninput'] = () => {
+        const k = el.dataset.k;
+        if (k === 'ex' || k === 'note') it[k] = el.value;
+        else { const n = Math.max(1, Math.round(num(el.value) || 0)); if (!num(el.value)) return; it[k] = n; if (k === 'min' && it.max < n) it.max = n; if (k === 'max' && it.min > n) it.min = n; }
+        savePlan(); if (k === 'ex') viewPlan();
+      });
+      row.querySelectorAll('[data-move]').forEach(b => b.onclick = () => { const i = +row.dataset.i, j = i + +b.dataset.move; [d.items[i], d.items[j]] = [d.items[j], d.items[i]]; savePlan(); viewPlan(); });
+      row.querySelector('[data-del]').onclick = () => { d.items.splice(+row.dataset.i, 1); savePlan(); viewPlan(); };
+    });
+    sec.querySelector('[data-add]').onclick = () => { d.items.push({ ex: 'goblet_squat', sets: 3, min: 10, max: 12, note: '' }); savePlan(); viewPlan(); };
+    sec.querySelectorAll('[data-dmove]').forEach(b => b.onclick = () => { const i = +sec.dataset.d, j = i + +b.dataset.dmove; [PLAN[i], PLAN[j]] = [PLAN[j], PLAN[i]]; savePlan(); viewPlan(); });
+    sec.querySelector('[data-ddel]').onclick = () => { if (confirm(`Usunąć „${d.name}” z planu? Historia treningów zostaje.`)) { PLAN.splice(+sec.dataset.d, 1); if (draft?.day === d.id) { draft = null; saveDraft(); } savePlan(); viewPlan(); } };
+  });
+  $('#addDay').onclick = () => { PLAN.push({ id: 'c' + Date.now(), name: `Dzień ${PLAN.length + 1}`, title: '', items: [] }); savePlan(); viewPlan(); };
+  $('#resetPlan').onclick = () => { if (confirm('Wrócić do planu od trenera? Twój własny plan zostanie usunięty (historia treningów zostaje).')) { localStorage.removeItem(K('plan')); PLAN = TRAINER_PLAN; if (draft && !PLAN.some(x => x.id === draft.day)) { draft = null; saveDraft(); } viewPlan(); } };
+}
+
+function viewNewEx(id) {
+  const E = id ? customEx[id] : null;
+  setHead(E ? 'Edytuj ćwiczenie' : 'Własne ćwiczenie', '#/plan');
+  const type = E ? (E.time ? 'time' : E.db ? 'db' : E.bw ? 'bw' : 'kg') : 'kg';
+  app.innerHTML = `<div class="card">
+    <label class="fld">Nazwa ćwiczenia *<input class="txt" id="xn" value="${esc(E?.name || '')}" placeholder="np. Wykroki chodzone"></label>
+    <label class="fld">Mięśnie<input class="txt" id="xm" value="${esc(E?.muscles || '')}" placeholder="np. Pośladki, uda"></label>
+    <div class="row"><label class="fld grow">Rodzaj<select id="xt">${[['kg', 'Sztanga / maszyna (kg)'], ['db', 'Hantle (kg jednej hantli)'], ['bw', 'Masa ciała (+ obciążenie)'], ['time', 'Na czas (sekundy)']].map(([v, l]) => `<option value="${v}" ${v === type ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="fld" style="width:120px">Skok kg<select id="xi">${[1, 2, 2.5, 5, 10].map(v => `<option ${v === (E?.inc ?? 2.5) ? 'selected' : ''}>${String(v).replace('.', ',')}</option>`).join('')}</select></label></div>
+    <label class="fld">Jak wykonać (każdy krok w nowej linii)<textarea class="txt" rows="5" id="xs">${esc((E?.steps || []).join('\n'))}</textarea></label>
+    <label class="fld">Na co uważać (każdy punkt w nowej linii)<textarea class="txt" rows="3" id="xe">${esc((E?.errors || []).join('\n'))}</textarea></label>
+    <label class="fld">Wskazówka<input class="txt" id="xp" value="${esc(E?.tip || '')}"></label>
+    <p class="muted small" style="margin:0">Po zapisaniu możesz dodać do niego film z telefonu (ekran ćwiczenia → „Dodaj film”).</p></div>
+    <button class="btn pri wide" id="xsave">Zapisz ćwiczenie</button>
+    ${E ? '<div style="height:8px"></div><button class="btn danger wide" id="xdel">Usuń ćwiczenie</button>' : ''}`;
+  const lines = v => v.split('\n').map(x => x.trim()).filter(Boolean);
+  $('#xsave').onclick = () => {
+    const name = $('#xn').value.trim(); if (!name) return toast('Wpisz nazwę');
+    const t = $('#xt').value, nid = id || 'x' + Date.now().toString(36);
+    customEx[nid] = { name, en: name, muscles: $('#xm').value.trim() || '—', inc: num($('#xi').value) || 2.5, db: t === 'db', bw: t === 'bw', time: t === 'time', setup: [], steps: lines($('#xs').value), errors: lines($('#xe').value), tip: $('#xp').value.trim(), custom: true };
+    EXERCISES[nid] = customEx[nid]; store.set(K('customEx'), customEx);
+    toast('Zapisano'); location.hash = '#/plan';
+  };
+  if (E) $('#xdel').onclick = () => {
+    if (PLAN.some(d => d.items.some(i => i.ex === id))) return toast('Najpierw usuń je z planu');
+    if (!confirm('Usunąć to ćwiczenie?')) return;
+    delete customEx[id]; store.set(K('customEx'), customEx); location.hash = '#/plan';
+  };
+}
+
 // ---------- Router ----------
 // Ekran nie gaśnie w trakcie treningu (Android/Chrome)
 let wakeLock = null;
@@ -595,6 +699,8 @@ function route() {
   else if (a === 'progress') viewProgress();
   else if (a === 'settings') viewSettings();
   else if (a === 'profile') viewProfile();
+  else if (a === 'plan') viewPlan();
+  else if (a === 'newex') viewNewEx(b);
   else if (a === 'measure') viewMeasure(b);
   else viewHome();
   keepAwake(!!draft);

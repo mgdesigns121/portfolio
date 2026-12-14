@@ -158,7 +158,7 @@ const EXERCISES = {
 };
 
 // sets, min, max (powtórzeń lub sekund), note
-const PLAN = [
+const TRAINER_PLAN = [
   { id: 'd1', name: 'Dzień 1', title: 'Dół – czworogłowe', items: [
     ['smith_squat', 4, 6, 6], ['deadlift', 4, 6, 6], ['reverse_lunge', 4, 6, 6, 'na nogę'], ['leg_press', 4, 6, 6], ['hip_thrust', 4, 6, 6]
   ]},
@@ -172,3 +172,77 @@ const PLAN = [
     ['incline_db_press', 3, 12, 12], ['cable_row', 3, 12, 12], ['seated_db_press', 3, 12, 12], ['lat_pulldown', 3, 12, 12], ['db_curl', 2, 12, 12], ['triceps_ext', 2, 12, 12], ['abduction', 3, 12, 15]
   ]}
 ].map(d => ({ ...d, items: d.items.map(([ex, sets, min, max, note]) => ({ ex, sets, min, max, note })) }));
+
+// Dodatkowa biblioteka ćwiczeń (do własnych planów)
+Object.assign(EXERCISES, {
+  back_squat: {
+    name: 'Przysiad ze sztangą', en: 'Barbell back squat', inc: 5, muscles: 'Czworogłowe, pośladki',
+    setup: ['Gryf na stojakach na wysokości barków.', 'Wejdź pod gryf, połóż go na górnej części pleców (nie na karku).', 'Zdejmij gryf, zrób 2–3 kroki w tył, stopy na szerokość barków, palce lekko na zewnątrz.'],
+    steps: ['Wdech, napnij brzuch.', 'Biodra w tył i w dół jednocześnie, kolana w linii palców.', 'Zejdź co najmniej do równoległego ustawienia ud.', 'Wstań, pchając podłogę całą stopą.'],
+    errors: ['Kolana uciekają do środka.', 'Pięty odrywają się od podłogi.', 'Zaokrąglone plecy na dole.'],
+    tip: 'Ustaw zabezpieczenia w klatce lekko poniżej najniższej pozycji.'
+  },
+  bench_press: {
+    name: 'Wyciskanie sztangi na ławce płaskiej', en: 'Barbell bench press', inc: 2.5, muscles: 'Klatka, triceps, barki',
+    setup: ['Połóż się tak, by oczy były pod gryfem.', 'Łopatki ściągnięte i wciśnięte w ławkę, stopy na podłodze.', 'Chwyt nieco szerzej niż barki.'],
+    steps: ['Zdejmij gryf nad barki.', 'Opuść kontrolowanie do dolnej części klatki, łokcie ok. 45–70° od tułowia.', 'Dotknij lekko klatki i wyciśnij w górę i lekko w stronę głowy.'],
+    errors: ['Odbijanie gryfu od klatki.', 'Odrywanie pośladków od ławki.', 'Łokcie pod 90° do tułowia.'],
+    tip: 'Przy ciężkich seriach poproś o asekurację.'
+  },
+  barbell_rdl: {
+    name: 'Martwy ciąg rumuński ze sztangą', en: 'Barbell romanian deadlift', inc: 5, muscles: 'Dwugłowe uda, pośladki',
+    setup: ['Stań prosto ze sztangą przy udach, chwyt na szerokość barków.', 'Kolana lekko ugięte i takie zostają.'],
+    steps: ['Wypchnij biodra w tył, sztanga sunie po udach.', 'Plecy proste, schodź do mocnego rozciągnięcia tyłu ud.', 'Wróć, wypychając biodra do przodu.'],
+    errors: ['Zaokrąglone plecy.', 'Sztanga odjeżdża od nóg.', 'Zamiana w przysiad.'],
+    tip: 'Liczy się rozciągnięcie z tyłu ud, nie dotknięcie podłogi.'
+  },
+  leg_extension: {
+    name: 'Prostowanie nóg na maszynie', en: 'Leg extension machine', inc: 5, muscles: 'Czworogłowe',
+    setup: ['Oś maszyny na wysokości kolan.', 'Wałek nad kostkami, plecy przy oparciu.'],
+    steps: ['Wyprostuj nogi do końca, na górze ściśnij uda (1 s).', 'Opuść powoli (2–3 s).'],
+    errors: ['Rzucanie ciężarem.', 'Odrywanie pośladków od siedziska.'],
+    tip: 'Trzymaj się uchwytów, żeby nie unosić bioder.'
+  },
+  leg_curl: {
+    name: 'Uginanie nóg na maszynie (siedząc)', en: 'Seated leg curl', inc: 5, muscles: 'Dwugłowe uda',
+    setup: ['Kolana na osi maszyny, wałek nad piętami/za kostkami.', 'Docisk ud ustawiony ciasno.'],
+    steps: ['Ugnij nogi jak najmocniej pod siedzisko.', 'Wracaj powoli do prawie pełnego wyprostu.'],
+    errors: ['Niepełny zakres.', 'Unoszenie bioder.'],
+    tip: 'Lekkie pochylenie tułowia w przód mocniej rozciąga tył ud.'
+  },
+  lateral_raise: {
+    name: 'Unoszenie hantli bokiem', en: 'Dumbbell lateral raise', inc: 1, db: true, muscles: 'Boczne barki',
+    setup: ['Stań prosto, hantle przy udach, łokcie lekko ugięte.'],
+    steps: ['Unieś ręce bokiem do wysokości barków, prowadź łokciami.', 'Opuść powoli (2–3 s).'],
+    errors: ['Bujanie tułowiem.', 'Unoszenie barków do uszu.', 'Za duży ciężar.'],
+    tip: 'Lekki ciężar i pełna kontrola dają tu najwięcej. Ciężar jednej hantli.'
+  },
+  calf_raise: {
+    name: 'Wspięcia na palce', en: 'Standing calf raise', inc: 2, muscles: 'Łydki',
+    setup: ['Stań przodem stóp na podwyższeniu (stopień, talerz) lub na płasko.', 'Hantla w ręce albo maszyna.'],
+    steps: ['Opuść pięty jak najniżej (rozciągnięcie).', 'Wespnij się maksymalnie na palce, zatrzymaj 1 s.', 'Opuszczaj powoli.'],
+    errors: ['Odbijanie się.', 'Zginanie kolan.'],
+    tip: 'Pauza na górze i na dole robi największą różnicę.'
+  },
+  glute_bridge: {
+    name: 'Mostek biodrowy (na podłodze)', en: 'Glute bridge', inc: 5, bw: true, muscles: 'Pośladki',
+    setup: ['Połóż się na plecach, stopy na podłodze blisko pośladków.', 'Opcjonalnie sztanga/talerz na biodrach.'],
+    steps: ['Wypchnij biodra w górę piętami.', 'Na górze ściśnij pośladki (1–2 s), bez wyginania lędźwi.', 'Opuść powoli.'],
+    errors: ['Przeprost w lędźwiach.', 'Pchanie palcami zamiast piętami.'],
+    tip: 'Bez obciążenia wpisz 0 kg.'
+  },
+  cable_kickback: {
+    name: 'Odwodzenie nogi w tył na wyciągu', en: 'Cable glute kickback', inc: 2.5, muscles: 'Pośladki',
+    setup: ['Opaska na kostkę podpięta do dolnego wyciągu.', 'Trzymaj się konstrukcji, tułów lekko pochylony.'],
+    steps: ['Wypchnij nogę w tył siłą pośladka.', 'Na końcu ściśnij pośladek.', 'Wróć powoli.'],
+    errors: ['Wyginanie lędźwi.', 'Bujanie tułowiem.'],
+    tip: 'Powtórzenia na każdą nogę.'
+  },
+  crunch: {
+    name: 'Brzuszki (spięcia)', en: 'Crunch', bw: true, inc: 2.5, muscles: 'Brzuch',
+    setup: ['Leżenie na plecach, kolana ugięte, stopy na podłodze.', 'Ręce skrzyżowane na klatce lub przy skroniach.'],
+    steps: ['Zwiń tułów, odrywając łopatki od podłogi.', 'Wydech na górze, spięcie brzucha.', 'Wróć powoli.'],
+    errors: ['Ciągnięcie głowy rękami.', 'Szarpanie.'],
+    tip: 'Ruch jest krótki – to zwijanie, nie siad.'
+  }
+});
