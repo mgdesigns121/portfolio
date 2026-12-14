@@ -12,11 +12,15 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 };
-let sessions = store.get('tr_sessions', []);
-let draft = store.get('tr_draft', null);
+// Osoby na jednym telefonie: każda ma osobne treningi, profil i pomiary (filmy są wspólne)
+let users = store.get('tr_users', [{ id: 'u1' }]);
+const cur = users.some(u => u.id === localStorage.getItem('tr_cur')) ? localStorage.getItem('tr_cur') : 'u1';
+const K = k => cur === 'u1' ? 'tr_' + k : `tr_${cur}_${k}`;
+let sessions = store.get(K('sessions'), []);
+let draft = store.get(K('draft'), null);
 let links = store.get('tr_links', {});
-const saveSessions = () => store.set('tr_sessions', sessions);
-const saveDraft = () => store.set('tr_draft', draft);
+const saveSessions = () => store.set(K('sessions'), sessions);
+const saveDraft = () => store.set(K('draft'), draft);
 
 // Wideo w IndexedDB (działa offline)
 const idb = new Promise((res, rej) => {
@@ -152,7 +156,8 @@ function viewHome() {
   const weekAgo = Date.now() - 7 * 864e5;
   const thisWeek = sessions.filter(s => s.date > weekAgo).length;
   const prs = countPRs();
-  let html = `<div class="stats">
+  let html = users.length > 1 || profile.name ? `<a class="hello" href="#/profile"><span class="avatar sm">${esc((profile.name || '?')[0].toUpperCase())}</span>Cześć, <b>${esc(profile.name || 'Bez imienia')}</b>${users.length > 1 ? '<span class="link" style="margin-left:auto">zmień osobę ›</span>' : ''}</a>` : '';
+  html += `<div class="stats">
     <div class="stat"><b>${sessions.length}</b><span>treningów</span></div>
     <div class="stat"><b>${thisWeek}/4</b><span>w tym tygodniu</span></div>
     <div class="stat"><b>${prs}</b><span>rekordów</span></div></div>`;
@@ -392,23 +397,23 @@ function viewSettings() {
   <button class="btn danger wide" id="wipe">Usuń wszystkie dane</button>`;
   $('#exp').onclick = () => {
     const blob = new Blob([JSON.stringify({ v: 2, sessions, links, profile, meas }, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `trening-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `trening-${(profile.name || 'kopia').replace(/[^\p{L}\d]+/gu, '_')}-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
   $('#imp').onchange = async e => {
     try {
       const d = JSON.parse(await e.target.files[0].text());
       if (!Array.isArray(d.sessions)) throw 0;
       if (!confirm(`Zaimportować ${d.sessions.length} treningów? Obecna historia zostanie zastąpiona.`)) return;
-      sessions = d.sessions; links = d.links || {}; profile = d.profile || profile; meas = d.meas || meas; saveSessions(); store.set('tr_links', links); store.set('tr_profile', profile); store.set('tr_meas', meas); toast('Zaimportowano');
+      sessions = d.sessions; links = d.links || {}; profile = d.profile || profile; meas = d.meas || meas; saveSessions(); store.set('tr_links', links); store.set(K('profile'), profile); store.set(K('meas'), meas); toast('Zaimportowano');
     } catch { toast('To nie jest plik kopii'); }
   };
   $('#wipe').onclick = () => { if (confirm('Usunąć całą historię? Tego nie da się cofnąć.')) { sessions = []; draft = null; saveSessions(); saveDraft(); toast('Wyczyszczono'); } };
 }
 
 // ---------- Profil i pomiary ----------
-let profile = store.get('tr_profile', {});
-let meas = store.get('tr_meas', []);
-const saveMeas = () => store.set('tr_meas', meas);
+let profile = store.get(K('profile'), {});
+let meas = store.get(K('meas'), []);
+const saveMeas = () => store.set(K('meas'), meas);
 const METRICS = [
   ['weight', 'Waga', 'kg', 'Rano, po toalecie, przed jedzeniem i piciem, w samej bieliźnie. Zawsze ta sama waga, postawiona w tym samym miejscu.'],
   ['waist', 'Talia', 'cm', 'Najwęższe miejsce tułowia (zwykle 2–3 cm nad pępkiem). Na spokojnym wydechu, bez wciągania brzucha.'],
@@ -461,6 +466,12 @@ function viewProfile() {
   </div>
   <a class="btn pri wide" href="#/measure">＋ Dodaj pomiar</a>
   <div style="height:12px"></div>
+  <div class="card"><h3 style="font-size:16px;margin-bottom:4px">👥 Osoby na tym telefonie</h3>
+    <p class="muted small" style="margin:0 0 10px">Każda osoba ma własne treningi, ciężary, profil i pomiary.</p>
+    ${users.map(u => `<div class="row person"><div class="avatar sm">${esc((u.name || '?')[0].toUpperCase())}</div><b class="grow">${esc(u.name || 'Bez imienia')}${u.id === cur ? ' <span class="chip">teraz</span>' : ''}</b>
+      ${u.id === cur ? '' : `<button class="btn" data-sw="${u.id}">Przełącz</button><button class="link" data-rmu="${u.id}" style="color:var(--soft)">Usuń</button>`}</div>`).join('')}
+    <button class="btn wide" id="addUser" style="margin-top:8px">＋ Dodaj osobę</button></div>
+  <div style="height:12px"></div>
   ${reminders().map(r => `<a class="card remind" href="#/measure">${r}</a>`).join('')}
   ${used.length ? `<div class="card"><select id="msel">${used.map(([k, l, u]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${l} (${u})</option>`).join('')}</select>
     <div style="margin-top:12px">${measChart(sel)}</div></div>` : ''}
@@ -487,9 +498,26 @@ function viewProfile() {
   app.querySelectorAll('[data-p]').forEach(el => el.onchange = () => {
     const v = el.hasAttribute('data-num') ? num(el.value) : el.value.trim();
     if (v === '' || v == null) delete profile[el.dataset.p]; else profile[el.dataset.p] = v;
-    store.set('tr_profile', profile); viewProfile();
+    store.set(K('profile'), profile);
+    if (el.dataset.p === 'name') { users = users.map(u => u.id === cur ? { ...u, name: profile.name } : u); store.set('tr_users', users); }
+    viewProfile();
   });
-  const ms = $('#msel'); if (ms) ms.onchange = () => { profile._chart = ms.value; store.set('tr_profile', profile); viewProfile(); };
+  app.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => switchUser(b.dataset.sw));
+  app.querySelectorAll('[data-rmu]').forEach(b => b.onclick = () => {
+    const u = users.find(x => x.id === b.dataset.rmu);
+    if (!confirm(`Usunąć osobę „${u.name || 'Bez imienia'}” i wszystkie jej treningi oraz pomiary? Tego nie da się cofnąć.`)) return;
+    const pre = u.id === 'u1' ? 'tr_' : `tr_${u.id}_`;
+    ['sessions', 'draft', 'profile', 'meas'].forEach(k => localStorage.removeItem(pre + k));
+    users = users.filter(x => x.id !== u.id); store.set('tr_users', users); viewProfile();
+  });
+  $('#addUser').onclick = () => {
+    const name = (prompt('Imię nowej osoby:') || '').trim(); if (!name) return;
+    const id = 'u' + Date.now().toString(36);
+    users.push({ id, name }); store.set('tr_users', users);
+    localStorage.setItem(`tr_${id}_profile`, JSON.stringify({ name }));
+    switchUser(id);
+  };
+  const ms = $('#msel'); if (ms) ms.onchange = () => { profile._chart = ms.value; store.set(K('profile'), profile); viewProfile(); };
   app.querySelectorAll('.phs').forEach(async box => {
     for (const id of box.dataset.ph.split(',')) { const b = await photos.get(id); if (b) { const img = new Image(); img.src = URL.createObjectURL(b); box.append(img); } }
   });
@@ -542,6 +570,10 @@ async function viewMeasure(id) {
     toast('Pomiar zapisany'); location.hash = '#/profile';
   };
   if (m) $('#mdel').onclick = () => { if (confirm('Usunąć ten pomiar?')) { (m.photos || []).forEach(p => photos.del(p)); meas = meas.filter(x => x.id !== m.id); saveMeas(); location.hash = '#/profile'; } };
+}
+
+function switchUser(id) {
+  localStorage.setItem('tr_cur', id); location.hash = '#/'; location.reload();
 }
 
 // ---------- Router ----------
