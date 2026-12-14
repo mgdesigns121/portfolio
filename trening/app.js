@@ -200,7 +200,7 @@ function viewDay(dayId) {
       <p class="muted">${d.items.length} ćwiczeń. Ciężary zostaną podpowiedziane na podstawie poprzednich treningów.</p>
       <button class="btn pri wide" id="start">▶ Zacznij trening</button></div>` +
       d.items.map(i => `<a class="card row" href="#/ex/${i.ex}" style="text-decoration:none"><div class="grow"><b>${esc(EXERCISES[i.ex].name)}</b><div class="muted small">${i.sets}×${i.min === i.max ? i.max : i.min + '–' + i.max}${EXERCISES[i.ex].time ? ' s' : ''}${i.note ? ' · ' + esc(i.note) : ''}</div></div><span class="link">Jak? ›</span></a>`).join('');
-    $('#start').onclick = () => { draft = newDraft(dayId); saveDraft(); viewDay(dayId); };
+    $('#start').onclick = () => { draft = newDraft(dayId); saveDraft(); keepAwake(true); viewDay(dayId); };
     return;
   }
   setHead(`${d.name}: ${d.title}`, '#/');
@@ -386,6 +386,16 @@ function viewSettings() {
 }
 
 // ---------- Router ----------
+// Ekran nie gaśnie w trakcie treningu (Android/Chrome)
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && 'wakeLock' in navigator) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.onrelease = () => wakeLock = null; }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(!!draft); });
+
 function route() {
   const [, a, b] = location.hash.split('/');
   window.scrollTo(0, 0);
@@ -394,6 +404,7 @@ function route() {
   else if (a === 'progress') viewProgress();
   else if (a === 'settings') viewSettings();
   else viewHome();
+  keepAwake(!!draft);
 }
 addEventListener('hashchange', route);
 route();
