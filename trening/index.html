@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mój Trening</title>
+<meta name="theme-color" content="#0f1216">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="back" id="back" aria-label="Wstecz" hidden>‹</button>
+  <h1 id="title">Mój Trening</h1>
+</header>
+<main id="app"></main>
+<div class="timer" id="timer" hidden>
+  <span>Przerwa</span><strong id="timerTime">0:00</strong>
+  <button id="timerPlus">+15 s</button><button id="timerSkip">Pomiń</button>
+</div>
+<nav class="tabs">
+  <a href="#/" data-tab="home">🏋️<span>Trening</span></a>
+  <a href="#/progress" data-tab="progress">📈<span>Progres</span></a>
+  <a href="#/settings" data-tab="settings">⚙️<span>Ustawienia</span></a>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
