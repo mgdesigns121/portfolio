@@ -20,15 +20,16 @@ const saveDraft = () => store.set('tr_draft', draft);
 
 // Wideo w IndexedDB (działa offline)
 const idb = new Promise((res, rej) => {
-  const r = indexedDB.open('tr_videos', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('v');
+  const r = indexedDB.open('tr_videos', 2);
+  r.onupgradeneeded = () => { for (const n of ['v', 'p']) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
-const vid = {
-  async get(k) { const db = await idb; return new Promise(r => { const q = db.transaction('v').objectStore('v').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); },
-  async put(k, v) { const db = await idb; return new Promise((r, j) => { const t = db.transaction('v', 'readwrite'); t.objectStore('v').put(v, k); t.oncomplete = r; t.onerror = () => j(t.error); }); },
-  async del(k) { const db = await idb; return new Promise(r => { const t = db.transaction('v', 'readwrite'); t.objectStore('v').delete(k); t.oncomplete = r; }); }
-};
+const bin = st => ({
+  async get(k) { const db = await idb; return new Promise(r => { const q = db.transaction(st).objectStore(st).get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); },
+  async put(k, v) { const db = await idb; return new Promise((r, j) => { const t = db.transaction(st, 'readwrite'); t.objectStore(st).put(v, k); t.oncomplete = r; t.onerror = () => j(t.error); }); },
+  async del(k) { const db = await idb; return new Promise(r => { const t = db.transaction(st, 'readwrite'); t.objectStore(st).delete(k); t.oncomplete = r; }); }
+});
+const vid = bin('v'), photos = bin('p');
 
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
@@ -100,6 +101,7 @@ function suggest(item) {
   return { val: a.w, kind: 'same', msg: `Ostatnio nie wszystkie serie po ${range}. Spróbuj ponownie ${fmt(a.w)} kg.` };
 }
 
+const repsTxt = (i, E) => E.time ? `${i.sets} serie × ${i.max} sekund` : `${i.sets} serie × ${i.min === i.max ? i.max : i.min + '–' + i.max} powtórzeń`;
 function lastLine(item) {
   const h = history(item.ex, item.max)[0]; if (!h) return '';
   const E = EXERCISES[item.ex];
@@ -133,7 +135,7 @@ const restFor = item => EXERCISES[item.ex].time ? 45 : item.max <= 6 ? (EXERCISE
 function setHead(title, back) {
   $('#title').textContent = title; document.title = title + ' · Mój Trening';
   $('#back').hidden = !back; $('#back').onclick = () => location.hash = back;
-  const tab = location.hash.startsWith('#/progress') ? 'progress' : location.hash.startsWith('#/settings') ? 'settings' : 'home';
+  const h = location.hash; const tab = h.startsWith('#/progress') ? 'progress' : h.startsWith('#/settings') ? 'settings' : /^#\/(profile|measure)/.test(h) ? 'profile' : 'home';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
 }
 
@@ -154,6 +156,7 @@ function viewHome() {
     <div class="stat"><b>${sessions.length}</b><span>treningów</span></div>
     <div class="stat"><b>${thisWeek}/4</b><span>w tym tygodniu</span></div>
     <div class="stat"><b>${prs}</b><span>rekordów</span></div></div>`;
+  html += reminders().map(r => `<a class="card remind" href="#/measure">${r}</a>`).join('');
   if (draft) {
     const d = PLAN.find(x => x.id === draft.day);
     html += `<a class="card day" href="#/day/${d.id}" style="border-color:var(--acc)"><span class="tag">W TRAKCIE</span><h2>${d.name}: ${d.title}</h2><p class="muted small" style="margin:6px 0 0">Kontynuuj rozpoczęty trening</p></a>`;
@@ -199,7 +202,7 @@ function viewDay(dayId) {
     app.innerHTML = `<div class="card"><h2 style="font-size:20px">${d.name}: ${d.title}</h2>
       <p class="muted">${d.items.length} ćwiczeń. Ciężary zostaną podpowiedziane na podstawie poprzednich treningów.</p>
       <button class="btn pri wide" id="start">▶ Zacznij trening</button></div>` +
-      d.items.map(i => `<a class="card row" href="#/ex/${i.ex}" style="text-decoration:none"><div class="grow"><b>${esc(EXERCISES[i.ex].name)}</b><div class="muted small">${i.sets}×${i.min === i.max ? i.max : i.min + '–' + i.max}${EXERCISES[i.ex].time ? ' s' : ''}${i.note ? ' · ' + esc(i.note) : ''}</div></div><span class="link">Jak? ›</span></a>`).join('');
+      d.items.map(i => `<a class="card row" href="#/ex/${i.ex}" style="text-decoration:none;padding:10px 14px"><span class="thumb sm">${figureSvg(i.ex, 1)}</span><div class="grow"><b>${esc(EXERCISES[i.ex].name)}</b><div class="reps sm">${repsTxt(i, EXERCISES[i.ex])}</div>${i.note ? `<div class="muted small">${esc(i.note)}</div>` : ''}</div><span class="link">›</span></a>`).join('');
     $('#start').onclick = () => { draft = newDraft(dayId); saveDraft(); keepAwake(true); viewDay(dayId); };
     return;
   }
@@ -210,8 +213,10 @@ function viewDay(dayId) {
     const unit = E.time ? 's' : 'kg';
     const sugVal = E.time ? `${s.val} s` : s.val != null ? `${fmt(s.val)} kg${E.db ? ' / hantla' : ''}` : '';
     return `<section class="card ex" data-i="${i}">
-      <div class="row"><h3 class="grow">${i + 1}. ${esc(E.name)}</h3><a class="link" href="#/ex/${it.ex}">Jak? ▶</a></div>
-      <div class="meta"><span class="chip">${it.plannedSets} × ${it.min === it.max ? it.max : it.min + '–' + it.max}${E.time ? ' s' : ' powt.'}</span>${it.note ? `<span class="chip">${esc(it.note)}</span>` : ''}<span class="chip">${esc(E.muscles)}</span></div>
+      <div class="exhead"><a href="#/ex/${it.ex}" class="thumb" aria-label="Instrukcja">${figureSvg(it.ex, 1)}<span>▶ jak?</span></a>
+        <div class="grow"><h3>${i + 1}. ${esc(E.name)}</h3>
+        <div class="reps">${repsTxt({ sets: it.plannedSets, min: it.min, max: it.max }, E)}</div>
+        <div class="meta">${it.note ? `<span class="chip hl">${esc(it.note)}</span>` : ''}<span class="chip">${esc(E.muscles)}</span></div></div></div>
       <div class="sug ${s.kind === 'new' ? 'new' : s.kind === 'down' ? 'down' : ''}">${sugVal ? `<b>${s.kind === 'up' ? '↑ ' : s.kind === 'down' ? '↓ ' : ''}${sugVal}</b><br>` : ''}<span class="small">${esc(s.msg)}</span></div>
       ${lastLine(it) ? `<p class="muted small" style="margin:0 0 8px">${esc(lastLine(it))}</p>` : ''}
       <div class="sets"><span class="h">#</span><span class="h">${E.time ? '' : 'kg' + (E.db ? ' (1 hantla)' : '')}</span><span class="h">${E.time ? 'sekundy' : 'powt.'}</span><span></span>
@@ -264,8 +269,15 @@ async function viewExercise(ex) {
   setHead(E.name, draft ? `#/day/${draft.day}` : '#/');
   const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(E.en + ' proper form')}`;
   const v = await vid.get(ex);
+  const uses = PLAN.flatMap(d => d.items.filter(i => i.ex === ex).map(i => ({ d, i })));
   app.innerHTML = `<div class="card">
-    <div class="chip" style="display:inline-block;margin-bottom:10px">${esc(E.muscles)}</div>
+    ${figureSvg(ex, 0, 'anim big')}
+    <div class="frames"><div>${figureSvg(ex, 0)}<span>1. Start</span></div><div>${figureSvg(ex, 1)}<span>2. ${FIG[ex]?.front ? 'Rozchylenie' : 'Koniec ruchu'}</span></div></div>
+    ${uses.map(({ d, i }) => `<div class="repsBig"><small>${d.name} · ${d.title}</small>${repsTxt(i, E)}${i.note ? `<em>${esc(i.note)}</em>` : ''}</div>`).join('')}
+    <div class="chip" style="display:inline-block;margin-top:10px">${esc(E.muscles)}</div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:8px">🎬 Wideo</h3>
     <div id="vbox">${v ? '<video class="video" controls playsinline loop></video>' : '<p class="muted small" style="margin-top:0">Brak zapisanego filmu. Dodaj nagranie (np. od trenera albo pobrane) – będzie działać bez internetu.</p>'}</div>
     <div class="row" style="flex-wrap:wrap;margin-top:10px">
       <label class="btn grow">📹 ${v ? 'Zmień' : 'Dodaj'} film z telefonu<input type="file" accept="video/*" id="vfile" hidden></label>
@@ -284,6 +296,7 @@ async function viewExercise(ex) {
   <div class="card sec"><h3 style="color:var(--warn)">Wskazówka</h3><p style="margin:0">${esc(E.tip)}</p>
   ${!E.time ? `<p class="muted small" style="margin:8px 0 0">Skok ciężaru: ${fmt(E.inc)} kg${E.db ? ' (na hantlę)' : ''}. Tempo: ok. 2 s w dół, kontrolowanie w górę.</p>` : ''}</div>
   <div class="card"><h3 style="font-size:16px;margin-bottom:8px">Twój progres</h3>${chartFor(ex)}</div>`;
+  animateFigures(app);
   if (v) { const el = app.querySelector('video'); el.src = URL.createObjectURL(v); }
   $('#vfile').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -312,24 +325,31 @@ function countPRs() {
   }
   return n;
 }
-function chartFor(ex) {
-  const E = EXERCISES[ex]; const pts = seriesFor(ex);
-  if (!pts.length) return '<p class="muted small" style="margin:0">Brak danych – zrób pierwszy trening z tym ćwiczeniem.</p>';
-  const W = 600, H = 220, P = 34;
-  const lines = [['top', '#c6f432', E.time ? 'Czas (s)' : 'Ciężar roboczy (kg)']];
-  if (!E.time) lines.push(['e1', '#7cc4ff', 'Szac. max na 1 powt.']);
-  const vals = pts.flatMap(p => lines.map(([k]) => p[k]));
-  let lo = Math.min(...vals), hi = Math.max(...vals); if (hi === lo) { hi += 5; lo = Math.max(0, lo - 5); }
+function lineSvg(pts, lines, goal) {
+  const W = 600, H = 240, P = 48;
+  const vals = pts.flatMap(p => lines.map(([k]) => p[k])).filter(v => v != null);
+  if (goal != null) vals.push(goal);
+  let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 2) { hi += 2; lo -= 2; }
   const x = i => pts.length === 1 ? W / 2 : P + i * (W - P - 12) / (pts.length - 1);
   const y = v => H - 24 - (v - lo) / (hi - lo) * (H - 44);
   let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
-  for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; svg += `<line x1="${P}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#2c323b"/><text x="${P - 6}" y="${y(v) + 4}" fill="#9aa3ae" font-size="12" text-anchor="end">${Math.round(v)}</text>`; }
-  for (const [k, c] of lines) {
-    svg += `<polyline fill="none" stroke="${c}" stroke-width="3" ${k === 'e1' ? 'stroke-dasharray="6 5"' : ''} points="${pts.map((p, i) => `${x(i)},${y(p[k])}`).join(' ')}"/>`;
-    svg += pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[k])}" r="4" fill="${c}"/>`).join('');
+  for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; svg += `<line x1="${P}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#2c323b"/><text x="${P - 6}" y="${y(v) + 4}" fill="#9aa3ae" font-size="17" text-anchor="end">${Math.round(v * 10) / 10}</text>`; }
+  if (goal != null) svg += `<line x1="${P}" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="#fbbf24" stroke-dasharray="3 4"/><text x="${W - 4}" y="${y(goal) - 5}" fill="#fbbf24" font-size="17" text-anchor="end">cel ${fmt(goal)}</text>`;
+  for (const [k, c, , dash] of lines) {
+    const ps = pts.map((p, i) => [i, p[k]]).filter(([, v]) => v != null);
+    svg += `<polyline fill="none" stroke="${c}" stroke-width="3" ${dash ? 'stroke-dasharray="6 5"' : ''} points="${ps.map(([i, v]) => `${x(i)},${y(v)}`).join(' ')}"/>`;
+    svg += ps.map(([i, v]) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${c}"/>`).join('');
   }
-  [0, pts.length - 1].filter((v, i, a) => a.indexOf(v) === i).forEach(i => svg += `<text x="${x(i)}" y="${H - 4}" fill="#9aa3ae" font-size="12" text-anchor="${i ? 'end' : 'start'}">${dateStr(pts[i].date)}</text>`);
-  svg += '</svg>';
+  [0, pts.length - 1].filter((v, i, a) => a.indexOf(v) === i).forEach(i => svg += `<text x="${x(i)}" y="${H - 4}" fill="#9aa3ae" font-size="17" text-anchor="${i ? 'end' : 'start'}">${dateStr(pts[i].date)}</text>`);
+  return svg + '</svg>';
+}
+
+function chartFor(ex) {
+  const E = EXERCISES[ex]; const pts = seriesFor(ex);
+  if (!pts.length) return '<p class="muted small" style="margin:0">Brak danych – zrób pierwszy trening z tym ćwiczeniem.</p>';
+  const lines = [['top', '#c6f432', E.time ? 'Czas (s)' : 'Ciężar roboczy (kg)']];
+  if (!E.time) lines.push(['e1', '#7cc4ff', 'Szac. max na 1 powt.', true]);
+  const svg = lineSvg(pts, lines);
   const first = pts[0], last = pts.at(-1);
   const diff = last.top - first.top;
   return svg + `<div class="legend">${lines.map(([, c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
@@ -365,13 +385,13 @@ function viewSettings() {
       <li>Lat pull down 4×6 i 3×12 są liczone osobno, ale z jednego wyniku aplikacja wyliczy start do drugiego.</li>
     </ul></div>
   <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Kopia zapasowa</h3>
-    <p class="muted small" style="margin-top:0">Dane są tylko w tym telefonie. Zrób kopię co jakiś czas (filmy nie są w niej zawarte).</p>
+    <p class="muted small" style="margin-top:0">Dane są tylko w tym telefonie. Zrób kopię co jakiś czas (zawiera treningi, profil i pomiary; filmy i zdjęcia zostają tylko w telefonie).</p>
     <div class="row"><button class="btn grow" id="exp">⬇ Eksportuj</button><label class="btn grow">⬆ Importuj<input type="file" accept=".json,application/json" id="imp" hidden></label></div></div>
   <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Instalacja na telefonie</h3>
     <p class="small muted" style="margin:0">Android (Chrome): menu ⋮ → „Dodaj do ekranu głównego” / „Zainstaluj aplikację”.<br>iPhone (Safari): Udostępnij → „Do ekranu początkowego”.<br>Po pierwszym otwarciu działa bez internetu.</p></div>
   <button class="btn danger wide" id="wipe">Usuń wszystkie dane</button>`;
   $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({ v: 1, sessions, links }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ v: 2, sessions, links, profile, meas }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `trening-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   };
   $('#imp').onchange = async e => {
@@ -379,10 +399,149 @@ function viewSettings() {
       const d = JSON.parse(await e.target.files[0].text());
       if (!Array.isArray(d.sessions)) throw 0;
       if (!confirm(`Zaimportować ${d.sessions.length} treningów? Obecna historia zostanie zastąpiona.`)) return;
-      sessions = d.sessions; links = d.links || {}; saveSessions(); store.set('tr_links', links); toast('Zaimportowano');
+      sessions = d.sessions; links = d.links || {}; profile = d.profile || profile; meas = d.meas || meas; saveSessions(); store.set('tr_links', links); store.set('tr_profile', profile); store.set('tr_meas', meas); toast('Zaimportowano');
     } catch { toast('To nie jest plik kopii'); }
   };
   $('#wipe').onclick = () => { if (confirm('Usunąć całą historię? Tego nie da się cofnąć.')) { sessions = []; draft = null; saveSessions(); saveDraft(); toast('Wyczyszczono'); } };
+}
+
+// ---------- Profil i pomiary ----------
+let profile = store.get('tr_profile', {});
+let meas = store.get('tr_meas', []);
+const saveMeas = () => store.set('tr_meas', meas);
+const METRICS = [
+  ['weight', 'Waga', 'kg', 'Rano, po toalecie, przed jedzeniem i piciem, w samej bieliźnie. Zawsze ta sama waga, postawiona w tym samym miejscu.'],
+  ['waist', 'Talia', 'cm', 'Najwęższe miejsce tułowia (zwykle 2–3 cm nad pępkiem). Na spokojnym wydechu, bez wciągania brzucha.'],
+  ['belly', 'Brzuch', 'cm', 'Dokładnie na wysokości pępka, na spokojnym wydechu.'],
+  ['hips', 'Biodra / pośladki', 'cm', 'Najszersze miejsce pośladków, stopy złączone, centymetr poziomo.'],
+  ['chest', 'Klatka / biust', 'cm', 'Na wysokości sutków (w staniku sportowym bez usztywnień), centymetr poziomo.'],
+  ['under', 'Pod biustem', 'cm', 'Tuż pod biustem, tam gdzie pas stanika.'],
+  ['thigh', 'Udo', 'cm', 'Najszersze miejsce uda, tuż pod pośladkiem. Zawsze ta sama noga, mięśnie rozluźnione.'],
+  ['arm', 'Ramię', 'cm', 'W połowie między barkiem a łokciem, ręka luźno wzdłuż ciała.'],
+  ['calf', 'Łydka', 'cm', 'Najszersze miejsce łydki, stojąc.'],
+  ['fat', 'Tkanka tłuszczowa', '%', 'Opcjonalnie: z wagi z analizą składu ciała, zawsze o tej samej porze (rano), bo wynik mocno zależy od nawodnienia.']
+];
+const CIRC = ['waist', 'belly', 'hips', 'chest', 'under', 'thigh', 'arm', 'calf'];
+const lastWith = k => [...meas].sort((a, b) => b.date - a.date).find(m => m[k] != null);
+const firstWith = k => [...meas].sort((a, b) => a.date - b.date).find(m => m[k] != null);
+const daysSince = t => t ? Math.floor((Date.now() - t) / 864e5) : Infinity;
+
+function reminders() {
+  const out = [];
+  const w = lastWith('weight'), c = [...meas].sort((a, b) => b.date - a.date).find(m => CIRC.some(k => m[k] != null));
+  const ph = [...meas].sort((a, b) => b.date - a.date).find(m => m.photos?.length);
+  if (daysSince(w?.date) >= 7) out.push(`⚖️ <b>Czas na cotygodniowe ważenie</b><span class="muted small">${w ? `Ostatnio ${daysSince(w.date)} dni temu` : 'Dodaj pierwszy pomiar'} – rano, na czczo.</span>`);
+  if (meas.length && daysSince(c?.date) >= 14) out.push(`📏 <b>Czas zmierzyć obwody</b><span class="muted small">Co 2 tygodnie${c ? ` · ostatnio ${daysSince(c.date)} dni temu` : ''}.</span>`);
+  if (meas.length && daysSince(ph?.date) >= 28) out.push(`📸 <b>Zdjęcie sylwetki</b><span class="muted small">Raz w miesiącu – widać na nim więcej niż na wadze.</span>`);
+  return out;
+}
+
+function viewProfile() {
+  setHead('Profil');
+  const P = profile;
+  const w = lastWith('weight'), w0 = firstWith('weight');
+  const hM = P.height ? P.height / 100 : null;
+  const bmi = w && hM ? w.weight / (hM * hM) : null;
+  const waist = lastWith('waist');
+  const whtr = waist && P.height ? waist.waist / P.height : null;
+  const age = P.birth ? new Date().getFullYear() - P.birth : null;
+  const sorted = [...meas].sort((a, b) => b.date - a.date);
+  const used = METRICS.filter(([k]) => meas.some(m => m[k] != null));
+  const sel = profile._chart && used.some(([k]) => k === profile._chart) ? profile._chart : used[0]?.[0];
+  app.innerHTML = `
+  <div class="card"><div class="row"><div class="avatar">${esc((P.name || '?')[0].toUpperCase())}</div>
+    <div class="grow"><h2 style="font-size:20px">${esc(P.name || 'Twój profil')}</h2><div class="muted small">${[age ? age + ' lat' : '', P.height ? P.height + ' cm' : '', P.goal || ''].filter(Boolean).join(' · ') || 'Uzupełnij dane poniżej'}</div></div></div>
+    <div class="stats" style="margin:14px 0 0">
+      <div class="stat"><b>${w ? fmt(w.weight) : '–'}</b><span>waga (kg)</span></div>
+      <div class="stat"><b style="color:${w && w0 && w !== w0 ? (w.weight - w0.weight <= 0 ? 'var(--ok)' : 'var(--warn)') : 'inherit'}">${w && w0 && w !== w0 ? (w.weight - w0.weight > 0 ? '+' : '') + fmt(Math.round((w.weight - w0.weight) * 10) / 10) : '–'}</b><span>od startu (kg)</span></div>
+      <div class="stat"><b>${bmi ? fmt(Math.round(bmi * 10) / 10) : '–'}</b><span>BMI</span></div>
+    </div>
+    ${P.goalWeight && w ? `<p class="small" style="margin:10px 0 0">🎯 Do celu ${fmt(P.goalWeight)} kg: <b>${fmt(Math.abs(Math.round((w.weight - P.goalWeight) * 10) / 10))} kg</b></p>` : ''}
+    ${whtr ? `<p class="small" style="margin:6px 0 0">Talia / wzrost: <b>${fmt(Math.round(whtr * 100) / 100)}</b> <span class="muted">${whtr < 0.5 ? '(poniżej 0,5 – zdrowy zakres)' : '(cel: poniżej 0,5)'}</span></p>` : ''}
+  </div>
+  <a class="btn pri wide" href="#/measure">＋ Dodaj pomiar</a>
+  <div style="height:12px"></div>
+  ${reminders().map(r => `<a class="card remind" href="#/measure">${r}</a>`).join('')}
+  ${used.length ? `<div class="card"><select id="msel">${used.map(([k, l, u]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${l} (${u})</option>`).join('')}</select>
+    <div style="margin-top:12px">${measChart(sel)}</div></div>` : ''}
+  ${sorted.length ? `<h2 style="font-size:17px;margin:18px 0 10px">Historia pomiarów</h2>
+    ${sorted.map(m => `<div class="card"><div class="row"><b class="grow">${new Date(m.date).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}</b>
+      <a class="link" href="#/measure/${m.id}">Edytuj</a></div>
+      <div class="mgrid">${METRICS.filter(([k]) => m[k] != null).map(([k, l, u]) => `<span><small>${l}</small>${fmt(m[k])} ${u}</span>`).join('')}</div>
+      ${m.photos?.length ? `<div class="phs" data-ph="${m.photos.join(',')}"></div>` : ''}${m.note ? `<p class="muted small" style="margin:6px 0 0">${esc(m.note)}</p>` : ''}</div>`).join('')}` : ''}
+  <div class="card"><h3 style="font-size:16px;margin-bottom:10px">Twoje dane</h3>
+    <label class="fld">Imię<input class="txt" data-p="name" value="${esc(P.name || '')}"></label>
+    <div class="row"><label class="fld grow">Wzrost (cm)<input class="txt" inputmode="decimal" data-p="height" data-num value="${P.height ?? ''}"></label>
+    <label class="fld grow">Rok urodzenia<input class="txt" inputmode="numeric" data-p="birth" data-num value="${P.birth ?? ''}"></label></div>
+    <div class="row"><label class="fld grow">Cel<select data-p="goal">${['', 'Redukcja tkanki tłuszczowej', 'Budowa mięśni', 'Rekompozycja sylwetki', 'Siła', 'Utrzymanie formy'].map(g => `<option ${P.goal === g ? 'selected' : ''} value="${g}">${g || '– wybierz –'}</option>`).join('')}</select></label>
+    <label class="fld grow">Waga docelowa (kg)<input class="txt" inputmode="decimal" data-p="goalWeight" data-num value="${P.goalWeight ?? ''}"></label></div>
+    <label class="fld">Notatki (kontuzje, zalecenia trenera…)<textarea class="txt" rows="3" data-p="notes">${esc(P.notes || '')}</textarea></label>
+  </div>
+  <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Jak często się mierzyć</h3>
+    <ul class="small" style="padding-left:18px;margin:0">
+      <li><b>Waga – raz w tygodniu</b>, zawsze ten sam dzień, rano na czczo. Waga skacze z dnia na dzień nawet o 1–2 kg (woda, jedzenie, cykl), więc patrz na trend z kilku tygodni, nie na jeden wynik.</li>
+      <li><b>Obwody – co 2 tygodnie</b>, rano, tym samym centymetrem. Przy treningu siłowym obwody często mówią więcej niż waga (mięśnie rosną, tłuszcz spada).</li>
+      <li><b>Zdjęcia – raz w miesiącu</b>: przód, bok, tył, to samo światło, strój i miejsce.</li>
+      <li>Jeśli miesiączkujesz, porównuj pomiary z tej samej fazy cyklu – przed okresem woda potrafi dodać 1–2 kg.</li>
+    </ul></div>`;
+  app.querySelectorAll('[data-p]').forEach(el => el.onchange = () => {
+    const v = el.hasAttribute('data-num') ? num(el.value) : el.value.trim();
+    if (v === '' || v == null) delete profile[el.dataset.p]; else profile[el.dataset.p] = v;
+    store.set('tr_profile', profile); viewProfile();
+  });
+  const ms = $('#msel'); if (ms) ms.onchange = () => { profile._chart = ms.value; store.set('tr_profile', profile); viewProfile(); };
+  app.querySelectorAll('.phs').forEach(async box => {
+    for (const id of box.dataset.ph.split(',')) { const b = await photos.get(id); if (b) { const img = new Image(); img.src = URL.createObjectURL(b); box.append(img); } }
+  });
+}
+
+function measChart(k) {
+  const M = METRICS.find(m => m[0] === k);
+  const pts = [...meas].filter(m => m[k] != null).sort((a, b) => a.date - b.date).map(m => ({ date: m.date, v: m[k] }));
+  if (!pts.length) return '';
+  const diff = pts.at(-1).v - pts[0].v;
+  return lineSvg(pts, [['v', '#c6f432', M[1]]], k === 'weight' ? profile.goalWeight : null) +
+    `<p style="margin:10px 0 0">${pts.length} pomiarów · zmiana: <b>${diff > 0 ? '+' : ''}${fmt(Math.round(diff * 10) / 10)} ${M[2]}</b></p>`;
+}
+
+async function viewMeasure(id) {
+  const m = id ? meas.find(x => String(x.id) === id) : null;
+  if (id && !m) return location.hash = '#/profile';
+  setHead(m ? 'Edytuj pomiar' : 'Nowy pomiar', '#/profile');
+  const prev = k => lastWith(k);
+  const today = new Date(); const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  let ph = [...(m?.photos || [])];
+  app.innerHTML = `<div class="card"><label class="fld">Data<input class="txt" type="date" id="mdate" value="${iso(m ? new Date(m.date) : today)}"></label>
+    <p class="muted small" style="margin:0">Wpisz tylko to, co mierzysz dziś – reszta może zostać pusta.</p></div>
+    ${METRICS.map(([k, l, u, how]) => `<div class="card mrow"><div class="row"><label class="grow" for="m_${k}"><b>${l}</b> <span class="muted small">${u}</span>${!m && prev(k) ? `<div class="muted small">ostatnio: ${fmt(prev(k)[k])} ${u}</div>` : ''}</label>
+      <input class="txt num" id="m_${k}" inputmode="decimal" value="${m?.[k] ?? ''}" placeholder="${u}"></div>
+      <details><summary>Jak mierzyć?</summary><p class="small muted" style="margin:6px 0 0">${how}</p></details></div>`).join('')}
+    <div class="card"><b>📸 Zdjęcia sylwetki</b><p class="muted small" style="margin:4px 0 8px">Zostają tylko w telefonie.</p>
+      <div class="phs" id="phs"></div>
+      <label class="btn wide" style="margin-top:8px">＋ Dodaj zdjęcie<input type="file" accept="image/*" multiple id="phin" hidden></label></div>
+    <div class="card"><label class="fld">Notatka<textarea class="txt" rows="2" id="mnote" placeholder="np. dzień cyklu, samopoczucie">${esc(m?.note || '')}</textarea></label></div>
+    <button class="btn pri wide" id="msave">Zapisz pomiar</button>
+    ${m ? '<div style="height:10px"></div><button class="btn danger wide" id="mdel">Usuń pomiar</button>' : ''}`;
+  const drawPh = async () => {
+    const box = $('#phs'); box.innerHTML = '';
+    for (const pid of ph) { const b = await photos.get(pid); if (!b) continue; const w = document.createElement('div'); w.className = 'phw'; const img = new Image(); img.src = URL.createObjectURL(b); const x = document.createElement('button'); x.textContent = '✕'; x.onclick = () => { ph = ph.filter(p => p !== pid); drawPh(); }; w.append(img, x); box.append(w); }
+  };
+  drawPh();
+  $('#phin').onchange = async e => {
+    for (const f of e.target.files) { const pid = 'p' + Date.now() + Math.random().toString(36).slice(2, 6); try { await photos.put(pid, f); ph.push(pid); } catch { toast('Za mało miejsca na zdjęcie'); } }
+    drawPh();
+  };
+  $('#msave').onclick = () => {
+    const rec = { id: m?.id || Date.now(), date: new Date($('#mdate').value + 'T08:00').getTime() || Date.now() };
+    for (const [k] of METRICS) { const v = num($('#m_' + k).value); if (v != null && v > 0) rec[k] = v; }
+    if (ph.length) rec.photos = ph;
+    const note = $('#mnote').value.trim(); if (note) rec.note = note;
+    if (!METRICS.some(([k]) => rec[k] != null) && !ph.length) return toast('Wpisz przynajmniej jeden pomiar');
+    (m?.photos || []).filter(p => !ph.includes(p)).forEach(p => photos.del(p));
+    meas = meas.filter(x => x.id !== rec.id); meas.push(rec); saveMeas();
+    toast('Pomiar zapisany'); location.hash = '#/profile';
+  };
+  if (m) $('#mdel').onclick = () => { if (confirm('Usunąć ten pomiar?')) { (m.photos || []).forEach(p => photos.del(p)); meas = meas.filter(x => x.id !== m.id); saveMeas(); location.hash = '#/profile'; } };
 }
 
 // ---------- Router ----------
@@ -403,6 +562,8 @@ function route() {
   else if (a === 'ex') viewExercise(b);
   else if (a === 'progress') viewProgress();
   else if (a === 'settings') viewSettings();
+  else if (a === 'profile') viewProfile();
+  else if (a === 'measure') viewMeasure(b);
   else viewHome();
   keepAwake(!!draft);
 }
