@@ -42,6 +42,26 @@ const bin = st => ({
 });
 const vid = bin('v'), photos = bin('p');
 
+// Linki YouTube: watch?v=, youtu.be/, shorts/, embed/, live/ (+ czas startu)
+function findUrl(t) { const m = String(t || '').match(/https?:\/\/[^\s<>"']+/i); return m ? m[0] : null; }
+function ytParse(u) {
+  if (!u) return null;
+  let url; try { url = new URL(u); } catch { return null; }
+  const h = url.hostname.replace(/^(www|m|music)\./, '');
+  let id = null, short = false;
+  if (h === 'youtu.be') id = url.pathname.slice(1).split('/')[0];
+  else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+    const p = url.pathname.split('/').filter(Boolean);
+    if (p[0] === 'watch') id = url.searchParams.get('v');
+    else if (['shorts', 'embed', 'live', 'v'].includes(p[0])) { id = p[1]; short = p[0] === 'shorts'; }
+  }
+  if (!id || !/^[\w-]{6,20}$/.test(id)) return null;
+  const t = url.searchParams.get('t') || url.searchParams.get('start') || '';
+  let start = 0; const mm = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+  if (mm) start = (+mm[1] || 0) * 3600 + (+mm[2] || 0) * 60 + (+mm[3] || 0);
+  return { id, short, start };
+}
+
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.append(t); setTimeout(() => t.remove(), 2200);
@@ -50,7 +70,7 @@ function toast(msg) {
 // ---------- Sugestie ciężaru ----------
 const roundTo = (x, inc) => Math.max(0, Math.round(x / inc) * inc);
 
-function history(ex, max) {
+function exHistory(ex, max) {
   const out = [];
   for (const s of [...sessions].sort((a, b) => b.date - a.date))
     for (const it of s.items)
@@ -74,7 +94,7 @@ function analyse(it) {
 
 function suggest(item) {
   const E = EXERCISES[item.ex];
-  const h = history(item.ex, item.max);
+  const h = exHistory(item.ex, item.max);
   if (E.time) {
     if (!h.length) return { val: item.max, kind: 'new', msg: `Cel: ${item.max} s na serię.` };
     const a = analyse(h[0]); const t = h[0].t ?? item.max;
@@ -83,7 +103,7 @@ function suggest(item) {
   }
   const inc = E.inc;
   if (!h.length) {
-    const other = history(item.ex).filter(x => x.max !== item.max);
+    const other = exHistory(item.ex).filter(x => x.max !== item.max);
     if (other.length) {
       const best = analyse(other[0]).best;
       if (best > 0) {
@@ -114,7 +134,7 @@ function suggest(item) {
 
 const repsTxt = (i, E) => E.time ? `${i.sets} serie × ${i.max} sekund` : `${i.sets} serie × ${i.min === i.max ? i.max : i.min + '–' + i.max} powtórzeń`;
 function lastLine(item) {
-  const h = history(item.ex, item.max)[0]; if (!h) return '';
+  const h = exHistory(item.ex, item.max)[0]; if (!h) return '';
   const E = EXERCISES[item.ex];
   const sets = h.sets.filter(s => s.done).map(s => E.time ? `${s.r}s` : `${fmt(s.w || 0)}×${s.r}`).join(', ');
   return `Ostatnio (${dateStr(h.date)}): ${sets}`;
@@ -228,7 +248,7 @@ function viewDay(dayId) {
     const unit = E.time ? 's' : 'kg';
     const sugVal = E.time ? `${s.val} s` : s.val != null ? `${fmt(s.val)} kg${E.db ? ' / hantla' : ''}` : '';
     return `<section class="card ex" data-i="${i}">
-      <div class="exhead"><a href="#/ex/${it.ex}" class="thumb" aria-label="Instrukcja">${figureSvg(it.ex, 1)}<span>▶ jak?</span></a>
+      <div class="exhead"><a href="#/ex/${it.ex}" class="thumb" aria-label="Instrukcja">${figureSvg(it.ex, 1)}<span>${links[it.ex] ? '🎬 film' : '▶ jak?'}</span></a>
         <div class="grow"><h3>${i + 1}. ${esc(E.name)}</h3>
         <div class="reps">${repsTxt({ sets: it.plannedSets, min: it.min, max: it.max }, E)}</div>
         <div class="meta">${it.note ? `<span class="chip hl">${esc(it.note)}</span>` : ''}<span class="chip">${esc(E.muscles)}</span></div></div></div>
@@ -286,25 +306,36 @@ async function viewExercise(ex) {
   const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(E.en + ' proper form')}`;
   const v = await vid.get(ex);
   const uses = PLAN.flatMap(d => d.items.filter(i => i.ex === ex).map(i => ({ d, i })));
+  const y = ytParse(links[ex]);
+  const online = navigator.onLine;
   app.innerHTML = `<div class="card">
-    ${figureSvg(ex, 0, 'anim big')}
-    <div class="frames"><div>${figureSvg(ex, 0)}<span>1. Start</span></div><div>${figureSvg(ex, 1)}<span>2. ${FIG[ex]?.front ? 'Rozchylenie' : 'Koniec ruchu'}</span></div></div>
-    ${uses.map(({ d, i }) => `<div class="repsBig"><small>${d.name} · ${d.title}</small>${repsTxt(i, E)}${i.note ? `<em>${esc(i.note)}</em>` : ''}</div>`).join('')}
+    ${y ? (online ? `<div class="yt ${y.short ? 'short' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0&playsinline=1&modestbranding=1${y.start ? '&start=' + y.start : ''}" title="Film instruktażowy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+      : `<div class="offnote">📶 Brak internetu – film z YouTube pojawi się, gdy wrócisz do sieci. Poniżej ilustracja i opis.</div>`) : ''}
+    ${v ? `<video class="video" controls playsinline loop style="${y ? 'margin-top:10px' : ''}"></video>` : ''}
+    ${!y && !v ? figureSvg(ex, 0, 'anim big') : ''}
+    ${uses.map(({ d, i }) => `<div class="repsBig"><small>${esc(d.name)}${d.title ? ' · ' + esc(d.title) : ''}</small>${repsTxt(i, E)}${i.note ? `<em>${esc(i.note)}</em>` : ''}</div>`).join('')}
     <div class="chip" style="display:inline-block;margin-top:10px">${esc(E.muscles)}</div>
   </div>
+  ${y || v ? `<div class="card"><h3 style="font-size:15px;margin-bottom:8px">Ilustracja ruchu</h3>${figureSvg(ex, 0, 'anim big')}</div>` : ''}
+  <div class="card"><div class="frames" style="margin-top:0"><div>${figureSvg(ex, 0)}<span>1. Start</span></div><div>${figureSvg(ex, 1)}<span>2. ${FIG[ex]?.front ? 'Rozchylenie' : 'Koniec ruchu'}</span></div></div></div>
   <div class="card">
-    <h3 style="font-size:15px;margin-bottom:8px">🎬 Wideo</h3>
-    <div id="vbox">${v ? '<video class="video" controls playsinline loop></video>' : '<p class="muted small" style="margin-top:0">Brak zapisanego filmu. Dodaj nagranie (np. od trenera albo pobrane) – będzie działać bez internetu.</p>'}</div>
-    <div class="row" style="flex-wrap:wrap;margin-top:10px">
-      <label class="btn grow">📹 ${v ? 'Zmień' : 'Dodaj'} film z telefonu<input type="file" accept="video/*" id="vfile" hidden></label>
+    <h3 style="font-size:15px;margin-bottom:8px">🎬 Mój film z YouTube</h3>
+    ${y ? `<div class="row"><button class="btn grow" id="lchange">✏️ Zmień film</button><button class="btn danger" id="lrm">Usuń</button></div>` : `
+    <ol class="small" style="padding-left:18px;margin:0 0 10px">
+      <li>Kliknij „Szukaj na YouTube” i wybierz dobry film.</li>
+      <li>W YouTube kliknij <b>Udostępnij → Trening</b> i wybierz to ćwiczenie<br><span class="muted">albo „Kopiuj link” i wklej go poniżej.</span></li>
+    </ol>
+    <a class="btn wide" href="${yt}" target="_blank" rel="noopener">🔎 Szukaj na YouTube</a>`}
+    <div class="row" id="lbox" style="margin-top:10px;${y ? 'display:none' : ''}"><input class="txt" id="lnk" inputmode="url" placeholder="Wklej link z YouTube" value="${esc(links[ex] || '')}"><button class="btn pri" id="lsave">Zapisz</button></div>
+    <p class="muted small" style="margin:8px 0 0">Film zostaje przypisany na stałe. YouTube wymaga internetu – bez sieci zobaczysz ilustrację i opis.</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:8px">📹 Film z telefonu (działa offline)</h3>
+    <div class="row" style="flex-wrap:wrap">
+      <label class="btn grow">${v ? 'Zmień' : 'Dodaj'} nagranie<input type="file" accept="video/*" id="vfile" hidden></label>
       ${v ? '<button class="btn danger" id="vdel">Usuń</button>' : ''}
     </div>
-    <div class="row" style="flex-wrap:wrap;margin-top:8px">
-      ${links[ex] ? `<a class="btn grow" href="${esc(links[ex])}" target="_blank" rel="noopener">▶ Mój link</a>` : ''}
-      <a class="btn grow" href="${yt}" target="_blank" rel="noopener">▶ Instrukcje na YouTube</a>
-    </div>
-    <p class="muted small" style="margin:6px 0 0">YouTube i linki wymagają internetu. Film dodany z telefonu działa offline.</p>
-    <div class="row" style="margin-top:10px"><input class="txt" id="lnk" placeholder="Wklej własny link do filmu" value="${esc(links[ex] || '')}"><button class="btn" id="lsave">Zapisz</button></div>
+    <p class="muted small" style="margin:6px 0 0">Np. nagranie trenera pokazującego ćwiczenie.</p>
   </div>
   ${E.setup?.length ? `<div class="card sec"><h3>Ustawienie</h3><ol>${E.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
   ${E.steps?.length ? `<div class="card sec"><h3>Wykonanie</h3><ol>${E.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
@@ -320,13 +351,20 @@ async function viewExercise(ex) {
     catch { toast('Nie udało się zapisać – za mało miejsca?'); }
   };
   const del = $('#vdel'); if (del) del.onclick = async () => { await vid.del(ex); viewExercise(ex); };
-  $('#lsave').onclick = () => { const val = $('#lnk').value.trim(); if (val && !/^https?:\/\//i.test(val)) return toast('Link musi zaczynać się od https://'); if (val) links[ex] = val; else delete links[ex]; store.set('tr_links', links); toast('Zapisano'); viewExercise(ex); };
+  $('#lsave').onclick = () => {
+    const raw = $('#lnk').value.trim(); if (!raw) return toast('Wklej link');
+    const url = findUrl(raw); if (!url) return toast('To nie wygląda na link');
+    if (!ytParse(url) && !confirm('To nie jest link do YouTube – zapisać i tak (otworzy się w przeglądarce)?')) return;
+    links[ex] = url; store.set('tr_links', links); toast('Film przypisany ✔'); viewExercise(ex);
+  };
+  const lc = $('#lchange'); if (lc) lc.onclick = () => { $('#lbox').style.display = 'flex'; $('#lnk').select(); };
+  const lr = $('#lrm'); if (lr) lr.onclick = () => { if (confirm('Usunąć film z tego ćwiczenia?')) { delete links[ex]; store.set('tr_links', links); viewExercise(ex); } };
 }
 
 // ---------- Progres ----------
 function seriesFor(ex) {
   const E = EXERCISES[ex];
-  return history(ex).reverse().map(h => {
+  return exHistory(ex).reverse().map(h => {
     const a = analyse(h);
     const top = E.time ? Math.max(...a.done.map(s => s.r)) : a.w;
     const vol = a.done.reduce((s, x) => s + (x.w || 0) * (x.r || 0), 0);
@@ -378,7 +416,7 @@ function chartFor(ex) {
 function viewProgress(sel) {
   setHead('Progres');
   if (!sessions.length) { app.innerHTML = '<div class="empty">📈<br>Tu pojawią się wykresy po pierwszym zapisanym treningu.</div>'; return; }
-  const used = Object.keys(EXERCISES).filter(ex => history(ex).length);
+  const used = Object.keys(EXERCISES).filter(ex => exHistory(ex).length);
   sel = sel && used.includes(sel) ? sel : used[0];
   const sorted = [...sessions].sort((a, b) => b.date - a.date);
   const vol = s => s.items.reduce((a, it) => a + it.sets.reduce((b, x) => b + (x.w || 0) * (EXERCISES[it.ex].time ? 0 : x.r || 0), 0), 0);
@@ -680,6 +718,31 @@ function viewNewEx(id) {
   };
 }
 
+// Udostępnianie z YouTube → przypisanie filmu do ćwiczenia
+function viewShare() {
+  setHead('Przypisz film', '#/');
+  const url = sessionStorage.getItem('tr_shared');
+  if (!url) return location.hash = '#/';
+  const y = ytParse(url);
+  const inPlan = [...new Set(PLAN.flatMap(d => d.items.map(i => i.ex)))].filter(ex => EXERCISES[ex]);
+  const rest = Object.keys(EXERCISES).filter(ex => !inPlan.includes(ex)).sort((a, b) => EXERCISES[a].name.localeCompare(EXERCISES[b].name, 'pl'));
+  const row = ex => `<button class="card row pick" data-ex="${ex}"><span class="thumb sm">${figureSvg(ex, 1)}</span><span class="grow" style="text-align:left"><b>${esc(EXERCISES[ex].name)}</b>${links[ex] ? '<div class="muted small">ma już film – zostanie zastąpiony</div>' : ''}</span>›</button>`;
+  app.innerHTML = `<div class="card">${y ? `<img src="https://i.ytimg.com/vi/${y.id}/mqdefault.jpg" alt="" style="width:100%;border-radius:10px;margin-bottom:8px" onerror="this.remove()">` : ''}
+    <b>Do którego ćwiczenia przypisać ten film?</b><div class="muted small" style="word-break:break-all">${esc(url)}</div></div>
+    <h2 style="font-size:16px;margin:4px 0 8px">Z Twojego planu</h2>${inPlan.map(row).join('')}
+    <details><summary style="font-size:15px;margin:10px 0">Pozostałe ćwiczenia (${rest.length})</summary>${rest.map(row).join('')}</details>`;
+  app.querySelectorAll('.pick').forEach(b => b.onclick = () => {
+    links[b.dataset.ex] = url; store.set('tr_links', links); sessionStorage.removeItem('tr_shared');
+    toast('Film przypisany ✔'); location.hash = '#/ex/' + b.dataset.ex;
+  });
+}
+{
+  const sp = new URLSearchParams(location.search);
+  const shared = findUrl(sp.get('url')) || findUrl(sp.get('text')) || findUrl(sp.get('title'));
+  if (shared) { sessionStorage.setItem('tr_shared', shared); window.history.replaceState(null, '', location.pathname + '#/share'); }
+  else if (sp.toString()) window.history.replaceState(null, '', location.pathname + location.hash);
+}
+
 // ---------- Router ----------
 // Ekran nie gaśnie w trakcie treningu (Android/Chrome)
 let wakeLock = null;
@@ -700,6 +763,7 @@ function route() {
   else if (a === 'settings') viewSettings();
   else if (a === 'profile') viewProfile();
   else if (a === 'plan') viewPlan();
+  else if (a === 'share') viewShare();
   else if (a === 'newex') viewNewEx(b);
   else if (a === 'measure') viewMeasure(b);
   else viewHome();
