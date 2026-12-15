@@ -62,6 +62,21 @@ function ytParse(u) {
   return { id, short, start };
 }
 
+// Manekin 3D (ładowany na żądanie; bez WebGL zostaje ilustracja 2D)
+let live3d = [];
+const fig3dSlot = ex => FIG[ex]
+  ? `<div class="v3d" data-ex="${ex}">${figureSvg(ex, 0, 'anim big')}<span class="v3dhint">↔ przesuń palcem, aby obrócić · 2× stuknij = reset</span></div>`
+  : figureSvg(ex, 0, 'anim big');
+function mount3d(root) {
+  const boxes = root.querySelectorAll('.v3d'); if (!boxes.length) return;
+  import('./fig3d.js').then(m => boxes.forEach(box => {
+    if (!box.isConnected) return;
+    try { const h = m.mount(box, box.dataset.ex); box.querySelector('svg.fig')?.remove(); box.classList.add('on'); live3d.push(h); }
+    catch (e) { console.warn('3D niedostępne', e); }
+  })).catch(e => console.warn('3D niedostępne', e));
+}
+function drop3d() { live3d.forEach(h => h.dispose()); live3d = []; }
+
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
   document.body.append(t); setTimeout(() => t.remove(), 2200);
@@ -312,11 +327,11 @@ async function viewExercise(ex) {
     ${y ? (online ? `<div class="yt ${y.short ? 'short' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${y.id}?rel=0&playsinline=1&modestbranding=1${y.start ? '&start=' + y.start : ''}" title="Film instruktażowy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
       : `<div class="offnote">📶 Brak internetu – film z YouTube pojawi się, gdy wrócisz do sieci. Poniżej ilustracja i opis.</div>`) : ''}
     ${v ? `<video class="video" controls playsinline loop style="${y ? 'margin-top:10px' : ''}"></video>` : ''}
-    ${!y && !v ? figureSvg(ex, 0, 'anim big') : ''}
+    ${!y && !v ? fig3dSlot(ex) : ''}
     ${uses.map(({ d, i }) => `<div class="repsBig"><small>${esc(d.name)}${d.title ? ' · ' + esc(d.title) : ''}</small>${repsTxt(i, E)}${i.note ? `<em>${esc(i.note)}</em>` : ''}</div>`).join('')}
     <div class="chip" style="display:inline-block;margin-top:10px">${esc(E.muscles)}</div>
   </div>
-  ${y || v ? `<div class="card"><h3 style="font-size:15px;margin-bottom:8px">Ilustracja ruchu</h3>${figureSvg(ex, 0, 'anim big')}</div>` : ''}
+  ${y || v ? `<div class="card"><h3 style="font-size:15px;margin-bottom:8px">Ilustracja ruchu</h3>${fig3dSlot(ex)}</div>` : ''}
   <div class="card"><div class="frames" style="margin-top:0"><div>${figureSvg(ex, 0)}<span>1. Start</span></div><div>${figureSvg(ex, 1)}<span>2. ${FIG[ex]?.front ? 'Rozchylenie' : 'Koniec ruchu'}</span></div></div></div>
   <div class="card">
     <h3 style="font-size:15px;margin-bottom:8px">🎬 Mój film z YouTube</h3>
@@ -344,6 +359,7 @@ async function viewExercise(ex) {
   ${!E.time ? `<p class="muted small" style="margin:8px 0 0">Skok ciężaru: ${fmt(E.inc)} kg${E.db ? ' (na hantlę)' : ''}. Tempo: ok. 2 s w dół, kontrolowanie w górę.</p>` : ''}</div>
   <div class="card"><h3 style="font-size:16px;margin-bottom:8px">Twój progres</h3>${chartFor(ex)}</div>`;
   animateFigures(app);
+  mount3d(app);
   if (v) { const el = app.querySelector('video'); el.src = URL.createObjectURL(v); }
   $('#vfile').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -757,6 +773,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 function route() {
   const [, a, b] = location.hash.split('/');
   window.scrollTo(0, 0);
+  drop3d();
   if (a === 'day') viewDay(b);
   else if (a === 'ex') viewExercise(b);
   else if (a === 'progress') viewProgress();
