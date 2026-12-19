@@ -5,36 +5,34 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 
 ## W skrócie (30 sekund)
 - Repo `mgdesigns121/portfolio` = **portfolio MG Designs** (EN, strony dla firm psich, Vercel) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
-- Portfolio działa i jest kompletne w wersji 1 (3 realizacje, kontakt, OG, logo). Ostatnia zmiana: 2026-12-12.
+- Portfolio działa (3 realizacje, kontakt, OG, logo). 2026-12-19 wdrożono zatwierdzone „4 zdania” i CTA „Get a free look at your site” (na gałęzi roboczej, jeszcze nie w `main`).
 - Mój Trening ma wszystkie zamówione funkcje do v7 (manekin 3D). Czeka na uwagi Magdy z telefonu.
 - **Ceny usług MG Designs nie są ustalone.** Nie wpisuj żadnych cen.
 - **Budżet na wydatki: 0.** Nic nie wysyłaj ani nie publikuj publicznie bez zgody.
 
 ## Dokładny następny krok
-**Faza: „4 zdania” na portfolio (zadanie nr 1 w PROJECT_STATUS.md).**
+**Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednia faza („4 zdania” na portfolio) zakończona 2026-12-19.
 
-1. Zapytaj Magdę o potwierdzenie (jedna wiadomość, trzy punkty):
-   - Zdanie 1 (oznaczone w dokumencie jako domysł): *“Dog trainers, groomers and walkers who run the whole business from their phone and lose bookings because enquiries sit in Messenger for days.”* — zostawić, zawęzić (np. tylko groomerzy), czy zmienić?
-   - Czy CTA ma brzmieć *“Message me and I'll take a free look at your current page.”* (darmowy przegląd strony = nowa obietnica, której dziś na stronie nie ma)?
-   - Czy zdanie 3 (*“I'm a dog trainer myself. I built my own site and booking setup for Smart Bark Academy and use it every day.”*) może iść na stronę publicznie?
-2. Po potwierdzeniu edytuj tylko `index.html`:
-   - `<h1>` i `p.lead` w hero → zdania 1–2 (głos ciepły, en-GB, bez żargonu).
-   - Dodaj zdanie 3 jako krótki akapit „why me” (hero lub nad „Recent work”).
-   - Przyciski hero i nagłówek/akapit sekcji `#contact` → zdanie 4.
-   - Zaktualizuj `<meta name="description">`, `og:description`, `claude:search`, jeśli treść się zmieni.
-   - Nie ruszaj struktury, kolorów, zrzutów ani danych kontaktowych.
-3. Sprawdź w Chromium (Playwright jest zainstalowany) przy 375 px i 1280 px, jasny i ciemny tryb; brak poziomego scrolla.
-4. Commit na gałąź roboczą, push. Zaktualizuj PROJECT_STATUS.md (zadanie 1 → Zakończone, dziennik) i ten plik (nowy następny krok = zadanie 2: słowa klientów).
+Cel: zastąpić w hero i sekcji „What you get” słowa Magdy prawdziwymi słowami właścicieli firm psich w UK, tak żeby czytelnik pomyślał „to o mnie”.
+
+1. Zbierz 15–25 cytatów (bez danych osobowych, tylko treść + źródło) o tym, co frustruje trenerów, groomerów i walkerów w obsłudze klientów: zapytania w Messengerze/WhatsAppie, no-show, odpisywanie wieczorami, brak strony, ręczne rezerwacje. Źródła: Reddit (r/doggrooming, r/Dogtraining, r/smallbusinessuk), recenzje 1–2★ narzędzi rezerwacyjnych dla groomerów (np. na Trustpilot/Capterra), publiczne wątki w grupach. Na tym etapie tylko czytamy, nic nie publikujemy ani nie kontaktujemy nikogo.
+2. Zapisz cytaty jako prywatny szkic (np. sekcja w dokumencie „Cztery zdania – wszystkie projekty”; nie twórz nowego dokumentu, jeśli ten wystarczy) i pogrupuj w 3–5 tematów.
+3. Zaproponuj Magdzie poprawione zdanie 1 i 2 oraz nagłówki kart „What you get” ułożone z tych słów. Wdrażaj w `index.html` dopiero po jej akceptacji.
+4. Test z dokumentu: osoba spoza branży po przeczytaniu mówi, dla kogo to jest i co ma zrobić.
+5. Po zakończeniu: aktualizacja PROJECT_STATUS.md i tego pliku, commit + push.
+
+To zadanie dobrze nadaje się dla ChatGPT (research i teksty); Claude Code wdraża wynik w repo.
 
 Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwagi z telefonu, popraw, **podbij `CACHE` w `trening/sw.js` do `trening-v8`**, przetestuj offline.
 
 ## Otwarte pytania do Magdy
-1. Zdania 1, 3 i 4 dla stron firm psich (wyżej).
-2. Ceny: Start / Strona + rezerwacje / Pełny pakiet / Opieka — w £ (UK) i zł (PL)? Ile godzin zajmuje pełny pakiet i jaka jest minimalna stawka godzinowa?
-3. Czy pokazywać ceny „from £…” w portfolio?
-4. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
-5. Czy Vercel wdraża automatycznie z `main`? Czy Mój Trening ma być dostępny pod `/trening/` publicznie (obecnie tak, z `noindex`), czy przenieść go do osobnego repo?
+1. Ceny: Start / Strona + rezerwacje / Pełny pakiet / Opieka — w £ (UK) i zł (PL)? Ile godzin zajmuje pełny pakiet i jaka jest minimalna stawka godzinowa?
+2. Czy pokazywać ceny „from £…” w portfolio?
+3. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
+4. Czy Vercel wdraża automatycznie z `main`? Kiedy połączyć gałąź roboczą z `main` (zmiany „4 zdań” są na razie tylko na gałęzi, więc nie są jeszcze na żywej stronie)?
+5. Czy Mój Trening ma być dostępny pod `/trening/` publicznie (obecnie tak, z `noindex`), czy przenieść go do osobnego repo?
 6. Własna domena dla portfolio — tak/nie, limit kosztu?
+7. Ile czasu na tydzień możesz dać na darmowe przeglądy stron (żeby oferta nie zjadła Ci tygodnia)?
 
 ## Pułapki
 - Magda wgrywa pliki przez interfejs GitHuba do katalogu głównego — nie przenoś obrazów do podkatalogów.
