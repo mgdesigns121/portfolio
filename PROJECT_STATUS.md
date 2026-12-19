@@ -20,6 +20,7 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 | Podgląd linków | Open Graph + Twitter card z `thumb.png` 1200×630 (FB, WhatsApp). |
 | Komunikat (4 zdania) | Zatwierdzone 2026-12-19: dla kogo = trenerzy, groomerzy, walkerzy, którym zapytania giną w Messengerze; obietnica = strona, która rezerwuje za Ciebie; dowód = „I'm a dog trainer myself… Smart Bark Academy”; CTA = darmowy przegląd obecnej strony. |
 | Darmowy przegląd strony | Nowa oferta na stronie (zatwierdzona): klient wysyła link do strony/FB, Magda odpisuje, co by zmieniła. Bez ceny, bez zobowiązań. |
+| Adres strony | Bezpłatna subdomena `business.smartbarkacademy.com` (zamiast płatnej domeny), wskazuje na projekt w Vercel. Do czasu konfiguracji: portfolio-7yt3.vercel.app. |
 | Ceny na stronie | **Nie pokazujemy cen** w portfolio, dopóki Magda ich nie ustali. |
 | Trening | Bez serwera i kont; dane tylko w telefonie; PWA instalowalna; ekran nie gaśnie w trakcie treningu. |
 
@@ -54,7 +55,7 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 1. [ ] **Zebrać prawdziwe słowa klientów (Reddit, grupy FB, recenzje 1–2★) i podmienić nimi teksty** (szczegóły w HANDOVER.md).
 2. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
 3. [ ] Dodać wyniki w liczbach i opinię klienta (SBA / GMDR) — tylko prawdziwe dane od Magdy.
-4. [ ] Własna domena dla portfolio (wymaga zgody na koszt).
+4. [ ] **Adres: bezpłatna subdomena `business.smartbarkacademy.com`** (decyzja 2026-12-19). Kroki w HANDOVER.md. Robi Magda: domena w Vercel + rekord CNAME w Hostingerze. Potem agent podmienia `og:url`/`og:image` w `index.html`. Najpierw nowa strona musi trafić do `main`.
 5. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
 6. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
 7. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.

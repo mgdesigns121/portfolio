@@ -33,8 +33,15 @@ Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwa
 3. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
 4. Czy Vercel wdraża automatycznie z `main`? Kiedy połączyć gałąź roboczą z `main` (zmiany „4 zdań” są na razie tylko na gałęzi, więc nie są jeszcze na żywej stronie)?
 5. Czy Mój Trening ma być dostępny pod `/trening/` publicznie (obecnie tak, z `noindex`), czy przenieść go do osobnego repo?
-6. Własna domena dla portfolio — tak/nie, limit kosztu?
+6. Subdomena `business.smartbarkacademy.com`: czy rekord CNAME w Hostingerze i domena w Vercel są już dodane? (instrukcja niżej)
 7. Ile czasu na tydzień możesz dać na darmowe przeglądy stron (żeby oferta nie zjadła Ci tygodnia)?
+
+## Podpięcie subdomeny business.smartbarkacademy.com (robi Magda, bezpłatnie)
+1. Nowa strona musi być w `main` (Vercel wdraża produkcję z `main`).
+2. Vercel → projekt `portfolio-7yt3` → Settings → Domains → Add → `business.smartbarkacademy.com`. Vercel pokaże rekord CNAME do wpisania.
+3. Hostinger → Domeny → smartbarkacademy.com → DNS / Nameservers → Dodaj rekord: typ **CNAME**, nazwa **business**, cel = dokładnie to, co pokazał Vercel (zwykle `cname.vercel-dns.com`), TTL domyślny. **Nie ruszaj** rekordów `@` i `www` — na nich działa strona SBA.
+4. Poczekaj (od kilku minut do kilku godzin), aż Vercel pokaże „Valid Configuration”; certyfikat HTTPS włączy się sam.
+5. Agent: podmienia `og:url` i `og:image` w `index.html` na `https://business.smartbarkacademy.com/`, commit, aktualizacja dokumentacji. Opcjonalnie link „For dog businesses” na smartbarkacademy.com (osobna strona, poza tym repo).
 
 ## Pułapki
 - Magda wgrywa pliki przez interfejs GitHuba do katalogu głównego — nie przenoś obrazów do podkatalogów.
