@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — stan projektu
 
-Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (wyprzedza `main` o commity z dokumentacją i „4 zdaniami”)
+Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (zsynchronizowana z `main` 2026-12-19; nowa strona jest w `main`)
 
 ## 1. Cel
 **Portfolio MG Designs** — zdobyć pierwszych płacących klientów na strony www (i w dalszej kolejności rezerwacje/automatyzacje) wśród małych firm psich w UK: trenerów, groomerów, dog walkerów, sitterów, daycare, boardingu i schronisk. Strona ma pokazać realne realizacje i prowadzić do kontaktu (e-mail / WhatsApp).
@@ -121,4 +121,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-15 | Claude Code | Manekin 3D (v7) | `6d7cbe0` |
 | 2026-12-19 | Claude Code | Pakiet przekazania (CLAUDE/STATUS/HANDOVER) | `d1ee04d` |
 | 2026-12-19 | Claude Code | Portfolio: „4 zdania” + darmowy przegląd strony | `db1b637` |
-| 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | ten commit |
+| 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | `9a76b0e` |
+| 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3` |

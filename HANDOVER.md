@@ -5,7 +5,7 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 
 ## W skrócie (30 sekund)
 - Repo `mgdesigns121/portfolio` = **SBA-K9 Business Hub** (EN, czarno-czerwona strona sprzedająca rozwiązania dla dog business, Vercel) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
-- 2026-12-19: strona przebudowana z MG Designs na SBA-K9 Business Hub (czarno-czerwony, krzykliwy styl, 6 problemów → 6 rozwiązań → dowód, CTA darmowy przegląd). Na gałęzi roboczej, jeszcze nie w `main`.
+- 2026-12-19: strona przebudowana z MG Designs na SBA-K9 Business Hub (czarno-czerwony, krzykliwy styl, 6 problemów → 6 rozwiązań → dowód, CTA darmowy przegląd). W `main` od 2026-12-19.
 - Mój Trening ma wszystkie zamówione funkcje do v7 (manekin 3D). Czeka na uwagi Magdy z telefonu.
 - **Ceny usług MG Designs nie są ustalone.** Nie wpisuj żadnych cen.
 - **Budżet na wydatki: 0.** Nic nie wysyłaj ani nie publikuj publicznie bez zgody.
@@ -37,7 +37,7 @@ Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwa
 7. Ile czasu na tydzień możesz dać na darmowe przeglądy stron (żeby oferta nie zjadła Ci tygodnia)?
 
 ## Podpięcie subdomeny business.smartbarkacademy.com (robi Magda, bezpłatnie)
-1. Nowa strona musi być w `main` (Vercel wdraża produkcję z `main`).
+1. ✅ Nowa strona jest w `main` (2026-12-19).
 2. Vercel → projekt `portfolio-7yt3` → Settings → Domains → Add → `business.smartbarkacademy.com`. Vercel pokaże rekord CNAME do wpisania.
 3. Hostinger → Domeny → smartbarkacademy.com → DNS / Nameservers → Dodaj rekord: typ **CNAME**, nazwa **business**, cel = dokładnie to, co pokazał Vercel (zwykle `cname.vercel-dns.com`), TTL domyślny. **Nie ruszaj** rekordów `@` i `www` — na nich działa strona SBA.
 4. Poczekaj (od kilku minut do kilku godzin), aż Vercel pokaże „Valid Configuration”; certyfikat HTTPS włączy się sam.
