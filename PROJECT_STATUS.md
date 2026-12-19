@@ -10,9 +10,10 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 ## 2. Zatwierdzone decyzje
 | Obszar | Decyzja |
 |---|---|
+| Marka strony | **SBA-K9 Business Hub** — ten sam biznes co SBA-K9, „wszystko dla dog business”. Styl czarno-czerwony, krzykliwy, problemy na pierwszym planie (2026-12-19). MG Designs zastąpione. |
 | Rynek portfolio | UK, język en-GB; adresat: małe firmy psie. Polski rynek ma osobną ofertę (dokument „Oferta PL”), nie w tym repo. |
 | Pozycjonowanie | „Jestem jedną z was” — trenerka psów, nie agencja. Dowód: własna strona i rezerwacje SBA. |
-| Struktura strony | Hero z wachlarzem 3 zrzutów → pasek liczb → Recent work → What you get (6 kart) → How it works (3 kroki) → Contact. |
+| Struktura strony | Hero (problem + 4 zdania) → taśma ostrzegawcza → 6 problemów (białe tło) → 6 rozwiązań powiązanych z problemami → Proof („built in a real dog business first” + 3 realizacje) → How it works (3 kroki) → czerwona sekcja kontaktu z darmowym przeglądem. |
 | Realizacje | Smart Bark Academy (Live), Greater Manchester Dobermann Rescue (Live), Suds & Pups (Concept, z działającą rezerwacją). |
 | Kontakt | maggiemgdesigns@gmail.com, tel./WhatsApp 07365 537514. Bez formularza. |
 | Technologia | Statyczny HTML, bez buildu, płaskie ścieżki plików; hosting Vercel (`portfolio-7yt3.vercel.app`). |
@@ -34,6 +35,7 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 - [x] Tagi Open Graph / WhatsApp — `28025fe`
 - [x] Logo MG Designs w nagłówku, favicon i stopka — `17d8043`
 - [x] Tryb ciemny, dostępność, reduced motion
+- [x] Przebudowa na SBA-K9 Business Hub: czarno-czerwony styl, problemy → rozwiązania → dowód, nowy favicon i obraz OG — 2026-12-19
 - [x] „4 zdania” w hero, meta opisach i sekcji kontaktu + CTA „Get a free look at your site” — 2026-12-19
 
 **Mój Trening** (2026-12-14 … 12-15)
@@ -60,9 +62,9 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 ## 6. Pliki i wersje
 | Ścieżka | Rola | Wersja / ostatni commit |
 |---|---|---|
-| `index.html` | Portfolio (cały CSS + JS inline; dane projektów w tablicy `P`, karty usług w `G`) | 2026-12-19 („4 zdania”) |
-| `favicon.svg` | Logo MG | `17d8043` |
-| `thumb.png` | Obraz OG 1200×630 | `7b6c196` |
+| `index.html` | Portfolio (cały CSS + JS inline; dane projektów w tablicy `P`, karty usług w `G`) | 2026-12-19 (SBA-K9 Business Hub) |
+| `favicon.svg` | Favicon „K9” czerwony | 2026-12-19 |
+| `thumb.png` | Obraz OG 1200×630 (zrzut nowego hero) | 2026-12-19 |
 | `smartbark.jpg`, `gmdr.jpg`, `suds.jpg` | Zrzuty realizacji | `2c6ed11` |
 | `trening/index.html` | Szkielet PWA | `9b65def` |
 | `trening/app.js` | Logika i widoki | `6d7cbe0` |
@@ -117,4 +119,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-14 | Claude Code | Mój Trening v1–v6 | `2a3fa9f`…`81855d7` |
 | 2026-12-15 | Claude Code | Manekin 3D (v7) | `6d7cbe0` |
 | 2026-12-19 | Claude Code | Pakiet przekazania (CLAUDE/STATUS/HANDOVER) | `d1ee04d` |
-| 2026-12-19 | Claude Code | Portfolio: „4 zdania” + darmowy przegląd strony | ten commit |
+| 2026-12-19 | Claude Code | Portfolio: „4 zdania” + darmowy przegląd strony | `db1b637` |
+| 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | ten commit |

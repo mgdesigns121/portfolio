@@ -4,9 +4,9 @@ Czytaj w tej kolejności: **CLAUDE.md** (zasady) → **PROJECT_STATUS.md** (stan
 Po każdej zakończonej fazie zaktualizuj PROJECT_STATUS.md i HANDOVER.md (patrz „Protokół zmiany agenta” na dole).
 
 ## Właścicielka i projekt
-- Magdalena (Magda / Maggie) Zając, marka **MG Designs**. Trenerka psów (Smart Bark Academy, Bolton UK), projektuje strony i automatyzacje dla małych firm z branży psiej.
+- Magdalena (Magda / Maggie) Zając, marka **SBA-K9** (dawniej też MG Designs). Trenerka psów (Smart Bark Academy, Bolton UK), projektuje strony i automatyzacje dla małych firm z branży psiej.
 - Repozytorium `mgdesigns121/portfolio` zawiera dwie niezależne rzeczy:
-  1. **Portfolio** (`/index.html`) — strona „Websites for dog businesses”, po angielsku (en-GB), dla klientów w UK.
+  1. **SBA-K9 Business Hub** (`/index.html`, dawniej portfolio MG Designs) — strona sprzedająca rozwiązania dla dog business, po angielsku (en-GB), dla klientów w UK.
   2. **Mój Trening** (`/trening/`) — prywatna aplikacja PWA (po polsku) do prowadzenia treningu siłowego offline. Nie jest produktem na sprzedaż i nie jest linkowana z portfolio (`noindex`).
 
 ## Twarde zasady
@@ -18,19 +18,23 @@ Po każdej zakończonej fazie zaktualizuj PROJECT_STATUS.md i HANDOVER.md (patrz
 6. **Nie wymyślaj faktów** (cen, liczb, wyników, opinii klientów). Brakujące dane oznaczaj `[do sprawdzenia]` i dopisz do pytań w HANDOVER.md.
 7. Dane osobowe (e-mail, telefon) są już publiczne w portfolio — nie przenoś ich do innych usług bez zgody.
 
-## Branding MG Designs (portfolio)
-- **Głos:** codzienny, ciepły, „lokalna projektantka rozmawia z lokalnymi ludźmi od psów”. Brytyjski angielski (colour, organise, “faff”). Bez żargonu, bez nachalnej sprzedaży.
-- **Kolory (CSS vars w `index.html`):** tło `#ffffff` / dark `#17110d`; tusz `#241a14`; złoto (golden retriever) `#e9a83c`; jasne złoto `#fbe7bf`; czerwień smyczy (akcent) `#c4361f`; „Live” zielony `#1f7a4a`. Logo MG: brąz/tusz + niebieski `#1487b8` (dark `#4cc3f0`).
-- **Fonty:** Gabarito 600/800 (nagłówki), Nunito Sans 400–700 (tekst), z Google Fonts.
-- **Motyw:** łapy psa, „dog-show bench” — każda strona to zgłoszenie z rozetką Live / Concept.
-- **Logo:** inline SVG w `index.html` (nav) + `favicon.svg`.
+## Branding: SBA-K9 Business Hub (decyzja 2026-12-19)
+- Strona to **SBA-K9 Business Hub** — dział SBA-K9 (Smart Bark Academy), który sprzedaje rozwiązania dla dog business: strony, rezerwacje online z płatnościami, przypomnienia, automatyczne odpowiedzi, lokalne Google, lejki mailowe i posty AI. To ten sam biznes co SBA-K9, nie osobna marka. Nazwa MG Designs zniknęła ze strony (zostaje tylko w adresie e-mail).
+- **Styl:** czarno-czerwony, krzykliwy, „znak ostrzegawczy”. Najpierw problemy klienta (wielkie numerowane 01–06), potem rozwiązania („Fixes: Problem 0X”), potem dowód.
+- **Głos:** bezpośredni, głośny, słowami klienta, brytyjski angielski. Bez korpo-żargonu.
+- **Kolory:** czarny `#0b0b0b`, prawie czarny `#161616`, linie `#2a2a2a`, czerwony `#e10600` (tekst na czarnym `#ff3b30`), biały `#ffffff`, szary `#b4b4b4`, „Live” zielony `#3ddc84`. Sekcja problemów na białym tle dla kontrastu; pasek w biało-czerwone ukośne pasy (taśma ostrzegawcza).
+- **Fonty:** Anton (nagłówki, WIELKIE LITERY), Inter 400/600/800 (tekst), z Google Fonts.
+- **Logo:** czerwony prostokąt z białym „SBA-K9” + „Business Hub” małymi literami; favicon czerwony kwadrat „K9”.
+- Strona jest celowo tylko ciemna (`color-scheme: dark`), bez trybu jasnego.
+- Uwaga: w Canvie projekty SBA-K9 są zielone (baner, miniatury). Czarno-czerwony styl strony to decyzja Magdy z 2026-12-19; jeśli przyniesie gotowy wzór, dopasuj odcienie do niego.
 
 ## Wymagania jakościowe
 - Phone-first; sprawdzaj szerokości 375 px, 768 px, 1280 px. Brak poziomego przewijania.
-- Tryb jasny i ciemny (`light-dark()`), `prefers-reduced-motion`, widoczny `:focus-visible`, teksty alternatywne obrazów, kontrast WCAG AA.
+- `prefers-reduced-motion`, widoczny `:focus-visible`, teksty alternatywne obrazów, kontrast WCAG AA.
 - Bez frameworków i bez kroku budowania dla portfolio — jeden plik `index.html` + obrazy w katalogu głównym (Magda wgrywa pliki przez GitHub web, ścieżki muszą zostać płaskie).
 - Każde twierdzenie na stronie musi być prawdziwe (projekty „Live” naprawdę działają, koncept oznaczony jako koncept).
 - Teksty sprzedażowe: test „4 zdań” (dla kogo / co dostają / dlaczego uwierzyć / co zrobić) — patrz dokument „Cztery zdania”.
+- Budujemy w Claude Code (statyczny HTML). Gemini ani motyw WordPress (Astra) nie są podpięte do tego repo; zmiana technologii tylko po decyzji Magdy.
 
 ## Mój Trening — zasady techniczne
 - Czysty JS, bez frameworka. Pliki: `app.js` (logika, widoki, hash-router), `data.js` (EXERCISES, TRAINER_PLAN), `figures.js` (ilustracje 2D SVG + pozy), `fig3d.js` (zbudowany bundle), `src/fig3d.src.js` (źródło manekina 3D), `sw.js`, `manifest.webmanifest`.

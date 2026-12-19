@@ -4,14 +4,14 @@ Data: **2026-12-19** · od: Claude Code · do: następny agent (Claude Code lub 
 Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 
 ## W skrócie (30 sekund)
-- Repo `mgdesigns121/portfolio` = **portfolio MG Designs** (EN, strony dla firm psich, Vercel) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
-- Portfolio działa (3 realizacje, kontakt, OG, logo). 2026-12-19 wdrożono zatwierdzone „4 zdania” i CTA „Get a free look at your site” (na gałęzi roboczej, jeszcze nie w `main`).
+- Repo `mgdesigns121/portfolio` = **SBA-K9 Business Hub** (EN, czarno-czerwona strona sprzedająca rozwiązania dla dog business, Vercel) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
+- 2026-12-19: strona przebudowana z MG Designs na SBA-K9 Business Hub (czarno-czerwony, krzykliwy styl, 6 problemów → 6 rozwiązań → dowód, CTA darmowy przegląd). Na gałęzi roboczej, jeszcze nie w `main`.
 - Mój Trening ma wszystkie zamówione funkcje do v7 (manekin 3D). Czeka na uwagi Magdy z telefonu.
 - **Ceny usług MG Designs nie są ustalone.** Nie wpisuj żadnych cen.
 - **Budżet na wydatki: 0.** Nic nie wysyłaj ani nie publikuj publicznie bez zgody.
 
 ## Dokładny następny krok
-**Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednia faza („4 zdania” na portfolio) zakończona 2026-12-19.
+**Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednie fazy (4 zdania, rebranding na SBA-K9 Business Hub) zakończone 2026-12-19.
 
 Cel: zastąpić w hero i sekcji „What you get” słowa Magdy prawdziwymi słowami właścicieli firm psich w UK, tak żeby czytelnik pomyślał „to o mnie”.
 
@@ -26,6 +26,8 @@ To zadanie dobrze nadaje się dla ChatGPT (research i teksty); Claude Code wdra�
 Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwagi z telefonu, popraw, **podbij `CACHE` w `trening/sw.js` do `trening-v8`**, przetestuj offline.
 
 ## Otwarte pytania do Magdy
+0. Czy masz gotowy czarno-czerwony wzór SBA-K9 (Canva/plik)? W Canvie znalazłam tylko zielone projekty SBA-K9. Jeśli tak, dopasuję odcienie.
+0b. Adres e-mail na stronie to nadal maggiemgdesigns@gmail.com — zmienić na adres SBA (np. contact@smartbarkacademy.com)?
 1. Ceny: Start / Strona + rezerwacje / Pełny pakiet / Opieka — w £ (UK) i zł (PL)? Ile godzin zajmuje pełny pakiet i jaka jest minimalna stawka godzinowa?
 2. Czy pokazywać ceny „from £…” w portfolio?
 3. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
@@ -38,7 +40,7 @@ Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwa
 - Magda wgrywa pliki przez interfejs GitHuba do katalogu głównego — nie przenoś obrazów do podkatalogów.
 - `trening/fig3d.js` to bundle (≈570 KB) — edytuj `trening/src/fig3d.src.js` i przebuduj (komenda w CLAUDE.md).
 - Klucze `localStorage` `tr_*` przechowują realną historię treningów — bez migracji ich nie zmieniaj.
-- Artefakt „Websites for dog businesses” to stara kopia portfolio — nie aktualizuj go równolegle ani nie twórz nowej kopii; źródłem jest `index.html`.
+- Artefakt „Websites for dog businesses” to stara kopia portfolio (styl złoty, MG Designs) — nie aktualizuj go równolegle ani nie twórz nowej kopii; źródłem jest `index.html`.
 - Higgsfield i reklamy zużywają pieniądze — tylko po zgodzie z kwotą.
 
 ## Jak przekazać pracę dalej
