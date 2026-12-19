@@ -1,0 +1,117 @@
+# PROJECT_STATUS.md — stan projektu
+
+Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (identyczna z `main` w chwili pisania, commit `6d7cbe0` + ten pakiet dokumentacji)
+
+## 1. Cel
+**Portfolio MG Designs** — zdobyć pierwszych płacących klientów na strony www (i w dalszej kolejności rezerwacje/automatyzacje) wśród małych firm psich w UK: trenerów, groomerów, dog walkerów, sitterów, daycare, boardingu i schronisk. Strona ma pokazać realne realizacje i prowadzić do kontaktu (e-mail / WhatsApp).
+
+**Mój Trening** — prywatna aplikacja offline na telefon z Androidem: plan od trenera (4 dni), instrukcje ćwiczeń, dziennik ciężarów, progres i sugestie kg, kilka osób na jednym telefonie.
+
+## 2. Zatwierdzone decyzje
+| Obszar | Decyzja |
+|---|---|
+| Rynek portfolio | UK, język en-GB; adresat: małe firmy psie. Polski rynek ma osobną ofertę (dokument „Oferta PL”), nie w tym repo. |
+| Pozycjonowanie | „Jestem jedną z was” — trenerka psów, nie agencja. Dowód: własna strona i rezerwacje SBA. |
+| Struktura strony | Hero z wachlarzem 3 zrzutów → pasek liczb → Recent work → What you get (6 kart) → How it works (3 kroki) → Contact. |
+| Realizacje | Smart Bark Academy (Live), Greater Manchester Dobermann Rescue (Live), Suds & Pups (Concept, z działającą rezerwacją). |
+| Kontakt | maggiemgdesigns@gmail.com, tel./WhatsApp 07365 537514. Bez formularza. |
+| Technologia | Statyczny HTML, bez buildu, płaskie ścieżki plików; hosting Vercel (`portfolio-7yt3.vercel.app`). |
+| Podgląd linków | Open Graph + Twitter card z `thumb.png` 1200×630 (FB, WhatsApp). |
+| Ceny na stronie | **Nie pokazujemy cen** w portfolio, dopóki Magda ich nie ustali. |
+| Trening | Bez serwera i kont; dane tylko w telefonie; PWA instalowalna; ekran nie gaśnie w trakcie treningu. |
+
+## 3. Ceny (stan wiedzy)
+- **Strony / pakiety MG Designs: NIEUSTALONE.** W „Oferta PL” są 4 pakiety z `[cena]`: Start (rezerwacje online), Strona + rezerwacje, Pełny pakiet, Opieka (mies.). Zasada wyceny pilotażu: cena pilotażu ≥ godziny × stawka minimalna; cena pełna = pilotaż × 2; zaliczka 50%; 2 rundy poprawek; koszty narzędzi płaci klient na swoim koncie.
+- Pilotaż: jedna firma za −50% w zamian za opinię i zgodę na portfolio — **jeszcze nie ogłoszony**.
+- Odniesienie z SBA (nie dotyczy MG Designs): ocena behawioralna £75.
+
+## 4. Zakończone
+**Portfolio**
+- [x] Strona portfolio (EN) z 3 realizacjami, sekcjami usług i kontaktem — `9d5d29d`
+- [x] Zrzuty ekranu realizacji (`smartbark.jpg`, `gmdr.jpg`, `suds.jpg`) i `thumb.png`
+- [x] Tagi Open Graph / WhatsApp — `28025fe`
+- [x] Logo MG Designs w nagłówku, favicon i stopka — `17d8043`
+- [x] Tryb ciemny, dostępność, reduced motion
+
+**Mój Trening** (2026-12-14 … 12-15)
+- [x] PWA offline: plan trenera 4 dni, dziennik, progres, sugestie kg (e1RM Epleya), timer przerwy — `2a3fa9f`
+- [x] Wake Lock + skróty Androida do dni 1–4 — `15ab8c6`
+- [x] Ilustracje ćwiczeń, serie × powtórzenia, profil ciała z pomiarami — `9b65def`
+- [x] Wiele osób na jednym telefonie — `b290774`
+- [x] Edytor własnego planu, własne ćwiczenia, +10 ćwiczeń w bibliotece (32 łącznie) — `020eb4c`
+- [x] Film YouTube przy ćwiczeniu + udostępnianie z YouTube (share target) — `81855d7`
+- [x] Animowany manekin 3D z podświetlonymi mięśniami (three.js) — `6d7cbe0`
+
+**Dokumentacja**
+- [x] Pakiet przekazania: CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md — 2026-12-19
+
+## 5. Do zrobienia (kolejność wg „Cztery zdania → Kolejność pracy”)
+1. [ ] **Portfolio: wdrożyć „4 zdania” dla stron firm psich** w hero i sekcji kontaktu (szczegóły w HANDOVER.md). Wymaga potwierdzenia zdania 1 przez Magdę.
+2. [ ] Zebrać prawdziwe słowa klientów (Reddit, grupy FB, recenzje 1–2★) i podmienić nimi teksty.
+3. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
+4. [ ] Dodać wyniki w liczbach i opinię klienta (SBA / GMDR) — tylko prawdziwe dane od Magdy.
+5. [ ] Własna domena dla portfolio (wymaga zgody na koszt).
+6. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
+7. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
+8. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
+
+## 6. Pliki i wersje
+| Ścieżka | Rola | Wersja / ostatni commit |
+|---|---|---|
+| `index.html` | Portfolio (cały CSS + JS inline; dane projektów w tablicy `P`, karty usług w `G`) | `17d8043` (2026-12-12) |
+| `favicon.svg` | Logo MG | `17d8043` |
+| `thumb.png` | Obraz OG 1200×630 | `7b6c196` |
+| `smartbark.jpg`, `gmdr.jpg`, `suds.jpg` | Zrzuty realizacji | `2c6ed11` |
+| `trening/index.html` | Szkielet PWA | `9b65def` |
+| `trening/app.js` | Logika i widoki | `6d7cbe0` |
+| `trening/data.js` | 32 ćwiczenia + TRAINER_PLAN (d1–d4) | `020eb4c` |
+| `trening/figures.js` | Ilustracje 2D i pozy | `020eb4c` |
+| `trening/src/fig3d.src.js` | Źródło manekina 3D | `6d7cbe0` |
+| `trening/fig3d.js` | Bundle esbuild + three.js r187 — nie edytować ręcznie | `6d7cbe0` |
+| `trening/sw.js` | Service worker, `CACHE = 'trening-v7'` | `6d7cbe0` |
+| `trening/manifest.webmanifest` | Manifest, skróty, share_target | `81855d7` |
+| `trening/style.css`, `trening/icons/*` | Style, ikony | `6d7cbe0` / `2a3fa9f` |
+| `CLAUDE.md`, `PROJECT_STATUS.md`, `HANDOVER.md` | Dokumentacja przekazania | 2026-12-19 |
+
+## 7. Istniejące produkty i publikacje (NIE duplikować)
+**W repo / online**
+- Portfolio na Vercel: https://portfolio-7yt3.vercel.app/ (Mój Trening pod `/trening/`, jeśli Vercel wdraża `main` — do potwierdzenia).
+- Strony klientów (poza tym repo): smartbarkacademy.com (HTML/CSS, Hostinger), gmdobermannrescue.org.uk (WordPress, 20i).
+
+**Artefakty Claude (konto Magdy)**
+- „Websites for dog businesses” — publiczny, wcześniejsza wersja portfolio (źródłem prawdy jest teraz `index.html` w repo).
+- „Suds & Pups · Mobile Dog Grooming” — publiczny koncept, linkowany z portfolio: https://claude.ai/artifact/KqV2RouEwFUCipR8mbUDzu
+- „Cztery zdania – wszystkie projekty” (dokument) — komunikaty i kolejność pracy dla wszystkich marek.
+- „Portfolio – Magda | Usługi cyfrowe i szkolenie psów” (dokument, zakładki: opis + „Oferta PL” z pakietami, pilotażem, listą 10 firm do audytu i zasadami RODO).
+- „Strony dla kobiet w biznesie”, „Smart Bark Academy”, „Mój notatnik” — strony prywatne.
+- Inne (niezwiązane z tym repo): raporty behawioralne, CV, materiały kursów SBA, kosztorys i grafiki kursu pierwszej pomocy psa (16.01.2027), oferty Dobermanproject Center, research hoteli dla zwierząt, naklejki na vana SBA, ulotka SBA.
+
+**Automatyzacje**
+- W tym repo: **brak** (żadnych GitHub Actions, cronów, webhooków). Vercel wdraża stronę z GitHuba (konfiguracja po stronie Vercel, nie w repo).
+- W firmie SBA (poza repo, tylko do wiedzy): YouCanBook.me + Stripe (rezerwacje), Brevo (lejek z poradnikiem PDF), Bitly, Google Ads (lokalna kampania 20 mil), agent AI do postów (Claude Code), Payhip (produkty cyfrowe), Higgsfield/CapCut (awatar kursu). Nie twórz ich odpowiedników bez prośby.
+- Zadania zaplanowane Claude: brak utworzonych w ramach tego projektu.
+
+## 8. Integracje dostępne w sesjach Claude
+GitHub (`mgdesigns121/portfolio`), Canva, Gmail, Google Calendar, Google Drive, Higgsfield AI (płatne kredyty!), Claude Artifacts / Docs. Użycie — patrz zgody poniżej.
+
+## 9. Zgody i ograniczenia finansowe
+| Co | Status |
+|---|---|
+| Edycja plików w repo, commit i push na gałąź roboczą | ✅ dozwolone |
+| Pull request / merge do `main` | ❌ tylko na wyraźną prośbę |
+| Szkice (maile, dokumenty, prywatne artefakty) | ✅ dozwolone |
+| Wysyłka maili, publikacja postów, udostępnianie, kalendarz | ❌ każdorazowa zgoda |
+| Jakikolwiek wydatek (Higgsfield, reklamy, domena, hosting płatny, SMS) | ❌ **budżet 0 zł / £0** bez zgody w bieżącej rozmowie |
+| Kontakt „na zimno” z firmami w PL | ❌ zakazany (RODO/PKE) — tylko po zgodzie odbiorcy |
+| Wpisywanie cen, liczb, opinii | ❌ tylko dane potwierdzone przez Magdę |
+
+Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
+
+## 10. Dziennik zmian
+| Data | Agent | Zmiana | Commit |
+|---|---|---|---|
+| 2026-12-11 | Magda + Claude | Portfolio, zrzuty, OG | `9d5d29d`…`28025fe` |
+| 2026-12-12 | Magda + Claude | Logo MG Designs | `17d8043` |
+| 2026-12-14 | Claude Code | Mój Trening v1–v6 | `2a3fa9f`…`81855d7` |
+| 2026-12-15 | Claude Code | Manekin 3D (v7) | `6d7cbe0` |
+| 2026-12-19 | Claude Code | Pakiet przekazania (CLAUDE/STATUS/HANDOVER) | ten commit |
