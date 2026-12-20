@@ -15,6 +15,13 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - **Gemini:** lejki sprzedażowe dla SBA-K9 Business Hub (darmowy materiał → lista mailowa → oferta / darmowy przegląd strony). Wyniki Gemini Magda wkleja tutaj; Claude Code wdraża tylko to, co dotyczy strony.
 - Uwaga: istnieje już lejek SBA (poradnik PDF + Brevo) dla właścicieli psów — to inny odbiorca. Lejek Business Hub ma być osobny, dla firm psich, ale może użyć tych samych narzędzi (Brevo) bez zakładania nowych płatnych kont.
 
+## Wynik researchu słów klientów (2026-12-20)
+- Reddit i fora (petforums, champdogs, horseandhound, ukclimbing) są zablokowane w środowisku Claude Code: brak dosłownych cytatów.
+- Tematy z wyszukiwania (głównie strony dostawców oprogramowania, więc to ich wersja zdarzeń): powrót o 22:00 do setek wiadomości na WhatsAppie (tuftapp.com); admin i faktury wieczorami (pawloop.co.uk, tregovia.com, flawlesspaws.co.uk); wolna odpowiedź = utracony klient (singlefoundercompany.com); „how much?” i cisza (petforums.co.uk); no-show przy £55 za strzyżenie, raz w tygodniu = £2 860 rocznie (wyliczenie tuftapp.com); ok. 90% nowych klientów z internetu wg jednej właścicielki (beyourown.org).
+- Propozycje nowych tekstów hero i 6 problemów są w czacie z 2026-12-20 i czekają na akceptację Magdy.
+- Prawdziwe cytaty: Magda albo Gemini (który ma dostęp do Reddita) mogą je zebrać i wkleić tutaj.
+- Pliki .md i trening/src są wyłączone z publicznej strony przez `.vercelignore` (2026-12-20).
+
 ## Dokładny następny krok
 **Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednie fazy (4 zdania, rebranding na SBA-K9 Business Hub) zakończone 2026-12-19.
 
