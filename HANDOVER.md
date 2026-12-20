@@ -15,11 +15,19 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
-**Faza: grafiki i demo automatyzacji — ✅ OPUBLIKOWANA w `main` (2026-12-20, zgoda Magdy).**
-- Na żywej stronie: demo „See it work” (3 telefony), ikony problemów, 12 prawdziwych zdjęć (hero, Proof, galeria „Real dogs. Real training.”). Magda potwierdziła zgodę właścicieli wszystkich psów na zdjęciach.
-1. Magda sprawdza business.smartbarkacademy.com na telefonie (Vercel wdraża `main` automatycznie w ok. 1 min).
-2. Opcjonalnie: nowy `thumb.png` (obraz przy udostępnianiu linku) ze zdjęciem dobermana w hero.
-3. Następna faza (integracje, do decyzji Magdy): prawdziwa automatyczna odpowiedź (Messenger instant reply / WhatsApp Business away message — bezpłatne) i prawdziwy link do rezerwacji SBA. Grafiki AI (Canva/Higgsfield) tylko po zgodzie na koszt.
+**Faza: prawdziwe automatyzacje „Try it for real” (prośba Magdy 2026-12-20: „pokazać, że to naprawdę działa”).**
+Na gałęzi roboczej w `index.html` jest blok `#real` pod demo „See it work”. Konfiguracja: tablica `REAL` w skrypcie na końcu pliku. Karta pokazuje się tylko przy `on:true` i niepustym `url`, a cały blok jest ukryty, dopóki żadna karta nie jest włączona. Zasada: włączamy kartę dopiero wtedy, gdy Magda potwierdzi, że automatyzacja naprawdę działa.
+
+| # | Automatyzacja | Narzędzie (bezpłatne) | Kto | Stan |
+|---|---|---|---|---|
+| 1 | Natychmiastowa odpowiedź na WhatsApp | WhatsApp Business → Narzędzia firmowe → Wiadomość powitalna + Wiadomość o nieobecności | Magda w telefonie (numer 07365 537514) | czeka |
+| 2 | Rezerwacja darmowej rozmowy o stronie z automatycznym potwierdzeniem | Google Calendar → Harmonogram spotkań (appointment schedule), 15–20 min | Magda na komputerze, podaje link | czeka |
+| 3 | Automatyczny e-mail po prośbie o przegląd | Brevo (już używane w SBA) → formularz + automatyzacja „wyślij e-mail po zapisie” | Magda w Brevo, podaje link formularza | opcjonalnie, później |
+
+Kroki:
+1. Magda ustawia 1 (i ewentualnie 2), testuje z innego telefonu, przysyła link z 2.
+2. Claude Code ustawia `on:true` i `url`, testuje i pokazuje na gałęzi; „publikuj” → `main`.
+3. Teksty odpowiedzi WhatsApp: w rozmowie z 2026-12-20 (EN, uzupełnić czas odpowiedzi i link do rezerwacji SBA — `[do sprawdzenia]`).
 
 ## Audyt bezpieczeństwa (2026-12-20)
 Potwierdzone przez MAGGIE AI: HANDOVER.md i CLAUDE.md dają 404 na business.smartbarkacademy.com (działa `.vercelignore`). Claude Code nie ma dostępu sieciowego do subdomeny ani do panelu Vercel.
@@ -33,6 +41,7 @@ Znalezione problemy i rozwiązania:
 6. Publiczne pliki strony: index.html, obrazy, favicon, thumb.png, trening/* — bez danych wrażliwych. E-mail i telefon na stronie są publiczne celowo.
 
 ## Otwarte pytania do Magdy
+1. Czy WhatsApp na 07365 537514 to WhatsApp Business (wymagany do automatycznych odpowiedzi)? W jakim czasie zwykle odpowiadasz? Jaki link do rezerwacji SBA wpisać w odpowiedzi?
 2. Zmienisz repo na prywatne i włączysz ochronę starych wdrożeń w Vercel?
 3. E-mail na stronie: zostaje maggiemgdesigns@gmail.com czy zmienić na adres SBA?
 4. Ceny pakietów i opieki miesięcznej (decyzja Magdy, nie agentów).
