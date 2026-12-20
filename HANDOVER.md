@@ -1,6 +1,6 @@
 # HANDOVER.md — przekazanie pracy
 
-Data: **2026-12-19** · od: Claude Code · do: następny agent (Claude Code lub ChatGPT)
+Data: **2026-12-20** · od: Claude Code · do: następny agent (Claude Code lub ChatGPT)
 Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 
 ## W skrócie (30 sekund)
@@ -33,10 +33,10 @@ Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwa
 3. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
 4. Czy Vercel wdraża automatycznie z `main`? Kiedy połączyć gałąź roboczą z `main` (zmiany „4 zdań” są na razie tylko na gałęzi, więc nie są jeszcze na żywej stronie)?
 5. Czy Mój Trening ma być dostępny pod `/trening/` publicznie (obecnie tak, z `noindex`), czy przenieść go do osobnego repo?
-6. Subdomena `business.smartbarkacademy.com`: czy rekord CNAME w Hostingerze i domena w Vercel są już dodane? (instrukcja niżej)
 7. Ile czasu na tydzień możesz dać na darmowe przeglądy stron (żeby oferta nie zjadła Ci tygodnia)?
 
-## Podpięcie subdomeny business.smartbarkacademy.com (robi Magda, bezpłatnie)
+## Subdomena business.smartbarkacademy.com — ✅ DZIAŁA (2026-12-20)
+Poniżej zapis, jak to zrobiono (CNAME `business` → `5fb52e3d0e870185.vercel-dns-017.com`).
 1. ✅ Nowa strona jest w `main` (2026-12-19).
 2. Vercel → projekt `portfolio-7yt3` → Settings → Domains → Add → `business.smartbarkacademy.com`. Vercel pokaże rekord CNAME do wpisania.
 3. Hostinger → Domeny → smartbarkacademy.com → DNS / Nameservers → Dodaj rekord: typ **CNAME**, nazwa **business**, cel = dokładnie to, co pokazał Vercel (zwykle `cname.vercel-dns.com`), TTL domyślny. **Nie ruszaj** rekordów `@` i `www` — na nich działa strona SBA.

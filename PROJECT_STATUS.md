@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — stan projektu
 
-Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (zsynchronizowana z `main` 2026-12-19; nowa strona jest w `main`)
+Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (zsynchronizowana z `main` 2026-12-19; nowa strona jest w `main`)
 
 ## 1. Cel
 **Portfolio MG Designs** — zdobyć pierwszych płacących klientów na strony www (i w dalszej kolejności rezerwacje/automatyzacje) wśród małych firm psich w UK: trenerów, groomerów, dog walkerów, sitterów, daycare, boardingu i schronisk. Strona ma pokazać realne realizacje i prowadzić do kontaktu (e-mail / WhatsApp).
@@ -36,6 +36,7 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 - [x] Tagi Open Graph / WhatsApp — `28025fe`
 - [x] Logo MG Designs w nagłówku, favicon i stopka — `17d8043`
 - [x] Tryb ciemny, dostępność, reduced motion
+- [x] Strona działa na https://business.smartbarkacademy.com (CNAME w Hostingerze → Vercel), og:url/og:image podmienione — 2026-12-20
 - [x] Przebudowa na SBA-K9 Business Hub: czarno-czerwony styl, problemy → rozwiązania → dowód, nowy favicon i obraz OG — 2026-12-19
 - [x] „4 zdania” w hero, meta opisach i sekcji kontaktu + CTA „Get a free look at your site” — 2026-12-19
 
@@ -55,10 +56,9 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 1. [ ] **Zebrać prawdziwe słowa klientów (Reddit, grupy FB, recenzje 1–2★) i podmienić nimi teksty** (szczegóły w HANDOVER.md).
 2. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
 3. [ ] Dodać wyniki w liczbach i opinię klienta (SBA / GMDR) — tylko prawdziwe dane od Magdy.
-4. [ ] **Adres: bezpłatna subdomena `business.smartbarkacademy.com`** (decyzja 2026-12-19). Kroki w HANDOVER.md. Robi Magda: domena w Vercel + rekord CNAME w Hostingerze. Potem agent podmienia `og:url`/`og:image` w `index.html`. Najpierw nowa strona musi trafić do `main`.
-5. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
-6. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
-7. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
+4. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
+5. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
+6. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
 
 ## 6. Pliki i wersje
 | Ścieżka | Rola | Wersja / ostatni commit |
@@ -80,7 +80,7 @@ Ostatnia aktualizacja: **2026-12-19** · agent: Claude Code · gałąź: `claude
 
 ## 7. Istniejące produkty i publikacje (NIE duplikować)
 **W repo / online**
-- Portfolio na Vercel: https://portfolio-7yt3.vercel.app/ (Mój Trening pod `/trening/`, jeśli Vercel wdraża `main` — do potwierdzenia).
+- SBA-K9 Business Hub: **https://business.smartbarkacademy.com** (Vercel, projekt portfolio-7yt3; stary adres https://portfolio-7yt3.vercel.app/ też działa) (Mój Trening pod `/trening/`, jeśli Vercel wdraża `main` — do potwierdzenia).
 - Strony klientów (poza tym repo): smartbarkacademy.com (HTML/CSS, Hostinger), gmdobermannrescue.org.uk (WordPress, 20i).
 
 **Artefakty Claude (konto Magdy)**
@@ -122,4 +122,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-19 | Claude Code | Pakiet przekazania (CLAUDE/STATUS/HANDOVER) | `d1ee04d` |
 | 2026-12-19 | Claude Code | Portfolio: „4 zdania” + darmowy przegląd strony | `db1b637` |
 | 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | `9a76b0e` |
-| 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3` |
+| 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3`, `82613ee` |
+| 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | ten commit |
