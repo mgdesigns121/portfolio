@@ -15,12 +15,11 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
-**Faza: grafiki i demo automatyzacji — gotowe do przeglądu na gałęzi roboczej (NIE w `main`).**
-- `54c703f`: sekcja `#demo` „See it work” (3 interaktywne telefony: auto-odpowiedź o 22:14, rezerwacja z zaliczką, przypomnienie) + ikony SVG przy problemach 01–06.
-- Zdjęcia Magdy (12 sztuk, 2026-12-20): bez EXIF/GPS, zmniejszone do 1200–1400 px, JPG q78, płaskie ścieżki `sba-*.jpg`. Hero: `sba-hero-dobermann.jpg` (dwie kolumny na komputerze, pod tekstem na telefonie). Proof: `sba-magda-malinois.jpg` obok akapitu o SBA-K9. Galeria „Real dogs. Real training.” (10 zdjęć, 5/3/2 kolumny) na końcu sekcji Proof.
-1. Magda przegląda podgląd Vercel gałęzi i **potwierdza zgodę właścicieli psów** na zdjęciach (zwłaszcza szczenięta: rottweiler, owczarek, corgi, westie, rottweiler w skrzyni oraz Malinois). Psy bez zgody — usuwamy z galerii przed publikacją.
-2. Magda pisze „publikuj” → Claude Code przenosi do `main` (fast-forward) i aktualizuje dokumentację.
-3. Później (integracje, do decyzji Magdy): prawdziwa automatyczna odpowiedź (Messenger instant reply / WhatsApp Business away message — bezpłatne) i prawdziwy link do rezerwacji SBA zamiast demo. Grafiki AI (Canva/Higgsfield) tylko po zgodzie na koszt.
+**Faza: grafiki i demo automatyzacji — ✅ OPUBLIKOWANA w `main` (2026-12-20, zgoda Magdy).**
+- Na żywej stronie: demo „See it work” (3 telefony), ikony problemów, 12 prawdziwych zdjęć (hero, Proof, galeria „Real dogs. Real training.”). Magda potwierdziła zgodę właścicieli wszystkich psów na zdjęciach.
+1. Magda sprawdza business.smartbarkacademy.com na telefonie (Vercel wdraża `main` automatycznie w ok. 1 min).
+2. Opcjonalnie: nowy `thumb.png` (obraz przy udostępnianiu linku) ze zdjęciem dobermana w hero.
+3. Następna faza (integracje, do decyzji Magdy): prawdziwa automatyczna odpowiedź (Messenger instant reply / WhatsApp Business away message — bezpłatne) i prawdziwy link do rezerwacji SBA. Grafiki AI (Canva/Higgsfield) tylko po zgodzie na koszt.
 
 ## Audyt bezpieczeństwa (2026-12-20)
 Potwierdzone przez MAGGIE AI: HANDOVER.md i CLAUDE.md dają 404 na business.smartbarkacademy.com (działa `.vercelignore`). Claude Code nie ma dostępu sieciowego do subdomeny ani do panelu Vercel.
@@ -34,7 +33,6 @@ Znalezione problemy i rozwiązania:
 6. Publiczne pliki strony: index.html, obrazy, favicon, thumb.png, trening/* — bez danych wrażliwych. E-mail i telefon na stronie są publiczne celowo.
 
 ## Otwarte pytania do Magdy
-1. Czy masz zgodę właścicieli na pokazanie psów z galerii (szczególnie psy klientów)? Które usunąć?
 2. Zmienisz repo na prywatne i włączysz ochronę starych wdrożeń w Vercel?
 3. E-mail na stronie: zostaje maggiemgdesigns@gmail.com czy zmienić na adres SBA?
 4. Ceny pakietów i opieki miesięcznej (decyzja Magdy, nie agentów).
