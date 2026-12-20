@@ -41,7 +41,7 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Tagi Open Graph / WhatsApp — `28025fe`
 - [x] Logo MG Designs w nagłówku, favicon i stopka — `17d8043`
 - [x] Tryb ciemny, dostępność, reduced motion
-- [x] **Do przeglądu (gałąź robocza, NIE w `main`):** podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI (m.in. późne płatności, rozproszone dane klientów), 6 dopasowanych rozwiązań, kalkulator no-show — 2026-12-20
+- [x] **Opublikowane 2026-12-20 (w `main`, zaakceptowane przez Magdę):** podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI (m.in. późne płatności, rozproszone dane klientów), 6 dopasowanych rozwiązań, kalkulator no-show — 2026-12-20
 - [x] Audyt bezpieczeństwa (wyniki w HANDOVER.md) + `.vercelignore` dla plików .md — 2026-12-20
 - [x] Strona działa na https://business.smartbarkacademy.com (CNAME w Hostingerze → Vercel), og:url/og:image podmienione — 2026-12-20
 - [x] Przebudowa na SBA-K9 Business Hub: czarno-czerwony styl, problemy → rozwiązania → dowód, nowy favicon i obraz OG — 2026-12-19
@@ -60,7 +60,7 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Pakiet przekazania: CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md — 2026-12-19
 
 ## 5. Do zrobienia (kolejność wg „Cztery zdania → Kolejność pracy”)
-1. [ ] **Magda: przegląd zmian z 2026-12-20 i decyzja o publikacji** (przeniesienie do `main`).
+1. [ ] **Grafiki tematyczne na stronie** (prośba Magdy 2026-12-20) — w toku, szczegóły w HANDOVER.md.
 1b. [ ] **Magda: zabezpieczenia z audytu** (repo prywatne, ochrona starych wdrożeń Vercel) — HANDOVER.md.
 1c. [ ] Prawdziwe cytaty klientów — teraz zadanie MAGGIE AI.
 2. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
@@ -136,4 +136,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | `9a76b0e` |
 | 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3`, `82613ee` |
 | 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | `ca0850c`…`6bfe46c` |
-| 2026-12-20 | Claude Code | Aktualizacja wg MAGGIE AI: podtytuł, CTA, 6 problemów, kalkulator no-show, audyt bezpieczeństwa (tylko gałąź robocza) | ten commit |
+| 2026-12-20 | Claude Code | Aktualizacja wg MAGGIE AI: podtytuł, CTA, 6 problemów, kalkulator no-show, audyt bezpieczeństwa (tylko gałąź robocza) | `e7927d2` |
+| 2026-12-20 | Claude Code | Publikacja zmian z `e7927d2` do `main` po akceptacji Magdy | ten commit |

@@ -6,7 +6,7 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 ## W skrócie (30 sekund)
 - Repo `mgdesigns121/portfolio` (**publiczne**) = **SBA-K9 Business Hub** (EN, czarno-czerwona strona dla dog business, Vercel, https://business.smartbarkacademy.com) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
 - Żywa strona (`main`) = wersja z 2026-12-19/20 (rebranding, subdomena).
-- **Na gałęzi roboczej czeka do przeglądu** (2026-12-20): podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI, 6 dopasowanych rozwiązań, kalkulator no-show. NIE jest w `main`.
+- **Opublikowane 2026-12-20** (zaakceptowane przez Magdę): podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI, 6 dopasowanych rozwiązań, kalkulator no-show.
 - Ceny usług nieustalone — nie wpisywać. Budżet 0. Nic publicznego bez zgody.
 
 ## Podział pracy (od 2026-12-20)
@@ -15,9 +15,11 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
-1. **Magda przegląda zmiany** na podglądzie Vercel z gałęzi `claude/upbeat-knuth-9bghnp`: Vercel → projekt portfolio-7yt3 → Deployments → najnowszy wpis z tą gałęzią (Preview) → Visit. Do sprawdzenia: podtytuł, przycisk, 6 problemów, 6 rozwiązań, kalkulator (wpisz własne liczby na telefonie).
-2. Po akceptacji: Claude Code przenosi gałąź do `main` (fast-forward), sprawdza żywą stronę, aktualizuje dokumentację.
-3. Równolegle Magda wykonuje zabezpieczenia z sekcji „Audyt bezpieczeństwa” (punkty 1–2).
+**Faza: grafiki tematyczne na stronie** (prośba Magdy 2026-12-20: „musimy zacząć używać grafik tematycznych przede wszystkim”).
+1. Ustalić z Magdą źródło grafik (prawdziwe zdjęcia z SBA / własne ilustracje SVG / generowane AI — to ostatnie tylko po zgodzie na koszt).
+2. Zdjęcia: Magda wgrywa je przez GitHub web do katalogu głównego (płaskie ścieżki), JPG ok. 1600 px, z jej zgodą na użycie (właściciele psów — formularz Media Release SBA).
+3. Wdrożyć na gałęzi roboczej, pokazać do przeglądu, publikować po akceptacji.
+4. Równolegle Magda: zabezpieczenia z audytu (repo prywatne, ochrona starych wdrożeń Vercel).
 
 ## Audyt bezpieczeństwa (2026-12-20)
 Potwierdzone przez MAGGIE AI: HANDOVER.md i CLAUDE.md dają 404 na business.smartbarkacademy.com (działa `.vercelignore`). Claude Code nie ma dostępu sieciowego do subdomeny ani do panelu Vercel.
@@ -31,7 +33,6 @@ Znalezione problemy i rozwiązania:
 6. Publiczne pliki strony: index.html, obrazy, favicon, thumb.png, trening/* — bez danych wrażliwych. E-mail i telefon na stronie są publiczne celowo.
 
 ## Otwarte pytania do Magdy
-1. Akceptujesz zmiany z 2026-12-20 do publikacji?
 2. Zmienisz repo na prywatne i włączysz ochronę starych wdrożeń w Vercel?
 3. E-mail na stronie: zostaje maggiemgdesigns@gmail.com czy zmienić na adres SBA?
 4. Ceny pakietów i opieki miesięcznej (decyzja Magdy, nie agentów).
