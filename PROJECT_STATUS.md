@@ -78,6 +78,7 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 | `favicon.svg` | Favicon „K9” czerwony | 2026-12-19 |
 | `thumb.png` | Obraz OG 1200×630 (zrzut nowego hero) | 2026-12-19 |
 | `smartbark.jpg`, `gmdr.jpg`, `suds.jpg` | Zrzuty realizacji | `2c6ed11` |
+| `sba-*.jpg` (12 plików) | Prawdziwe zdjęcia SBA-K9: `sba-hero-dobermann` (hero), `sba-magda-malinois` (Proof), 10 w galerii. Bez EXIF/GPS. Psy klientów tylko za zgodą właścicieli | 2026-12-20 (gałąź robocza) |
 | `trening/index.html` | Szkielet PWA | `9b65def` |
 | `trening/app.js` | Logika i widoki | `6d7cbe0` |
 | `trening/data.js` | 32 ćwiczenia + TRAINER_PLAN (d1–d4) | `020eb4c` |
@@ -139,4 +140,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | `ca0850c`…`6bfe46c` |
 | 2026-12-20 | Claude Code | Aktualizacja wg MAGGIE AI: podtytuł, CTA, 6 problemów, kalkulator no-show, audyt bezpieczeństwa (tylko gałąź robocza) | `e7927d2` |
 | 2026-12-20 | Claude Code | Publikacja zmian z `e7927d2` do `main` po akceptacji Magdy | `bcdce41` |
-| 2026-12-20 | Claude Code | Demo automatyzacji „See it work” + ikony problemów (do przeglądu, gałąź robocza) | ten commit |
+| 2026-12-20 | Claude Code | Demo automatyzacji „See it work” + ikony problemów (do przeglądu, gałąź robocza) | `54c703f` |
+| 2026-12-20 | Claude Code | 12 prawdziwych zdjęć: hero, Proof, galeria „Real dogs. Real training.” (do przeglądu, gałąź robocza; czeka na potwierdzenie zgód właścicieli psów) | ten commit |

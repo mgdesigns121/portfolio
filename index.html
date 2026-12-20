@@ -156,6 +156,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .did li{padding-left:24px;position:relative}
 .did li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;background:var(--red)}
 .home{margin-bottom:22px;padding:22px 26px;border-left:6px solid var(--red);background:var(--bg);font-size:clamp(18px,1.8vw,22px);font-weight:600}
+/* photos */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero-pic{margin:0;position:relative;max-width:520px;justify-self:center;width:100%}
+.hero-pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:6px solid var(--red);box-shadow:14px 14px 0 #000,14px 14px 0 3px var(--red)}
+.hero-pic figcaption{position:absolute;left:-6px;bottom:18px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
+@media(min-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hero h1{font-size:clamp(46px,6.2vw,96px)}}
+.home-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:stretch;margin-bottom:22px}
+.home-row .home{margin:0;display:flex;align-items:center}
+.home-row img{display:block;width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;border:4px solid var(--red)}
+.gal-h{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,3.4vw,44px);margin:46px 0 16px;font-weight:400}
+.gal-h span{color:var(--red2)}
+.gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#161616;transition:transform .3s}
+.gal li{overflow:hidden;border-bottom:4px solid var(--red)}
+.gal li:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}.gal li:hover img{transform:none}}
+@media(max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.home-row{grid-template-columns:minmax(0,1fr)}.home-row img{max-height:420px;height:auto;aspect-ratio:3/4}.hero-pic img{box-shadow:8px 8px 0 #000,8px 8px 0 3px var(--red)}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;border-top:4px solid var(--red);padding-top:16px}
@@ -189,6 +207,7 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 
 <header class="band hero" id="top">
   <div class="wrap">
+    <div class="hero-txt">
     <span class="kicker">For dog trainers · groomers · walkers</span>
     <h1>Stop losing bookings <span class="red">while you're out with the dogs</span></h1>
     <p class="sub">You work with dogs. Your website should work for you.</p>
@@ -198,6 +217,8 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     <ul class="who" aria-label="Who we work with">
       <li>Dog trainers</li><li>Groomers</li><li>Dog walkers</li><li>Dog sitters</li><li>Daycare</li><li>Boarding</li><li>Rescues</li>
     </ul>
+    </div>
+    <figure class="hero-pic"><img src="sba-hero-dobermann.jpg" width="1400" height="1400" alt="Brown Dobermann sitting on cobbles, looking up and waiting for the next cue" fetchpriority="high"><figcaption>SBA-K9 · Bolton</figcaption></figure>
   </div>
 </header>
 <div class="tape" aria-hidden="true"></div>
@@ -281,8 +302,24 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
       <div><span class="kicker">Proof</span><h2>Built in a real dog business first</h2></div>
       <p>Two sites are live for real businesses in Greater Manchester. The third is a concept that shows grooming with online booking built in.</p>
     </div>
-    <p class="home">Before selling any of this, I built it for my own dog training business, SBA-K9. The website, booking with online payments, automatic emails and the AI that drafts my posts all run there every day.</p>
+    <div class="home-row">
+      <p class="home">Before selling any of this, I built it for my own dog training business, SBA-K9. The website, booking with online payments, automatic emails and the AI that drafts my posts all run there every day.</p>
+      <img src="sba-magda-malinois.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Magdalena working with a Malinois at the SBA-K9 indoor training hall">
+    </div>
     <div class="work" id="projects"></div>
+    <h3 class="gal-h">Real dogs. <span>Real training.</span></h3>
+    <ul class="gal" aria-label="Photos from SBA-K9 training">
+      <li><img src="sba-training-dobermanns.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Training session with two black Dobermanns on a lead"></li>
+      <li><img src="sba-dobermann-gate.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Brown Dobermann lying calmly by a gate"></li>
+      <li><img src="sba-dobermann-portrait.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Portrait of a black Dobermann"></li>
+      <li><img src="sba-dobermann-field.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="Brown Dobermann in a garden next to an agility jump"></li>
+      <li><img src="sba-dobermann-pair.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="Two black Dobermanns lying on the grass"></li>
+      <li><img src="sba-rottweiler-puppy.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="Rottweiler puppy at the training hall"></li>
+      <li><img src="sba-gsd-puppy.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="German Shepherd puppy"></li>
+      <li><img src="sba-corgi-puppy.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="Corgi puppy"></li>
+      <li><img src="sba-westie-puppy.jpg" width="676" height="1200" loading="lazy" decoding="async" alt="West Highland Terrier puppy"></li>
+      <li><img src="sba-rottweiler-box.jpg" width="554" height="1200" loading="lazy" decoding="async" alt="Young Rottweiler standing in a wooden box"></li>
+    </ul>
   </div>
 </section>
 
