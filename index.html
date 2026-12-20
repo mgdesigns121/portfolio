@@ -6,11 +6,11 @@
 <title>SBA-K9 Business Hub · Websites, bookings and automation for dog businesses</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="description" content="SBA-K9 Business Hub: websites, online booking, automatic replies and local marketing for dog trainers, groomers and walkers. Built and tested in a real dog training business first. Message us for a free look at your current page.">
+<meta name="description" content="SBA-K9 Business Hub: websites, online booking, automatic replies and local marketing for dog trainers, groomers and walkers. Built and tested in a real dog training business first. Message us for a free website review.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://business.smartbarkacademy.com/">
 <meta property="og:title" content="SBA-K9 Business Hub · Stop losing bookings">
-<meta property="og:description" content="Enquiries rotting in Messenger? Replying at 10pm? We build the website and booking system that books clients for you while you're out with the dogs. Free look at your current page.">
+<meta property="og:description" content="Enquiries rotting in Messenger? Replying at 10pm? We build the website and booking system that books clients for you while you're out with the dogs. Free website review.">
 <meta property="og:image" content="https://business.smartbarkacademy.com/thumb.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,6 +56,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 100% 0,#3a0300 0,transparent 55%),var(--bg)}
 .hero h1 .red{display:block}
+.hero .sub{margin:22px 0 0;font-weight:800;font-size:clamp(20px,2.2vw,28px);letter-spacing:.01em}
 .hero .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:40em;margin:24px 0 0}
 .hero .me{margin:18px 0 0;max-width:40em;padding-left:16px;border-left:5px solid var(--red);font-weight:600}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -73,6 +74,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .p p{margin:0;color:#444;font-size:16px}
 .cost{margin-top:36px;background:#0b0b0b;color:#fff;padding:24px 26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .cost p{margin:0;font-weight:800;font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:.02em}
+/* calculator */
+.calc{background:var(--bg2);border-top:4px solid var(--red)}
+.cform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.cform label{display:grid;gap:8px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.cform input{min-height:56px;width:100%;padding:0 16px;font:800 24px Inter,sans-serif;color:#fff;background:#0b0b0b;border:2px solid var(--line);border-radius:0}
+.cform input:focus-visible{outline:3px solid #fff;outline-offset:2px;border-color:var(--red)}
+.cres{margin-top:22px;background:var(--red);padding:22px 26px;display:grid;gap:4px}
+.cres span{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.cres output{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,9vw,96px);line-height:1}
+.cres small{font-size:15px;opacity:.9}
+.cnote{margin:14px 0 0;color:var(--soft);font-size:15px;max-width:52em}
 /* solutions */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:36px}
 .head p{margin:0;color:var(--soft);max-width:30em}
@@ -115,7 +127,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .contact .btn{width:100%}
 footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px;border-top:3px solid var(--red)}
 @media(max-width:900px){.plist,.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proj,.cta .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}}
-@media(max-width:600px){nav .links{display:none}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:20px;white-space:nowrap}nav .btn.small{white-space:nowrap;padding:0 12px;font-size:13px}.plist,.sol,.steps{grid-template-columns:minmax(0,1fr)}.p{padding-right:0}.p b{font-size:52px}.hero .acts .btn{width:100%}}
+@media(max-width:600px){.cform{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:20px;white-space:nowrap}nav .btn.small{white-space:nowrap;padding:0 12px;font-size:13px}.plist,.sol,.steps{grid-template-columns:minmax(0,1fr)}.p{padding-right:0}.p b{font-size:52px}.hero .acts .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -125,7 +137,7 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   <div class="wrap">
     <a class="logo" href="#top" aria-label="SBA-K9 Business Hub, back to top"><span class="mark">SBA-K9</span><small>Business<br>Hub</small></a>
     <div class="links"><a href="#problems">Problems</a><a href="#fixes">Solutions</a><a href="#proof">Proof</a></div>
-    <a class="btn small" href="#contact">Free site check</a>
+    <a class="btn small" href="#contact">Free website review</a>
   </div>
 </nav>
 
@@ -133,9 +145,10 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   <div class="wrap">
     <span class="kicker">For dog trainers · groomers · walkers</span>
     <h1>Stop losing bookings <span class="red">while you're out with the dogs</span></h1>
+    <p class="sub">You work with dogs. Your website should work for you.</p>
     <p class="lead">For dog trainers, groomers and walkers who run the whole business from their phone and lose bookings because enquiries sit in Messenger for days. We build the website that books clients for you.</p>
     <p class="me">I'm Magdalena, a dog trainer myself. I built my own site and booking setup for Smart Bark Academy (SBA-K9) and use it every day.</p>
-    <div class="acts"><a class="btn" href="#contact">Get a free look at your site</a><a class="btn ghost" href="#problems">Sound familiar?</a></div>
+    <div class="acts"><a class="btn" href="#contact">Get a free website review</a><a class="btn ghost" href="#problems">Sound familiar?</a></div>
     <ul class="who" aria-label="Who we work with">
       <li>Dog trainers</li><li>Groomers</li><li>Dog walkers</li><li>Dog sitters</li><li>Daycare</li><li>Boarding</li><li>Rescues</li>
     </ul>
@@ -149,6 +162,24 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     <h2>Your business is leaking clients</h2>
     <div class="plist" id="plist"></div>
     <div class="cost"><p>Every unanswered message is a client booking someone else.</p><a class="btn ghost" href="#fixes">Show me the fix</a></div>
+  </div>
+</section>
+
+<section class="band calc" id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <span class="kicker">No-show calculator</span>
+    <h2 id="calc-h">How much are no-shows costing your business?</h2>
+    <form class="cform" id="cform" novalidate>
+      <label>Price per appointment (£)<input id="c-price" type="number" inputmode="decimal" min="0" step="0.01" value="55"></label>
+      <label>Missed appointments per week<input id="c-miss" type="number" inputmode="decimal" min="0" step="0.5" value="1"></label>
+      <label>Working weeks per year<input id="c-weeks" type="number" inputmode="numeric" min="0" max="52" step="1" value="52"></label>
+    </form>
+    <div class="cres" aria-live="polite">
+      <span>Potential annual lost revenue</span>
+      <output id="c-out" for="c-price c-miss c-weeks">£2,860</output>
+      <small id="c-how">£55 × 1 missed a week × 52 weeks</small>
+    </div>
+    <p class="cnote">This is an estimate of potential lost revenue (money coming in), not lost profit and not a guaranteed saving. Your real figures will differ. Nothing you type here is saved or sent anywhere.</p>
   </div>
 </section>
 
@@ -177,7 +208,7 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   <div class="wrap">
     <div class="head"><div><span class="kicker">How it works</span><h2>No jargon. No faff.</h2></div><p>You stay with the dogs. I sort the tech.</p></div>
     <ol class="steps">
-      <li><b>Free look at your site</b><p>Send me your website or Facebook page. I'll tell you straight where you're losing clients.</p></li>
+      <li><b>Free website review</b><p>Send me your website or Facebook page. I'll tell you straight where you're losing clients.</p></li>
       <li><b>Clear plan</b><p>A short list of what to fix first, what it does for you and what it costs. No surprises.</p></li>
       <li><b>Built and handed over</b><p>I set it all up, show you how it works and stay on hand when you need a change.</p></li>
     </ol>
@@ -187,8 +218,8 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 <section class="band cta" id="contact">
   <div class="wrap">
     <div>
-      <h2>Get a free look at your current page</h2>
-      <p>Message me a link to your website or Facebook page and I'll tell you what I'd change. No site yet? Just tell me what you do. And if you know a trainer, groomer or walker who's drowning in messages, pass this on.</p>
+      <h2>Get a free website review</h2>
+      <p>Message me a link to your website or Facebook page and I'll review it for free and tell you what I'd change. No site yet? Just tell me what you do. And if you know a trainer, groomer or walker who's drowning in messages, pass this on.</p>
     </div>
     <div class="contact">
       <div class="row"><span>Email</span><b><a href="mailto:maggiemgdesigns@gmail.com">maggiemgdesigns@gmail.com</a></b></div>
@@ -205,20 +236,20 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PR=[
- ["Messages go unanswered","Enquiries sit in Messenger, WhatsApp and Instagram for days while you're out with the dogs."],
- ["Replying at 10pm","You spend your evenings answering the same questions about prices and dates."],
- ["Bookings go elsewhere","By the time you reply, they've booked with whoever answered first."],
- ["No-shows","No reminders and no deposit, so people forget or don't turn up."],
- ["No site, or an old one","People can't see what you offer or what it costs, so they don't get in touch."],
- ["Hard to find on Google","Someone nearby searches for a groomer or trainer, and finds someone else."]
+ ["Lost in Messenger and WhatsApp","Enquiries pile up across Messenger, WhatsApp and Instagram while you're out with the dogs. Some never get an answer."],
+ ["Admin at 10pm","Invoices, reminders and \u201care you free Tuesday?\u201d eat into every evening, long after the last dog has gone home."],
+ ["They booked whoever answered first","You replied the next morning. By then they'd already booked with someone else."],
+ ["No-shows and late payments","Missed appointments and chasing money cost you real income. Work out yours in the calculator below."],
+ ["Hard to find online","New clients look online first. If they can't find you, or can't see what you offer, they go elsewhere."],
+ ["Client details everywhere","Dog notes in your phone, bookings in a diary, payments in your banking app. Nothing in one place."]
 ];
 document.getElementById('plist').innerHTML=PR.map((p,i)=>`<div class="p"><b>0${i+1}</b><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 const SO=[
- ["Problems 05","A website that sells","Phone-first, in your clients' words, with clear services, prices and a big booking button."],
- ["Problems 01 · 03","Online booking and payments","Clients pick a service, date and time and pay up front. You wake up to bookings, not messages."],
- ["Problem 04","Automatic reminders","Emails or texts before each session, so fewer people forget or don't turn up."],
- ["Problem 02","Automatic replies","Answers to the questions you get every day go out on their own, day and night."],
- ["Problem 06","Found on Google locally","Google Business profile sorted and local Google Ads set up, so nearby owners find you."],
+ ["Problem 01","Automatic replies","The questions you get every day are answered straight away, day and night, with one link to book."],
+ ["Problems 02 \u00b7 03","Online booking and payments","Clients pick a service, date and time and pay up front. You wake up to bookings, not messages."],
+ ["Problem 04","Reminders and deposits","Automatic reminders before each appointment and payment taken at booking, so fewer people don't turn up."],
+ ["Problem 05","A website that gets found","Phone-first, in your clients' words, with your Google Business profile and local search sorted."],
+ ["Problem 06","Everything in one place","Bookings, client and dog details and payments together in one system, not five apps."],
  ["Bonus","Posts and email lists","A free guide that collects emails, plus an AI helper that drafts your social posts in your voice."]
 ];
 document.getElementById('sol').innerHTML=SO.map(s=>`<div class="s"><span class="fix">Fixes: ${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
@@ -237,6 +268,10 @@ const P=[
   did:["Working online booking: pick a service, date and time","Soft, cheerful colours that suit a grooming brand","Packages and prices laid out clearly","Designed phone-first, as most clients book on the go"]}
 ];
 document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj"><a class="shot" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="Homepage of ${esc(p.name)}" loading="lazy"></a><div><span class="tag ${p.live?'live':'concept'}">${p.live?'Live':'Concept'}</span><h3>${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div><p>${esc(p.text)}</p><ul class="did">${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><a class="btn small ghost" href="${esc(p.url)}" target="_blank" rel="noopener">View the site →</a></div></article>`).join('');
+{const $=id=>document.getElementById(id);const gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});const n2=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});const gbp2=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:2});
+const val=(id,max)=>{let v=parseFloat(String($(id).value).replace(',','.'));if(!isFinite(v)||v<0)v=0;if(max!=null&&v>max)v=max;return v};
+const calc=()=>{const p=val('c-price'),m=val('c-miss'),w=val('c-weeks',52);$('c-out').textContent=gbp.format(p*m*w);$('c-how').textContent=`${p%1?gbp2.format(p).replace(/\.(\d)$/,'.$10'):gbp2.format(p)} \u00d7 ${n2.format(m)} missed a week \u00d7 ${n2.format(w)} weeks`};
+$('cform').addEventListener('input',calc);$('cform').addEventListener('submit',e=>e.preventDefault());$('c-weeks').addEventListener('change',e=>{if(parseFloat(e.target.value)>52)e.target.value=52;calc()});calc()}
 document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('maggiemgdesigns@gmail.com');b.textContent='Copied!'}catch(_){b.textContent='maggiemgdesigns@gmail.com'}setTimeout(()=>b.textContent='Copy email address',2200)});
 }
 </script>

@@ -20,7 +20,11 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 | Podgląd linków | Open Graph + Twitter card z `thumb.png` 1200×630 (FB, WhatsApp). |
 | Komunikat (4 zdania) | Zatwierdzone 2026-12-19: dla kogo = trenerzy, groomerzy, walkerzy, którym zapytania giną w Messengerze; obietnica = strona, która rezerwuje za Ciebie; dowód = „I'm a dog trainer myself… Smart Bark Academy”; CTA = darmowy przegląd obecnej strony. |
 | Darmowy przegląd strony | Nowa oferta na stronie (zatwierdzona): klient wysyła link do strony/FB, Magda odpisuje, co by zmieniła. Bez ceny, bez zobowiązań. |
-| Podział pracy | Claude Code = strona i teksty; Gemini = lejki sprzedażowe (2026-12-20). |
+| Podział pracy | Claude Code = technika (strona, GitHub, Vercel, domeny, bezpieczeństwo, integracje, rezerwacje, automatyzacje, Mój Trening). MAGGIE AI (ChatGPT) = research, sprzedaż, marketing, branding, produkty cyfrowe, Etsy/Payhip, kampanie (2026-12-20; zastępuje wcześniejszy podział z Gemini). |
+| Model biznesowy | SBA-K9 Digital = gotowe produkty cyfrowe i Business OS; SBA-K9 Business Hub = indywidualne strony, integracje, automatyzacje, docelowo opieka miesięczna. Amber Solvine Studio = osobna marka (MAGGIE AI). |
+| Hero (2026-12-20) | Nagłówek bez zmian; podtytuł „You work with dogs. Your website should work for you.”; CTA „Get a free website review”. |
+| Kalkulator no-show | cena × nieobecności/tydz. × tygodnie (domyślnie £55 × 1 × 52 = £2,860), „potential annual lost revenue”, z zastrzeżeniem, że to szacunek przychodu, nie zysk ani gwarantowana oszczędność. Działa w przeglądarce, nic nie zapisuje ani nie wysyła, zero kosztów. |
+| Publikacja | Zmiany najpierw na gałęzi roboczej (podgląd), do `main` po akceptacji Magdy. |
 | Adres strony | Bezpłatna subdomena `business.smartbarkacademy.com` (zamiast płatnej domeny), wskazuje na projekt w Vercel. Do czasu konfiguracji: portfolio-7yt3.vercel.app. |
 | Ceny na stronie | **Nie pokazujemy cen** w portfolio, dopóki Magda ich nie ustali. |
 | Trening | Bez serwera i kont; dane tylko w telefonie; PWA instalowalna; ekran nie gaśnie w trakcie treningu. |
@@ -37,6 +41,8 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Tagi Open Graph / WhatsApp — `28025fe`
 - [x] Logo MG Designs w nagłówku, favicon i stopka — `17d8043`
 - [x] Tryb ciemny, dostępność, reduced motion
+- [x] **Do przeglądu (gałąź robocza, NIE w `main`):** podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI (m.in. późne płatności, rozproszone dane klientów), 6 dopasowanych rozwiązań, kalkulator no-show — 2026-12-20
+- [x] Audyt bezpieczeństwa (wyniki w HANDOVER.md) + `.vercelignore` dla plików .md — 2026-12-20
 - [x] Strona działa na https://business.smartbarkacademy.com (CNAME w Hostingerze → Vercel), og:url/og:image podmienione — 2026-12-20
 - [x] Przebudowa na SBA-K9 Business Hub: czarno-czerwony styl, problemy → rozwiązania → dowód, nowy favicon i obraz OG — 2026-12-19
 - [x] „4 zdania” w hero, meta opisach i sekcji kontaktu + CTA „Get a free look at your site” — 2026-12-19
@@ -54,12 +60,14 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Pakiet przekazania: CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md — 2026-12-19
 
 ## 5. Do zrobienia (kolejność wg „Cztery zdania → Kolejność pracy”)
-1. [ ] **Zebrać prawdziwe słowa klientów (Reddit, grupy FB, recenzje 1–2★) i podmienić nimi teksty** (szczegóły w HANDOVER.md).
+1. [ ] **Magda: przegląd zmian z 2026-12-20 i decyzja o publikacji** (przeniesienie do `main`).
+1b. [ ] **Magda: zabezpieczenia z audytu** (repo prywatne, ochrona starych wdrożeń Vercel) — HANDOVER.md.
+1c. [ ] Prawdziwe cytaty klientów — teraz zadanie MAGGIE AI.
 2. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
 3. [ ] Dodać wyniki w liczbach i opinię klienta (SBA / GMDR) — tylko prawdziwe dane od Magdy.
 4. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
 5. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
-6. [ ] **Lejek sprzedażowy Business Hub — robi Gemini.** Po otrzymaniu wyników: dodać na stronę element lejka (np. darmowy materiał + zapis), bez nowych płatnych narzędzi.
+6. [ ] **Lejek sprzedażowy Business Hub — robi MAGGIE AI.** Po otrzymaniu wyników: dodać na stronę element lejka (np. darmowy materiał + zapis), bez nowych płatnych narzędzi.
 7. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
 
 ## 6. Pliki i wersje
@@ -81,6 +89,8 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 | `CLAUDE.md`, `PROJECT_STATUS.md`, `HANDOVER.md` | Dokumentacja przekazania | 2026-12-19 |
 
 ## 7. Istniejące produkty i publikacje (NIE duplikować)
+**Inne gałęzie w tym repo (nie ruszać, inne projekty):** `claude/clever-hopper-830uv1` — kolorowanka KDP „Cozy Bakery Friends” (17.12.2026, produkt cyfrowy → domena MAGGIE AI); `claude/adoring-wright-lbdwzw` — bez własnych zmian.
+
 **W repo / online**
 - SBA-K9 Business Hub: **https://business.smartbarkacademy.com** (Vercel, projekt portfolio-7yt3; stary adres https://portfolio-7yt3.vercel.app/ też działa) (Mój Trening pod `/trening/`, jeśli Vercel wdraża `main` — do potwierdzenia).
 - Strony klientów (poza tym repo): smartbarkacademy.com (HTML/CSS, Hostinger), gmdobermannrescue.org.uk (WordPress, 20i).
@@ -125,4 +135,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-19 | Claude Code | Portfolio: „4 zdania” + darmowy przegląd strony | `db1b637` |
 | 2026-12-19 | Claude Code | Rebranding na SBA-K9 Business Hub (czarno-czerwony, problem-first) | `9a76b0e` |
 | 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3`, `82613ee` |
-| 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | ten commit |
+| 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | `ca0850c`…`6bfe46c` |
+| 2026-12-20 | Claude Code | Aktualizacja wg MAGGIE AI: podtytuł, CTA, 6 problemów, kalkulator no-show, audyt bezpieczeństwa (tylko gałąź robocza) | ten commit |

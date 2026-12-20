@@ -1,4 +1,4 @@
-# CLAUDE.md — instrukcje stałe dla agentów (Claude Code, ChatGPT)
+# CLAUDE.md — instrukcje stałe dla agentów (Claude Code, MAGGIE AI / ChatGPT)
 
 Czytaj w tej kolejności: **CLAUDE.md** (zasady) → **PROJECT_STATUS.md** (stan) → **HANDOVER.md** (następny krok).
 Po każdej zakończonej fazie zaktualizuj PROJECT_STATUS.md i HANDOVER.md (patrz „Protokół zmiany agenta” na dole).
@@ -9,12 +9,18 @@ Po każdej zakończonej fazie zaktualizuj PROJECT_STATUS.md i HANDOVER.md (patrz
   1. **SBA-K9 Business Hub** (`/index.html`, dawniej portfolio MG Designs) — strona sprzedająca rozwiązania dla dog business, po angielsku (en-GB), dla klientów w UK.
   2. **Mój Trening** (`/trening/`) — prywatna aplikacja PWA (po polsku) do prowadzenia treningu siłowego offline. Nie jest produktem na sprzedaż i nie jest linkowana z portfolio (`noindex`).
 
+## Podział pracy (decyzja Magdy 2026-12-20)
+- **Claude Code:** rozwój techniczny Business Hub; GitHub, Vercel, domeny i bezpieczeństwo; integracje, systemy rezerwacji, automatyzacje; aplikacja Mój Trening.
+- **MAGGIE AI (ChatGPT):** research rynku i klientów; strategia sprzedaży, marketing, branding; produkty cyfrowe; sprzedaż Etsy i Payhip; materiały reklamowe i kampanie organiczne.
+- **Model biznesowy:** SBA-K9 Digital sprzedaje gotowe produkty cyfrowe i Business OS. SBA-K9 Business Hub oferuje indywidualne strony, integracje, automatyzacje i docelowo miesięczną opiekę techniczną. Oba kierunki wspierają się nawzajem. Amber Solvine Studio to odrębna marka prowadzona przez MAGGIE AI — nie mieszać jej z SBA-K9.
+- Research MAGGIE AI to badanie jakościowe, nie statystyki rynku i nie opinie klientów SBA-K9 — nie przedstawiaj go tak na stronie.
+
 ## Twarde zasady
 1. **Nie duplikuj.** Zanim stworzysz stronę, artefakt, dokument, post, automatyzację lub zadanie cykliczne — sprawdź listę w PROJECT_STATUS.md („Istniejące produkty i publikacje”). Jeśli coś istnieje, edytuj to, nie twórz nowego.
 2. **Zero wydatków bez wyraźnej zgody Magdy w bieżącej rozmowie.** Dotyczy m.in. kredytów Higgsfield, reklam (Google Ads, Meta), domen, płatnych planów, SMS-ów. Najpierw podaj koszt (np. `estimate_*_cost` / `balance`), potem pytaj.
 3. **Nic nie wysyłaj i nie publikuj publicznie bez zgody:** maile (Gmail), wydarzenia w kalendarzu, posty, udostępnianie plików, zmiana widoczności artefaktów. Szkice są OK.
 4. **Kontakt z firmami w Polsce:** żadnych maili/telefonów z ofertą bez wcześniejszej zgody odbiorcy (RODO + prawo komunikacji elektronicznej). Szczegóły w dokumencie „Portfolio – Magda”, zakładka „Oferta PL”.
-5. **Git:** pracuj na gałęzi wskazanej w sesji (obecnie `claude/upbeat-knuth-9bghnp`). Nie twórz PR, jeśli Magda nie poprosi. Nie wpisuj identyfikatorów modeli do commitów ani plików.
+5. **Git i publikacja:** pracuj na gałęzi wskazanej w sesji (obecnie `claude/upbeat-knuth-9bghnp`). **Zmiany na stronie najpierw do przeglądu** (podgląd Vercel z gałęzi roboczej); do `main` (= żywa strona) dopiero po akceptacji Magdy. Nie twórz PR, jeśli Magda nie poprosi. Repozytorium jest **publiczne** — nie zapisuj w nim danych klientów, haseł ani niczego, czego nie można pokazać światu. Nie wpisuj identyfikatorów modeli do commitów ani plików.
 6. **Nie wymyślaj faktów** (cen, liczb, wyników, opinii klientów). Brakujące dane oznaczaj `[do sprawdzenia]` i dopisz do pytań w HANDOVER.md.
 7. Dane osobowe (e-mail, telefon) są już publiczne w portfolio — nie przenoś ich do innych usług bez zgody.
 

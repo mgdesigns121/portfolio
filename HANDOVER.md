@@ -1,51 +1,42 @@
 # HANDOVER.md — przekazanie pracy
 
-Data: **2026-12-20** · od: Claude Code · do: następny agent (Claude Code lub ChatGPT)
+Data: **2026-12-20** · od: Claude Code · do: następny agent (Claude Code lub MAGGIE AI / ChatGPT)
 Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 
 ## W skrócie (30 sekund)
-- Repo `mgdesigns121/portfolio` = **SBA-K9 Business Hub** (EN, czarno-czerwona strona sprzedająca rozwiązania dla dog business, Vercel) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
-- 2026-12-19: strona przebudowana z MG Designs na SBA-K9 Business Hub (czarno-czerwony, krzykliwy styl, 6 problemów → 6 rozwiązań → dowód, CTA darmowy przegląd). W `main` od 2026-12-19.
-- Mój Trening ma wszystkie zamówione funkcje do v7 (manekin 3D). Czeka na uwagi Magdy z telefonu.
-- **Ceny usług MG Designs nie są ustalone.** Nie wpisuj żadnych cen.
-- **Budżet na wydatki: 0.** Nic nie wysyłaj ani nie publikuj publicznie bez zgody.
+- Repo `mgdesigns121/portfolio` (**publiczne**) = **SBA-K9 Business Hub** (EN, czarno-czerwona strona dla dog business, Vercel, https://business.smartbarkacademy.com) + **Mój Trening** (`/trening/`, prywatna PWA po polsku).
+- Żywa strona (`main`) = wersja z 2026-12-19/20 (rebranding, subdomena).
+- **Na gałęzi roboczej czeka do przeglądu** (2026-12-20): podtytuł hero, CTA „Get a free website review”, 6 problemów wg researchu MAGGIE AI, 6 dopasowanych rozwiązań, kalkulator no-show. NIE jest w `main`.
+- Ceny usług nieustalone — nie wpisywać. Budżet 0. Nic publicznego bez zgody.
 
-## Podział pracy (decyzja Magdy 2026-12-20)
-- **Claude Code (ta sesja):** strona SBA-K9 Business Hub — teksty, słowa klientów, zmiany w repo, publikacja.
-- **Gemini:** lejki sprzedażowe dla SBA-K9 Business Hub (darmowy materiał → lista mailowa → oferta / darmowy przegląd strony). Wyniki Gemini Magda wkleja tutaj; Claude Code wdraża tylko to, co dotyczy strony.
-- Uwaga: istnieje już lejek SBA (poradnik PDF + Brevo) dla właścicieli psów — to inny odbiorca. Lejek Business Hub ma być osobny, dla firm psich, ale może użyć tych samych narzędzi (Brevo) bez zakładania nowych płatnych kont.
-
-## Wynik researchu słów klientów (2026-12-20)
-- Reddit i fora (petforums, champdogs, horseandhound, ukclimbing) są zablokowane w środowisku Claude Code: brak dosłownych cytatów.
-- Tematy z wyszukiwania (głównie strony dostawców oprogramowania, więc to ich wersja zdarzeń): powrót o 22:00 do setek wiadomości na WhatsAppie (tuftapp.com); admin i faktury wieczorami (pawloop.co.uk, tregovia.com, flawlesspaws.co.uk); wolna odpowiedź = utracony klient (singlefoundercompany.com); „how much?” i cisza (petforums.co.uk); no-show przy £55 za strzyżenie, raz w tygodniu = £2 860 rocznie (wyliczenie tuftapp.com); ok. 90% nowych klientów z internetu wg jednej właścicielki (beyourown.org).
-- Propozycje nowych tekstów hero i 6 problemów są w czacie z 2026-12-20 i czekają na akceptację Magdy.
-- Prawdziwe cytaty: Magda albo Gemini (który ma dostęp do Reddita) mogą je zebrać i wkleić tutaj.
-- Pliki .md i trening/src są wyłączone z publicznej strony przez `.vercelignore` (2026-12-20).
+## Podział pracy (od 2026-12-20)
+- **Claude Code:** technika — strona, GitHub, Vercel, domeny, bezpieczeństwo, integracje, rezerwacje, automatyzacje, Mój Trening.
+- **MAGGIE AI (ChatGPT):** research, sprzedaż, marketing, branding, produkty cyfrowe (SBA-K9 Digital, Business OS), Etsy i Payhip, kampanie organiczne, lejki. Amber Solvine Studio = osobna marka MAGGIE AI.
+- Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
-**Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednie fazy (4 zdania, rebranding na SBA-K9 Business Hub) zakończone 2026-12-19.
+1. **Magda przegląda zmiany** na podglądzie Vercel z gałęzi `claude/upbeat-knuth-9bghnp`: Vercel → projekt portfolio-7yt3 → Deployments → najnowszy wpis z tą gałęzią (Preview) → Visit. Do sprawdzenia: podtytuł, przycisk, 6 problemów, 6 rozwiązań, kalkulator (wpisz własne liczby na telefonie).
+2. Po akceptacji: Claude Code przenosi gałąź do `main` (fast-forward), sprawdza żywą stronę, aktualizuje dokumentację.
+3. Równolegle Magda wykonuje zabezpieczenia z sekcji „Audyt bezpieczeństwa” (punkty 1–2).
 
-Cel: zastąpić w hero i sekcji „What you get” słowa Magdy prawdziwymi słowami właścicieli firm psich w UK, tak żeby czytelnik pomyślał „to o mnie”.
+## Audyt bezpieczeństwa (2026-12-20)
+Potwierdzone przez MAGGIE AI: HANDOVER.md i CLAUDE.md dają 404 na business.smartbarkacademy.com (działa `.vercelignore`). Claude Code nie ma dostępu sieciowego do subdomeny ani do panelu Vercel.
 
-1. Zbierz 15–25 cytatów (bez danych osobowych, tylko treść + źródło) o tym, co frustruje trenerów, groomerów i walkerów w obsłudze klientów: zapytania w Messengerze/WhatsAppie, no-show, odpisywanie wieczorami, brak strony, ręczne rezerwacje. Źródła: Reddit (r/doggrooming, r/Dogtraining, r/smallbusinessuk), recenzje 1–2★ narzędzi rezerwacyjnych dla groomerów (np. na Trustpilot/Capterra), publiczne wątki w grupach. Na tym etapie tylko czytamy, nic nie publikujemy ani nie kontaktujemy nikogo.
-2. Zapisz cytaty jako prywatny szkic (np. sekcja w dokumencie „Cztery zdania – wszystkie projekty”; nie twórz nowego dokumentu, jeśli ten wystarczy) i pogrupuj w 3–5 tematów.
-3. Zaproponuj Magdzie poprawione zdanie 1 i 2 oraz nagłówki kart „What you get” ułożone z tych słów. Wdrażaj w `index.html` dopiero po jej akceptacji.
-4. Test z dokumentu: osoba spoza branży po przeczytaniu mówi, dla kogo to jest i co ma zrobić.
-5. Po zakończeniu: aktualizacja PROJECT_STATUS.md i tego pliku, commit + push.
-
-Robi to Claude Code (decyzja 2026-12-20); Gemini w tym czasie pracuje nad lejkami.
-
-Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwagi z telefonu, popraw, **podbij `CACHE` w `trening/sw.js` do `trening-v8`**, przetestuj offline.
+Znalezione problemy i rozwiązania:
+1. **Repozytorium GitHub jest PUBLICZNE** — każdy może przeczytać CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md (zgody, plany biznesowe, plany cenowe, podział pracy) i całą historię zmian. **Rozwiązanie (robi Magda, bezpłatne):** GitHub → mgdesigns121/portfolio → Settings → General → Danger Zone → Change visibility → Private. Vercel Hobby obsługuje prywatne repo z konta osobistego; po zmianie sprawdź, czy kolejne wdrożenie przeszło. Uwaga: co już było publiczne, mogło zostać skopiowane — nie ma tam haseł ani danych klientów (sprawdzone), więc ryzyko jest biznesowe, nie techniczne.
+2. **Starsze wdrożenia Vercel** (sprzed `.vercelignore`) mają własne adresy `*.vercel.app` i nadal mogą serwować pliki .md. **Rozwiązanie:** Vercel → Settings → Deployment Protection → włącz „Vercel Authentication” dla „Standard Protection” (chroni wszystko poza domenami produkcyjnymi; dostępne w Hobby). Alternatywnie usuń stare wdrożenia w zakładce Deployments.
+3. **Brak sekretów w historii** — przeszukano wszystkie gałęzie (api key, token, password, secret, klucze Stripe): nic nie znaleziono.
+4. **Mój Trening jest publiczny** pod `/trening/` (z `noindex`). Dane treningowe są tylko w telefonie, więc nic nie wycieka; to kwestia wizerunku (prywatna aplikacja na domenie firmowej). Do decyzji Magdy: zostawić, czy przenieść do osobnego projektu.
+5. **Inne gałęzie w repo:** `claude/clever-hopper-830uv1` zawiera projekt kolorowanki KDP (pliki robocze, ID mediów). Po zmianie repo na prywatne przestanie być widoczny publicznie.
+6. Publiczne pliki strony: index.html, obrazy, favicon, thumb.png, trening/* — bez danych wrażliwych. E-mail i telefon na stronie są publiczne celowo.
 
 ## Otwarte pytania do Magdy
-0. Czy masz gotowy czarno-czerwony wzór SBA-K9 (Canva/plik)? W Canvie znalazłam tylko zielone projekty SBA-K9. Jeśli tak, dopasuję odcienie.
-0b. Adres e-mail na stronie to nadal maggiemgdesigns@gmail.com — zmienić na adres SBA (np. contact@smartbarkacademy.com)?
-1. Ceny: Start / Strona + rezerwacje / Pełny pakiet / Opieka — w £ (UK) i zł (PL)? Ile godzin zajmuje pełny pakiet i jaka jest minimalna stawka godzinowa?
-2. Czy pokazywać ceny „from £…” w portfolio?
-3. Wyniki w liczbach i opinie (SBA: rezerwacje przez stronę, pobrania poradnika; GMDR: liczba adopcji) — czy są i czy można je pokazać?
-4. Czy Vercel wdraża automatycznie z `main`? Kiedy połączyć gałąź roboczą z `main` (zmiany „4 zdań” są na razie tylko na gałęzi, więc nie są jeszcze na żywej stronie)?
-5. Czy Mój Trening ma być dostępny pod `/trening/` publicznie (obecnie tak, z `noindex`), czy przenieść go do osobnego repo?
-7. Ile czasu na tydzień możesz dać na darmowe przeglądy stron (żeby oferta nie zjadła Ci tygodnia)?
+1. Akceptujesz zmiany z 2026-12-20 do publikacji?
+2. Zmienisz repo na prywatne i włączysz ochronę starych wdrożeń w Vercel?
+3. E-mail na stronie: zostaje maggiemgdesigns@gmail.com czy zmienić na adres SBA?
+4. Ceny pakietów i opieki miesięcznej (decyzja Magdy, nie agentów).
+5. Mój Trening: zostaje pod `/trening/` czy osobno?
+6. Czarno-czerwony wzór SBA-K9 z Canvy — jeśli istnieje, dopasuję odcienie.
 
 ## Subdomena business.smartbarkacademy.com — ✅ DZIAŁA (2026-12-20)
 Poniżej zapis, jak to zrobiono (CNAME `business` → `5fb52e3d0e870185.vercel-dns-017.com`).
@@ -63,6 +54,6 @@ Poniżej zapis, jak to zrobiono (CNAME `business` → `5fb52e3d0e870185.vercel-d
 - Higgsfield i reklamy zużywają pieniądze — tylko po zgodzie z kwotą.
 
 ## Jak przekazać pracę dalej
-- **Do ChatGPT:** Magda wkleja zawartość HANDOVER.md (+ ewentualnie PROJECT_STATUS.md). ChatGPT oddaje gotowe teksty/decyzje; Claude Code zapisuje je w repo i aktualizuje dokumentację.
+- **Do MAGGIE AI (ChatGPT):** Magda wkleja zawartość HANDOVER.md (+ ewentualnie PROJECT_STATUS.md). ChatGPT oddaje gotowe teksty/decyzje; Claude Code zapisuje je w repo i aktualizuje dokumentację.
 - **Do Claude Code:** wystarczy otworzyć sesję w repo — CLAUDE.md ładuje się automatycznie.
 - Każdy agent na koniec fazy: aktualizuje PROJECT_STATUS.md (Zakończone + Dziennik zmian) i przepisuje sekcje „Dokładny następny krok” oraz „Otwarte pytania” w tym pliku.
