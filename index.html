@@ -69,6 +69,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .problems .kicker{color:var(--red)}
 .plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:4px solid #0b0b0b}
 .p{padding:26px 22px 28px 0;border-bottom:2px solid #e6e6e6}
+.p .ph{display:flex;align-items:center;justify-content:space-between;gap:12px}.p .ph svg{width:52px;height:52px;flex:none;color:#0b0b0b}
 .p b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:64px;line-height:1;color:var(--red)}
 .p h3{margin:8px 0 8px;color:#0b0b0b}
 .p p{margin:0;color:#444;font-size:16px}
@@ -94,6 +95,51 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .s .fix{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);margin-bottom:10px}
 .s h3{margin-bottom:10px}
 .s p{margin:0;color:var(--soft);font-size:16px}
+/* demos */
+.demo{background:#0b0b0b;border-top:4px solid var(--red)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.phone{margin:0;display:grid;gap:12px;align-content:start}
+.phone figcaption{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px;min-height:2.6em}
+.phone figcaption b{color:var(--red2);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin-right:6px}
+.screen{border:10px solid #2a2a2a;border-radius:34px;background:#e9e2d6;height:520px;overflow:hidden;display:flex;flex-direction:column;color:#111;font-size:15px;box-shadow:0 0 0 2px #444,0 20px 50px rgba(225,6,0,.18)}
+.screen.light{background:#fff}
+.appbar{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#0b0b0b;color:#fff}
+.appbar .av{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.appbar small{display:block;color:#9be7b6;font-size:12px}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:85%;padding:9px 12px;border-radius:14px;line-height:1.4;animation:pop .25s ease-out;white-space:pre-line}
+.bub.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.out{background:#d7f7c4;align-self:flex-end;border-bottom-right-radius:4px}
+.bub small{display:block;font-size:11px;color:#666;margin-top:3px;text-align:right}
+.bub .tag2{display:inline-block;background:#0b0b0b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 6px;margin-bottom:4px}
+.bub a.bk-link{display:inline-block;margin-top:6px;background:var(--red);color:#fff;padding:6px 10px;font-weight:800;text-decoration:none;font-size:13px}
+.typing{align-self:flex-end;background:#d7f7c4;border-radius:14px;padding:10px 14px}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#555;margin:0 2px;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.sysm{align-self:center;background:#0b0b0b;color:#fff;font-size:12px;font-weight:800;padding:6px 10px;letter-spacing:.04em;animation:pop .25s ease-out}
+.bk{flex:1;overflow:auto;padding:16px;display:grid;gap:10px;align-content:start}
+.bk h4{margin:0;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#555}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 12px;border:2px solid #111;background:#fff;color:#111;font:700 14px Inter,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{background:#111;color:#fff}
+.opts button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.pay{min-height:48px;border:0;background:var(--red);color:#fff;font:800 15px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.pay:disabled{background:#bbb}
+.done{background:#0b0b0b;color:#fff;padding:16px;display:grid;gap:6px;animation:pop .3s ease-out}
+.done b{color:#3ddc84;font-size:18px}
+.lock{background:linear-gradient(160deg,#3a0300,#0b0b0b 60%);color:#fff}
+.clock{text-align:center;font:200 64px/1 Inter,sans-serif;padding:34px 0 16px}
+.clock small{display:block;font-size:15px;font-weight:600;margin-top:6px;opacity:.8}
+.rm{padding:0 12px;display:grid;gap:10px}
+.note{background:rgba(255,255,255,.94);color:#111;border-radius:16px;padding:12px 14px;animation:drop .35s ease-out}
+.note .top{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:4px}
+.note .acts2{display:flex;gap:8px;margin-top:10px}
+.note .acts2 button{flex:1;min-height:40px;border:0;font:800 13px Inter,sans-serif;cursor:pointer;background:#111;color:#fff}
+.note .acts2 button.alt{background:#e6e6e6;color:#111}
+.note.ok{background:#3ddc84;color:#062b14}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:.25}}
 /* proof */
 .proof{background:var(--bg2)}
 .work{display:grid;gap:22px}
@@ -126,9 +172,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .contact .row b{font-size:18px;overflow-wrap:anywhere}
 .contact .btn{width:100%}
 footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px;border-top:3px solid var(--red)}
-@media(max-width:900px){.plist,.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proj,.cta .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}}
-@media(max-width:600px){.cform{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:20px;white-space:nowrap}nav .btn.small{white-space:nowrap;padding:0 12px;font-size:13px}.plist,.sol,.steps{grid-template-columns:minmax(0,1fr)}.p{padding-right:0}.p b{font-size:52px}.hero .acts .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.phones{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plist,.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proj,.cta .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}}
+@media(max-width:600px){.phones{grid-template-columns:minmax(0,1fr)}.screen{height:480px}.phone figcaption{min-height:0}.cform{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:20px;white-space:nowrap}nav .btn.small{white-space:nowrap;padding:0 12px;font-size:13px}.plist,.sol,.steps{grid-template-columns:minmax(0,1fr)}.p{padding-right:0}.p b{font-size:52px}.hero .acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.bub,.sysm,.note,.done{animation:none}.typing i{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -136,7 +182,7 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="SBA-K9 Business Hub, back to top"><span class="mark">SBA-K9</span><small>Business<br>Hub</small></a>
-    <div class="links"><a href="#problems">Problems</a><a href="#fixes">Solutions</a><a href="#proof">Proof</a></div>
+    <div class="links"><a href="#problems">Problems</a><a href="#fixes">Solutions</a><a href="#demo">See it work</a><a href="#proof">Proof</a></div>
     <a class="btn small" href="#contact">Free website review</a>
   </div>
 </nav>
@@ -193,6 +239,42 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   </div>
 </section>
 
+<section class="band demo" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker">See it work</span><h2>Watch the system do the work</h2></div>
+      <p>Three live demos with a made-up grooming business. Tap around: this is what your clients would see, and what lands on your phone.</p>
+    </div>
+    <div class="phones">
+      <figure class="phone" id="d-chat">
+        <figcaption><b>01</b> Message at 10:14pm, answered in seconds</figcaption>
+        <div class="screen">
+          <div class="appbar"><span class="av">🐾</span><div><strong>Suds &amp; Pups</strong><small>Automatic reply · on</small></div></div>
+          <div class="msgs" aria-live="polite"></div>
+        </div>
+        <button class="btn small ghost replay" type="button" data-replay>Play again</button>
+      </figure>
+      <figure class="phone" id="d-book">
+        <figcaption><b>02</b> Client books and pays a deposit</figcaption>
+        <div class="screen light">
+          <div class="appbar"><span class="av">🐾</span><div><strong>Book online</strong><small>Suds &amp; Pups · demo</small></div></div>
+          <div class="bk" aria-live="polite"></div>
+        </div>
+        <button class="btn small ghost replay" type="button" data-reset>Start again</button>
+      </figure>
+      <figure class="phone" id="d-rem">
+        <figcaption><b>03</b> Reminder goes out, no-show avoided</figcaption>
+        <div class="screen lock">
+          <div class="clock">09:00<small>Monday</small></div>
+          <div class="rm" aria-live="polite"></div>
+        </div>
+        <button class="btn small ghost replay" type="button" data-replay>Play again</button>
+      </figure>
+    </div>
+    <p class="cnote">Demo only: example business, example prices. Nothing is booked, paid or sent. In your system the services, prices, wording and reminders are yours.</p>
+  </div>
+</section>
+
 <section class="band proof" id="proof">
   <div class="wrap">
     <div class="head">
@@ -243,7 +325,15 @@ const PR=[
  ["Hard to find online","New clients look online first. If they can't find you, or can't see what you offer, they go elsewhere."],
  ["Client details everywhere","Dog notes in your phone, bookings in a diary, payments in your banking app. Nothing in one place."]
 ];
-document.getElementById('plist').innerHTML=PR.map((p,i)=>`<div class="p"><b>0${i+1}</b><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
+const IC=[
+ '<rect x="14" y="4" width="24" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="10" r="9" fill="#e10600"/><text x="40" y="14" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">37</text><path d="M20 18h12M20 25h9M20 32h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ '<circle cx="26" cy="26" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 13v13l-8 5" fill="none" stroke="#e10600" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 6l4-3M12 6L8 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ '<path d="M6 10h28v20H18l-8 7v-7H6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M34 26l12 12M46 26L34 38" stroke="#e10600" stroke-width="4" stroke-linecap="round"/>',
+ '<rect x="5" y="9" width="38" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M17 26l14 13M31 26L17 39" stroke="#e10600" stroke-width="4" stroke-linecap="round"/>',
+ '<circle cx="22" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 32l14 14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M22 15v9" stroke="#e10600" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="30" r="2.5" fill="#e10600"/>',
+ '<rect x="3" y="8" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="30" y="4" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="31" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="32" y="30" width="15" height="15" rx="3" fill="#e10600"/>'
+];
+document.getElementById('plist').innerHTML=PR.map((p,i)=>`<div class="p"><div class="ph"><b>0${i+1}</b><svg viewBox="0 0 50 50" aria-hidden="true">${IC[i]}</svg></div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 const SO=[
  ["Problem 01","Automatic replies","The questions you get every day are answered straight away, day and night, with one link to book."],
  ["Problems 02 \u00b7 03","Online booking and payments","Clients pick a service, date and time and pay up front. You wake up to bookings, not messages."],
@@ -272,6 +362,38 @@ document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj"><a
 const val=(id,max)=>{let v=parseFloat(String($(id).value).replace(',','.'));if(!isFinite(v)||v<0)v=0;if(max!=null&&v>max)v=max;return v};
 const calc=()=>{const p=val('c-price'),m=val('c-miss'),w=val('c-weeks',52);$('c-out').textContent=gbp.format(p*m*w);$('c-how').textContent=`${p%1?gbp2.format(p).replace(/\.(\d)$/,'.$10'):gbp2.format(p)} \u00d7 ${n2.format(m)} missed a week \u00d7 ${n2.format(w)} weeks`};
 $('cform').addEventListener('input',calc);$('cform').addEventListener('submit',e=>e.preventDefault());$('c-weeks').addEventListener('change',e=>{if(parseFloat(e.target.value)>52)e.target.value=52;calc()});calc()}
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+/* 01 auto reply */
+const chat=document.querySelector('#d-chat .msgs');let run=0;
+async function playChat(){const me=++run;chat.innerHTML='';const add=async(n,ms)=>{await wait(ms);if(me!==run)throw 0;chat.appendChild(n);chat.scrollTop=chat.scrollHeight};
+try{await add(el('div','bub in','Hi, how much is a full groom for a cocker spaniel? Any space next week?<small>22:14</small>'),300);
+const ty=el('div','typing','<i></i><i></i><i></i>');await add(ty,900);await wait(1300);ty.remove();
+await add(el('div','bub out','<span class="tag2">AUTO REPLY</span>\nHi! Thanks for your message 🐾 Full groom for a medium dog is from £55 (example price). You can see free slots and book straight away here:\n<a class="bk-link" href="#d-book">Book online →</a><small>22:14 ✓✓</small>'),0);
+await add(el('div','sysm','Owner: asleep 😴 · Enquiry answered in 3 seconds'),1100);
+await add(el('div','bub in','Perfect, just booked Tuesday 10:00!<small>22:17</small>'),1500);
+await add(el('div','sysm','New booking + £15 deposit · added to your diary'),900)}catch(e){}}
+document.querySelector('#d-chat [data-replay]').onclick=playChat;
+/* 02 booking */
+const bk=document.querySelector('#d-book .bk');const S={svc:null,day:null,time:null};
+const SV=[['Bath & brush','£35'],['Full groom','£55'],['Puppy intro','£25']],DY=['Mon','Tue','Wed','Thu'],TM=['09:00','10:00','11:30','14:00'],TAKEN={Mon:['09:00','10:00','14:00'],Wed:['11:30']};
+function drawBook(){bk.innerHTML='';
+const g=(title,arr,key,lab,dis)=>{bk.appendChild(el('h4','',title));const o=el('div','opts');arr.forEach(v=>{const b=el('button','',lab(v));b.type='button';const val=Array.isArray(v)?v[0]:v;b.setAttribute('aria-pressed',S[key]===val);if(dis&&dis(val)){b.disabled=true;b.setAttribute('aria-label',val+' taken')}b.onclick=()=>{S[key]=val;if(key==='day')S.time=null;drawBook()};o.appendChild(b)});bk.appendChild(o)};
+g('1. Service',SV,'svc',v=>v[0]+' · '+v[1]);g('2. Day',DY,'day',v=>v);
+if(S.day)g('3. Time',TM,'time',v=>v,v=>(TAKEN[S.day]||[]).includes(v));
+const p=el('button','pay','Book & pay £15 deposit');p.type='button';p.disabled=!(S.svc&&S.day&&S.time);
+p.onclick=async()=>{p.disabled=true;p.textContent='Processing…';await wait(900);bk.innerHTML='';const d=el('div','done',`<b>✓ Booked</b><span>${S.svc} · ${S.day} ${S.time}</span><span>Deposit £15 paid (demo, no real payment)</span><span>📩 Confirmation sent to the client</span><span>⏰ Reminder scheduled 24 hours before</span><span>📒 Client and dog details saved in one place</span>`);bk.appendChild(d)};bk.appendChild(p)}
+document.querySelector('#d-book [data-reset]').onclick=()=>{S.svc=S.day=S.time=null;drawBook()};drawBook();
+/* 03 reminder */
+const rm=document.querySelector('#d-rem .rm');let rr=0;
+async function playRem(){const me=++rr;rm.innerHTML='';await wait(700);if(me!==rr)return;
+const n=el('div','note','<div class="top"><span>🐾 Suds &amp; Pups</span><span>now</span></div><strong>Reminder: Bella\'s full groom is tomorrow at 10:00.</strong><div>Can you still make it?</div><div class="acts2"><button type="button">Yes, see you</button><button type="button" class="alt">Rebook</button></div>');rm.appendChild(n);
+const [y,no]=n.querySelectorAll('button');
+y.onclick=()=>{n.className='note ok';n.innerHTML='<strong>✓ Confirmed.</strong> The owner sees it in the diary. No chasing, no no-show.'};
+no.onclick=()=>{n.className='note ok';n.innerHTML='<strong>↻ Rebooked to Thursday 11:30.</strong> The empty slot goes straight back on sale.'}}
+document.querySelector('#d-rem [data-replay]').onclick=playRem;
+/* start when visible */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.id==='d-chat'?playChat():playRem()}}),{threshold:.35});
+io.observe(document.getElementById('d-chat'));io.observe(document.getElementById('d-rem'))}
 document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('maggiemgdesigns@gmail.com');b.textContent='Copied!'}catch(_){b.textContent='maggiemgdesigns@gmail.com'}setTimeout(()=>b.textContent='Copy email address',2200)});
 }
 </script>

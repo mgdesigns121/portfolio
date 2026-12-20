@@ -15,11 +15,12 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
-**Faza: grafiki tematyczne na stronie** (prośba Magdy 2026-12-20: „musimy zacząć używać grafik tematycznych przede wszystkim”).
-1. Ustalić z Magdą źródło grafik (prawdziwe zdjęcia z SBA / własne ilustracje SVG / generowane AI — to ostatnie tylko po zgodzie na koszt).
-2. Zdjęcia: Magda wgrywa je przez GitHub web do katalogu głównego (płaskie ścieżki), JPG ok. 1600 px, z jej zgodą na użycie (właściciele psów — formularz Media Release SBA).
-3. Wdrożyć na gałęzi roboczej, pokazać do przeglądu, publikować po akceptacji.
-4. Równolegle Magda: zabezpieczenia z audytu (repo prywatne, ochrona starych wdrożeń Vercel).
+**Faza: grafiki i demo automatyzacji** (prośba Magdy 2026-12-20: grafiki tematyczne + „uruchomić kilka automatyzacji, żeby widzieli, na czym to polega”).
+- Zrobione na gałęzi roboczej (NIE w `main`): sekcja `#demo` „See it work” — 3 interaktywne telefony: (1) auto-odpowiedź na wiadomość o 22:14, (2) rezerwacja usługi z zaliczką (zajęte terminy wyszarzone), (3) przypomnienie z przyciskami potwierdź / przełóż. Ikony SVG przy problemach 01–06. Wszystko w kodzie strony, bez kosztów, bez wysyłania danych.
+1. Magda przegląda podgląd Vercel gałęzi (Deployments → Preview → Visit) i pisze „publikuj” albo uwagi.
+2. Po akceptacji: Claude Code przenosi do `main` i aktualizuje dokumentację.
+3. Następnie: prawdziwe zdjęcia od Magdy (wgrywa przez GitHub web do katalogu głównego, JPG ~1600 px, ze zgodą właścicieli psów). Generowanie grafik AI (Canva/Higgsfield) tylko po zgodzie na koszt.
+4. Później (integracje, do decyzji Magdy): prawdziwa automatyczna odpowiedź (np. Messenger instant reply / WhatsApp Business away message — bezpłatne) i prawdziwy link do rezerwacji SBA zamiast demo.
 
 ## Audyt bezpieczeństwa (2026-12-20)
 Potwierdzone przez MAGGIE AI: HANDOVER.md i CLAUDE.md dają 404 na business.smartbarkacademy.com (działa `.vercelignore`). Claude Code nie ma dostępu sieciowego do subdomeny ani do panelu Vercel.

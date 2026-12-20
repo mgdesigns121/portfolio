@@ -60,7 +60,8 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Pakiet przekazania: CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md — 2026-12-19
 
 ## 5. Do zrobienia (kolejność wg „Cztery zdania → Kolejność pracy”)
-1. [ ] **Grafiki tematyczne na stronie** (prośba Magdy 2026-12-20) — w toku, szczegóły w HANDOVER.md.
+1. [ ] **Do przeglądu (gałąź robocza):** sekcja „See it work” z 3 interaktywnymi demo automatyzacji (auto-odpowiedź 22:14, rezerwacja z zaliczką, przypomnienie) w ramkach telefonów, ikony SVG przy 6 problemach, link „See it work” w menu. Przykładowa firma = koncept Suds & Pups, ceny oznaczone jako przykładowe, nic nie jest wysyłane ani płacone.
+1a. [ ] Prawdziwe zdjęcia (psy/praca SBA) — od Magdy, ze zgodą właścicieli psów (formularz Media Release).
 1b. [ ] **Magda: zabezpieczenia z audytu** (repo prywatne, ochrona starych wdrożeń Vercel) — HANDOVER.md.
 1c. [ ] Prawdziwe cytaty klientów — teraz zadanie MAGGIE AI.
 2. [ ] Ustalić ceny 3 pakietów + opieki (decyzja Magdy) i zdecydować, czy pokazać „from £…” na stronie.
@@ -137,4 +138,5 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-19 | Claude Code | Plan subdomeny + przeniesienie wszystkiego do `main` (za zgodą Magdy) | `efcdfb3`, `82613ee` |
 | 2026-12-20 | Claude Code | Subdomena działa; og:url/og:image na business.smartbarkacademy.com | `ca0850c`…`6bfe46c` |
 | 2026-12-20 | Claude Code | Aktualizacja wg MAGGIE AI: podtytuł, CTA, 6 problemów, kalkulator no-show, audyt bezpieczeństwa (tylko gałąź robocza) | `e7927d2` |
-| 2026-12-20 | Claude Code | Publikacja zmian z `e7927d2` do `main` po akceptacji Magdy | ten commit |
+| 2026-12-20 | Claude Code | Publikacja zmian z `e7927d2` do `main` po akceptacji Magdy | `bcdce41` |
+| 2026-12-20 | Claude Code | Demo automatyzacji „See it work” + ikony problemów (do przeglądu, gałąź robocza) | ten commit |
