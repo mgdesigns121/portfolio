@@ -10,6 +10,11 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - **Ceny usług MG Designs nie są ustalone.** Nie wpisuj żadnych cen.
 - **Budżet na wydatki: 0.** Nic nie wysyłaj ani nie publikuj publicznie bez zgody.
 
+## Podział pracy (decyzja Magdy 2026-12-20)
+- **Claude Code (ta sesja):** strona SBA-K9 Business Hub — teksty, słowa klientów, zmiany w repo, publikacja.
+- **Gemini:** lejki sprzedażowe dla SBA-K9 Business Hub (darmowy materiał → lista mailowa → oferta / darmowy przegląd strony). Wyniki Gemini Magda wkleja tutaj; Claude Code wdraża tylko to, co dotyczy strony.
+- Uwaga: istnieje już lejek SBA (poradnik PDF + Brevo) dla właścicieli psów — to inny odbiorca. Lejek Business Hub ma być osobny, dla firm psich, ale może użyć tych samych narzędzi (Brevo) bez zakładania nowych płatnych kont.
+
 ## Dokładny następny krok
 **Faza: słowa klientów (zadanie nr 1 w PROJECT_STATUS.md).** Poprzednie fazy (4 zdania, rebranding na SBA-K9 Business Hub) zakończone 2026-12-19.
 
@@ -21,7 +26,7 @@ Cel: zastąpić w hero i sekcji „What you get” słowa Magdy prawdziwymi sło
 4. Test z dokumentu: osoba spoza branży po przeczytaniu mówi, dla kogo to jest i co ma zrobić.
 5. Po zakończeniu: aktualizacja PROJECT_STATUS.md i tego pliku, commit + push.
 
-To zadanie dobrze nadaje się dla ChatGPT (research i teksty); Claude Code wdraża wynik w repo.
+Robi to Claude Code (decyzja 2026-12-20); Gemini w tym czasie pracuje nad lejkami.
 
 Jeśli Magda woli najpierw pracować nad aplikacją Mój Trening: zbierz jej uwagi z telefonu, popraw, **podbij `CACHE` w `trening/sw.js` do `trening-v8`**, przetestuj offline.
 

@@ -20,6 +20,7 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 | Podgląd linków | Open Graph + Twitter card z `thumb.png` 1200×630 (FB, WhatsApp). |
 | Komunikat (4 zdania) | Zatwierdzone 2026-12-19: dla kogo = trenerzy, groomerzy, walkerzy, którym zapytania giną w Messengerze; obietnica = strona, która rezerwuje za Ciebie; dowód = „I'm a dog trainer myself… Smart Bark Academy”; CTA = darmowy przegląd obecnej strony. |
 | Darmowy przegląd strony | Nowa oferta na stronie (zatwierdzona): klient wysyła link do strony/FB, Magda odpisuje, co by zmieniła. Bez ceny, bez zobowiązań. |
+| Podział pracy | Claude Code = strona i teksty; Gemini = lejki sprzedażowe (2026-12-20). |
 | Adres strony | Bezpłatna subdomena `business.smartbarkacademy.com` (zamiast płatnej domeny), wskazuje na projekt w Vercel. Do czasu konfiguracji: portfolio-7yt3.vercel.app. |
 | Ceny na stronie | **Nie pokazujemy cen** w portfolio, dopóki Magda ich nie ustali. |
 | Trening | Bez serwera i kont; dane tylko w telefonie; PWA instalowalna; ekran nie gaśnie w trakcie treningu. |
@@ -58,7 +59,8 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 3. [ ] Dodać wyniki w liczbach i opinię klienta (SBA / GMDR) — tylko prawdziwe dane od Magdy.
 4. [ ] Ogłoszenie pilotażu −50% (najpierw ceny).
 5. [ ] Mój Trening: test na telefonie po wersji `trening-v7` (manekin 3D — wydajność, bateria); poprawki wg uwag Magdy. Brak zgłoszonych błędów.
-6. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
+6. [ ] **Lejek sprzedażowy Business Hub — robi Gemini.** Po otrzymaniu wyników: dodać na stronę element lejka (np. darmowy materiał + zapis), bez nowych płatnych narzędzi.
+7. [ ] Mój Trening (opcjonalnie): eksport/import kopii danych do pliku — zabezpieczenie historii przy zmianie telefonu.
 
 ## 6. Pliki i wersje
 | Ścieżka | Rola | Wersja / ostatni commit |
