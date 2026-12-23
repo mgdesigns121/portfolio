@@ -183,7 +183,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .rlist .tag{align-self:flex-start;margin:0}
 .rlist b{font-size:19px;text-transform:uppercase;letter-spacing:.03em}
 .rlist p{margin:0;color:var(--soft);flex:1}
-.rlist .btn{width:100%}
+.rlist .btn{width:100%;text-align:center;padding:8px 18px}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;border-top:4px solid var(--red);padding-top:16px}
@@ -306,7 +306,7 @@ footer{padding:24px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     <div class="real" id="real" hidden>
       <span class="tag live">Live</span>
       <h3>Don't take my word for it. Try it for real.</h3>
-      <p>These run on my own business, SBA-K9, right now. Try one and see what your clients would get.</p>
+      <p>Running on my own business, <span style="white-space:nowrap">SBA-K9</span>, right now. Try it and see exactly what your clients would get.</p>
       <ul class="rlist" id="rlist"></ul>
     </div>
   </div>
@@ -452,7 +452,7 @@ document.getElementById('copy').addEventListener('click',async e=>{const b=e.cur
 
 /* REAL AUTOMATIONS: a card shows only when its link is filled in and the automation is switched on */
 const REAL=[
-  {on:false,url:'https://wa.me/447365537514?text='+encodeURIComponent("Hi Magda, I'm testing your auto-reply"),t:'Instant WhatsApp reply',d:"Send me a WhatsApp message. You'll get an automatic reply straight away, even when I'm out with the dogs.",b:'Send a test message'},
+  {on:true,url:'https://wa.me/447365537514?text='+encodeURIComponent("Hi Magda, I'm testing your auto-reply"),t:'Instant WhatsApp reply',d:"Send me a WhatsApp message. You'll get an automatic reply straight away, even when I'm out with the dogs.",b:'Send a test message'},
   {on:false,url:'',t:'Book a free review call',d:'Pick a time online. The booking confirms itself and lands in my calendar. No back and forth.',b:'Pick a time'},
   {on:false,url:'',t:'Instant email follow-up',d:'Ask for your free website review. A confirmation email arrives within a minute, sent automatically.',b:'Request my review'}
 ].filter(r=>r.on&&r.url);
