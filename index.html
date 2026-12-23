@@ -452,7 +452,7 @@ document.getElementById('copy').addEventListener('click',async e=>{const b=e.cur
 
 /* REAL AUTOMATIONS: a card shows only when its link is filled in and the automation is switched on */
 const REAL=[
-  {on:true,url:'https://wa.me/447365537514?text='+encodeURIComponent("Hi Magda, I'm testing your auto-reply"),t:'Instant WhatsApp reply',d:"Send me a WhatsApp message. You'll get an automatic reply straight away, even when I'm out with the dogs.",b:'Send a test message'},
+  {on:false,url:'https://wa.me/447365537514?text='+encodeURIComponent("Hi Magda, I'm testing your auto-reply"),t:'Instant WhatsApp reply',d:"Send me a WhatsApp message. You'll get an automatic reply straight away, even when I'm out with the dogs.",b:'Send a test message'},
   {on:false,url:'',t:'Book a free review call',d:'Pick a time online. The booking confirms itself and lands in my calendar. No back and forth.',b:'Pick a time'},
   {on:false,url:'',t:'Instant email follow-up',d:'Ask for your free website review. A confirmation email arrives within a minute, sent automatically.',b:'Request my review'}
 ].filter(r=>r.on&&r.url);

@@ -144,4 +144,4 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-20 | Claude Code | 12 prawdziwych zdjęć: hero, Proof, galeria „Real dogs. Real training.” (zgody właścicieli potwierdzone przez Magdę) | `6c9584c` |
 | 2026-12-20 | Claude Code | Publikacja demo + zdjęć do `main` po akceptacji Magdy | `6c9584c` |
 | 2026-12-20 | Claude Code | Blok „Try it for real” (prawdziwe automatyzacje, ukryty do czasu podania linków; gałąź robocza) | `8dd0183` |
-| 2026-12-23 | Claude Code | Włączona karta „Instant WhatsApp reply” (Magda potwierdziła automatyczną odpowiedź; gałąź robocza, do przeglądu) | ten commit |
+| 2026-12-23 | Claude Code | Karta WhatsApp włączona omyłkowo (`d44e774`) i wyłączona: WhatsApp Business dopiero konfigurowany | ten commit |

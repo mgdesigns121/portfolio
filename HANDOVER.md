@@ -20,7 +20,7 @@ Na gałęzi roboczej w `index.html` jest blok `#real` pod demo „See it work”
 
 | # | Automatyzacja | Narzędzie (bezpłatne) | Kto | Stan |
 |---|---|---|---|---|
-| 1 | Natychmiastowa odpowiedź na WhatsApp | WhatsApp Business → Narzędzia firmowe → Wiadomość powitalna + Wiadomość o nieobecności | Magda w telefonie (numer 07365 537514) | ✅ Magda: „mam podłączony” (2026-12-23); karta włączona na gałęzi |
+| 1 | Natychmiastowa odpowiedź na WhatsApp | WhatsApp Business → Narzędzia firmowe → Wiadomość powitalna + Wiadomość o nieobecności | Magda w telefonie (numer 07365 537514) | w toku: Magda założyła WhatsApp Business 2026-12-23, konfiguruje z MAGGIE AI; karta wyłączona (`on:false`) do potwierdzenia testu |
 | 2 | Rezerwacja darmowej rozmowy o stronie z automatycznym potwierdzeniem | Google Calendar → Harmonogram spotkań (appointment schedule), 15–20 min | Magda na komputerze, podaje link | czeka |
 | 3 | Automatyczny e-mail po prośbie o przegląd | Brevo (już używane w SBA) → formularz + automatyzacja „wyślij e-mail po zapisie” | Magda w Brevo, podaje link formularza | opcjonalnie, później |
 
