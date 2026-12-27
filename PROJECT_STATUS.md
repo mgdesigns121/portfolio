@@ -60,6 +60,7 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - [x] Pakiet przekazania: CLAUDE.md, PROJECT_STATUS.md, HANDOVER.md — 2026-12-19
 
 ## 5. Do zrobienia (kolejność wg „Cztery zdania → Kolejność pracy”)
+0. [ ] **Do przeglądu (gałąź `claude/free-check`):** darmowy test `free-check.html` + funkcja `api/check.js` (Vercel → Brevo → e-mail na contact@smartbarkacademy.com). Teksty zatwierdzone przez Magdę 2026-12-27. Wymaga zmiennych w Vercel: `BREVO_API_KEY`, `CHECK_FROM`, `CHECK_TO` (wartości nigdy w repo). Prawdziwa wysyłka jeszcze niesprawdzona. Do `main` dopiero po akceptacji.
 1. [ ] **Do przeglądu (gałąź robocza):** sekcja „See it work” z 3 interaktywnymi demo automatyzacji (auto-odpowiedź 22:14, rezerwacja z zaliczką, przypomnienie) w ramkach telefonów, ikony SVG przy 6 problemach, link „See it work” w menu. Przykładowa firma = koncept Suds & Pups, ceny oznaczone jako przykładowe, nic nie jest wysyłane ani płacone.
 1a. [ ] Prawdziwe zdjęcia (psy/praca SBA) — od Magdy, ze zgodą właścicieli psów (formularz Media Release).
 1b. [ ] **Magda: zabezpieczenia z audytu** (repo prywatne, ochrona starych wdrożeń Vercel) — HANDOVER.md.
@@ -143,3 +144,4 @@ Jeśli Magda udzieli zgody na wydatek, zapisz tu: data, na co, limit kwotowy.
 | 2026-12-20 | Claude Code | Demo automatyzacji „See it work” + ikony problemów (do przeglądu, gałąź robocza) | `54c703f` |
 | 2026-12-20 | Claude Code | 12 prawdziwych zdjęć: hero, Proof, galeria „Real dogs. Real training.” (zgody właścicieli potwierdzone przez Magdę) | `6c9584c` |
 | 2026-12-20 | Claude Code | Publikacja demo + zdjęć do `main` po akceptacji Magdy | `6c9584c` |
+| 2026-12-27 | Claude Code | Darmowy test „free check” (do przeglądu, gałąź `claude/free-check`) | – |

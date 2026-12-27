@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Free 5-minute efficiency check · SBA-K9 Business Hub</title>
+<meta name="description" content="A free 5-minute check for dog trainers, groomers and walkers. Score your admin, see your result straight away and get a first step for each problem area.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--bg2:#161616;--line:#2a2a2a;--edge:#767676;--ink:#fff;--soft:#b4b4b4;--red:#e10600;--red2:#ff3b30}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,8vw,84px)}h2{font-size:clamp(28px,4.4vw,40px)}h3{font-size:24px}
+.red{color:var(--red2)}
+.wrap{max-width:820px;margin:0 auto;padding-inline:20px}
+header{border-bottom:3px solid var(--red)}
+header .wrap{padding-block:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;line-height:1}
+.logo .mark{background:var(--red);padding:4px 8px 3px}
+.logo small{font:800 12px Inter,sans-serif;letter-spacing:.16em;color:var(--soft)}
+.hero{padding-block:clamp(36px,7vw,72px) 28px}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--soft);margin:20px 0 0;max-width:36em}
+form,.result{padding-bottom:72px}
+fieldset{border:0;border-top:2px solid var(--line);margin:0;padding:30px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:18px}legend+*{clear:both}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:grid;gap:7px;align-content:start}
+.f>label,.lab{font-weight:600}
+input,select,textarea{font:inherit}
+.f input:not([type=range]),select,textarea{width:100%;min-height:52px;padding:12px 14px;color:var(--ink);background:var(--bg2);border:2px solid var(--edge);border-radius:0}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bad{border-color:var(--red2)!important}
+.err{color:#ff8a82;font-weight:600;font-size:15px;margin:0}
+.hint{color:var(--soft);font-size:15px;margin:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.hrs{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1.1}
+.rate{display:grid;grid-template-columns:1fr 290px;gap:10px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dots label{position:relative;display:grid;place-items:center;height:50px;border:2px solid var(--edge);font-weight:800;cursor:pointer}
+.dots input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dots label:has(:checked){background:var(--red);border-color:var(--red)}
+.dots label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.rate .err{grid-column:1/-1}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:2px solid var(--edge);font-weight:600;cursor:pointer}
+.tools input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tools label:has(:checked){background:#fff;color:#0b0b0b;border-color:#fff}
+.tools label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;font:800 17px Inter,sans-serif;border:3px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:#b80500}.btn[disabled]{opacity:.6;cursor:default}
+.btn.line{background:none;border-color:#fff}.btn.line:hover{background:#fff;color:#0b0b0b}
+details{border-top:2px solid var(--line);padding:18px 0;color:var(--soft);font-size:16px}
+summary{cursor:pointer;font-weight:600;color:#fff;min-height:32px}
+.trap{position:absolute;left:-9999px}
+.score{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin:28px 0}
+.num{font-family:Anton,Impact,sans-serif;font-size:clamp(96px,20vw,168px);line-height:.95;color:var(--red2)}
+.num small{font-size:.26em;color:var(--soft)}
+.bars{display:grid;gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center}
+.bar{height:14px;background:var(--line)}.bar i{display:block;height:100%;background:var(--red)}
+.fix{border-top:2px solid var(--line);padding:24px 0}.fix p{margin:8px 0 0}
+.next{background:#fff;color:#0b0b0b;padding:28px;margin-top:24px}
+.next p{margin:12px 0 20px}
+.next .msg{margin:14px 0 0;font-weight:600}
+.sent{padding:14px 18px;border:2px solid var(--edge);margin:0}
+.sent.no{border-color:var(--red2)}
+@media(max-width:640px){.two,.score{grid-template-columns:1fr}.rate{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 34px}.bars .bar{grid-column:1/-1;grid-row:2}.btn{width:100%}.score{gap:12px}}
+@media print{header,.next,.noprint{display:none!important}:root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#333;--line:#ccc}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><span class="mark">SBA-K9</span><small>Business Hub</small></a></div></header>
+<main class="wrap">
+
+<section id="start">
+<div class="hero">
+<h1>Where does your admin time <span class="red">really go?</span></h1>
+<p class="lead">A free 5-minute check for people who run a dog business. Answer a few questions and see your result straight away, with a first step for each problem area. No call needed.</p>
+</div>
+<form id="f" novalidate>
+<fieldset><legend><h2>Your business</h2></legend>
+<div class="two">
+<div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required></div>
+<div class="f"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" maxlength="100" required></div>
+<div class="f"><label for="email">Business email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
+<div class="f"><label for="type">Type of dog business</label><select id="type" name="type" required><option value="">Choose one</option><option>Dog trainer</option><option>Behaviourist</option><option>Groomer</option><option>Dog walker</option><option>Pet sitter</option><option>Daycare or boarding</option><option>Rescue</option><option>Other</option></select></div>
+<div class="f"><label for="place">Where are you based?</label><input id="place" name="place" maxlength="80" placeholder="e.g. Lancashire, UK" required></div>
+</div></fieldset>
+
+<fieldset><legend><h2>Your week</h2></legend>
+<div class="f"><label for="hours">Hours a week you spend on admin</label><output class="hrs" id="hv" for="hours">5 hours</output><input id="hours" name="hours" type="range" min="0" max="30" value="5"></div></fieldset>
+
+<fieldset><legend><h2>How hard is each job?</h2></legend>
+<p class="hint">1 = runs smoothly, 5 = a real headache</p>
+<div id="rates"></div></fieldset>
+
+<fieldset><legend><h2>A bit more detail</h2></legend>
+<div class="f"><span class="lab" id="tl">What do you use now? (optional)</span><div class="tools" id="tools" role="group" aria-labelledby="tl"></div></div>
+<div class="f" style="margin-top:24px"><label for="challenge">What is your biggest admin headache?</label><textarea id="challenge" name="challenge" maxlength="800" required aria-describedby="ch"></textarea><p class="hint" id="ch">Please leave out client names, dog records, passwords and card or medical details.</p></div></fieldset>
+
+<fieldset><legend><h2>Get your result</h2></legend>
+<label class="check"><input type="checkbox" name="marketing" id="marketing"><span>Send me occasional SBA-K9 news by email. Optional, and you can stop at any time.</span></label>
+<div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+<p style="margin:22px 0 12px"><button class="btn" id="go">Show my result</button></p>
+<p class="hint">Your answers go to Magdalena at SBA-K9 so she can follow up on your check.</p>
+</fieldset>
+<details><summary>How your details are used</summary>
+<p>Smart Bark Academy (SBA-K9), United Kingdom, is responsible for your data. We use your answers to show your result and to reply to you about this check. News emails are sent only if you tick the box.</p>
+<p>The answers reach us by email through Brevo, and this website is hosted by Vercel. We do not sell your details. To see, correct or delete them, write to <a href="mailto:contact@smartbarkacademy.com">contact@smartbarkacademy.com</a>. You can also complain to the Information Commissioner’s Office (ico.org.uk).</p></details>
+</form>
+</section>
+
+<section id="result" class="result" hidden>
+<div class="hero"><h1 id="rh" tabindex="-1">Your result</h1></div>
+<p class="sent noprint" id="sent" role="status"></p>
+<div class="score"><div class="num"><span id="sc"></span><small>/100</small></div><p class="lead" id="sum" style="margin:0"></p></div>
+<ul class="bars" id="bars"></ul>
+<div style="margin-top:44px"><h2>Start here this week</h2><div id="fixes" style="margin-top:18px"></div></div>
+<p class="hint">The score is a guide worked out from your own answers: 70 points for how hard each job feels and 30 points for weekly admin hours. It is not a promise of savings.</p>
+<p class="noprint"><button class="btn line" id="pr" type="button">Save or print my result</button></p>
+<div class="next"><h2>Want the full picture?</h2>
+<p>In the paid audit I go through how your business runs and send you a personalised written report on what to fix first. No live call needed. I’ll email you what is included and the price before you decide.</p>
+<button class="btn" id="audit" type="button">Send me the audit details</button><p class="msg" id="am" role="status" hidden></p></div>
+</section>
+</main>
+<script>
+const AREAS=[
+['enquiries','Enquiries and follow-up','Write one saved reply that covers your prices, your area and your booking link. Send it the moment a message comes in, then follow up properly at a set time each day.'],
+['records','Client and dog records','Pick one place for every dog and move your next five active clients there. Put the owner, goals and last session on one page. Leave old clients for later.'],
+['bookings','Bookings and travel','Group sessions by area and give each area its own day. Offer clients two set times instead of asking when they are free.'],
+['reports','Reports and training notes','Record a two-minute voice note straight after each session, using the same four headings: goal, what we did, how it went, homework.'],
+['payments','Payments and finances','Ask for payment when the session is booked, not after it. Set aside one fixed half hour a week for receipts and anything still unpaid.']];
+const TOOLS=['WhatsApp','Gmail / Email','Google Calendar','Spreadsheets','Stripe / Bank transfers','Paper / Voice notes'];
+const $=i=>document.getElementById(i), t0=Date.now(); let data;
+$('rates').innerHTML=AREAS.map(([k,l])=>`<div class="rate" role="radiogroup" aria-labelledby="l_${k}" id="r_${k}"><span class="lab" id="l_${k}">${l}</span><div class="dots">${[1,2,3,4,5].map(n=>`<label>${n}<input type="radio" name="${k}" value="${n}" required></label>`).join('')}</div></div>`).join('');
+$('tools').innerHTML=TOOLS.map(t=>`<label>${t}<input type="checkbox" name="tools" value="${t}"></label>`).join('');
+$('hours').oninput=e=>{const h=e.target.value;$('hv').textContent=h+(h=='1'?' hour':h=='30'?'+ hours':' hours')};
+function flag(box,field,msg){const id='e_'+(field.id||field.name);const p=document.createElement('p');p.className='err';p.id=id;p.textContent=msg;box.append(p);field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',[field.id=='challenge'?'ch':'',id].join(' ').trim());if(field.type!='radio')field.classList.add('bad')}
+function check(){
+  document.querySelectorAll('.err').forEach(e=>e.remove());document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.id=='challenge'?e.setAttribute('aria-describedby','ch'):e.removeAttribute('aria-describedby');e.classList.remove('bad')});
+  const M={name:'Please enter your name',business:'Please enter your business name',email:'Please enter an email like you@business.co.uk',type:'Please choose your type of business',place:'Please enter your town or area',challenge:'Please tell us your biggest headache in a few words'};let first;
+  for(const k in M){const f=$(k);if(!f.value.trim()||(k=='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()))){flag(f.parentNode,f,M[k]);if(!first||f.compareDocumentPosition(first)&4)first=f}}
+  for(const[k]of AREAS)if(!document.querySelector(`[name=${k}]:checked`)){const f=document.querySelector(`[name=${k}]`);flag($('r_'+k),f,'Please choose 1 to 5');if(!first||f.compareDocumentPosition(first)&4)first=f}
+  if(first)first.focus();return !first}
+function scoreOf(d){const a=AREAS.reduce((s,[k])=>s+d.ratings[k],0)/AREAS.length;return Math.round(100-(a-1)/4*70-Math.min(d.hours,20)/20*30)}
+async function send(body){const r=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0}
+$('f').onsubmit=async e=>{e.preventDefault();if(!check())return;
+  const F=new FormData($('f')),g=k=>String(F.get(k)||'').trim();
+  data={name:g('name'),business:g('business'),email:g('email'),type:g('type'),place:g('place'),hours:+g('hours'),challenge:g('challenge'),tools:F.getAll('tools'),marketing:$('marketing').checked,website:g('website'),ms:Date.now()-t0,ratings:Object.fromEntries(AREAS.map(([k])=>[k,+g(k)]))};
+  $('go').disabled=true;$('go').textContent='Working it out…';let ok=true;try{await send({...data,kind:'check'})}catch{ok=false}
+  show(ok);$('go').disabled=false;$('go').textContent='Show my result'};
+function show(ok){
+  const s=scoreOf(data),R=AREAS.map(([k,l,t])=>({l,t,v:data.ratings[k]})),top=[...R].sort((a,b)=>b.v-a.v),need=top.filter(x=>x.v>=3).slice(0,2);
+  $('sc').textContent=s;const yr=data.hours*48;
+  $('sum').textContent=(need.length?`Your biggest pressure ${need.length>1?'points are':'point is'} ${need.map(x=>x.l.toLowerCase()).join(', and ')}. `:'Your admin is in good shape. ')+(yr?`${data.hours}${data.hours==30?' or more':''} hour${data.hours==1?'':'s'} a week adds up to about ${yr} hours over 48 working weeks.`:'');
+  $('bars').innerHTML=R.map(x=>`<li><span>${x.l}</span><span class="bar"><i style="width:${x.v*20}%"></i></span><b>${x.v}/5</b></li>`).join('');
+  $('fixes').innerHTML=(need.length?need:top.slice(0,1)).map(x=>`<div class="fix"><h3>${x.l}</h3><p>${x.t}</p></div>`).join('');
+  $('sent').className='sent noprint'+(ok?'':' no');
+  $('sent').textContent=ok?'Your answers have been sent to Magdalena.':'Here is your result, but your answers did not reach us. Please email contact@smartbarkacademy.com if you would like a reply.';
+  $('start').hidden=true;$('result').hidden=false;scrollTo(0,0);$('rh').focus({preventScroll:true})}
+$('audit').onclick=async()=>{const b=$('audit'),m=$('am');b.disabled=true;m.hidden=false;m.textContent='Sending…';
+  try{await send({...data,ms:Date.now()-t0,kind:'audit'});m.textContent=`Request sent. Magdalena will email the details to ${data.email}.`}catch{b.disabled=false;m.textContent='That did not go through. Please try again, or email contact@smartbarkacademy.com.'}};
+$('pr').onclick=()=>print();
+</script>
+</body></html>
