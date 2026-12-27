@@ -15,6 +15,12 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
+**Faza: darmowy test „free check”, DO PRZEGLĄDU (gałąź `claude/free-check`, 2026-12-27).** Żywa strona bez zmian.
+1. Magda: potwierdzony nadawca i klucz API w Brevo, potem w Vercel (projekt `portfolio-7yt3`) zmienne `BREVO_API_KEY` (Secret), `CHECK_FROM`, `CHECK_TO`. Klucz nigdy w repo ani w czacie.
+2. Nowe wdrożenie podglądu i prawdziwe zgłoszenie próbne z danymi testowymi (jeszcze niesprawdzone).
+3. Po akceptacji Magdy: `main`. Do ustalenia: link do testu na stronie głównej, cena i zakres audytu, czas przechowywania zgłoszeń.
+4. Brevo może po okresie nauki blokować nieznane adresy IP, a adresy Vercel się zmieniają: sprawdzić Settings → Security → Authorized IPs.
+
 **Faza: grafiki i demo automatyzacji — ✅ OPUBLIKOWANA w `main` (2026-12-20, zgoda Magdy).**
 - Na żywej stronie: demo „See it work” (3 telefony), ikony problemów, 12 prawdziwych zdjęć (hero, Proof, galeria „Real dogs. Real training.”). Magda potwierdziła zgodę właścicieli wszystkich psów na zdjęciach.
 1. Magda sprawdza business.smartbarkacademy.com na telefonie (Vercel wdraża `main` automatycznie w ok. 1 min).
