@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — stan projektu
 
-Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (zsynchronizowana z `main` 2026-12-19; nowa strona jest w `main`)
+Ostatnia aktualizacja: **2026-12-30** (przekierowanie strony głównej na https://xinautomate.smartbarkacademy.com, patrz początek CLAUDE.md) · poprzednia: 2026-12-20 · agent: Claude Code · gałąź: `claude/upbeat-knuth-9bghnp` (zsynchronizowana z `main` 2026-12-19; nowa strona jest w `main`)
 
 ## 1. Cel
 **Portfolio MG Designs** — zdobyć pierwszych płacących klientów na strony www (i w dalszej kolejności rezerwacje/automatyzacje) wśród małych firm psich w UK: trenerów, groomerów, dog walkerów, sitterów, daycare, boardingu i schronisk. Strona ma pokazać realne realizacje i prowadzić do kontaktu (e-mail / WhatsApp).
@@ -35,6 +35,8 @@ Ostatnia aktualizacja: **2026-12-20** · agent: Claude Code · gałąź: `claude
 - Odniesienie z SBA (nie dotyczy MG Designs): ocena behawioralna £75.
 
 ## 4. Zakończone
+- [x] **2026-12-30 (zgoda Magdy):** nowa strona XinAutomate K9 na Netlify; `/` w tym repo przekierowuje na nią przez `vercel.json`. `/trening/` bez zmian.
+
 **Portfolio**
 - [x] Strona portfolio (EN) z 3 realizacjami, sekcjami usług i kontaktem — `9d5d29d`
 - [x] Zrzuty ekranu realizacji (`smartbark.jpg`, `gmdr.jpg`, `suds.jpg`) i `thumb.png`

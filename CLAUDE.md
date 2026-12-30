@@ -3,6 +3,11 @@
 Czytaj w tej kolejności: **CLAUDE.md** (zasady) → **PROJECT_STATUS.md** (stan) → **HANDOVER.md** (następny krok).
 Po każdej zakończonej fazie zaktualizuj PROJECT_STATUS.md i HANDOVER.md (patrz „Protokół zmiany agenta” na dole).
 
+## Zmiana z 2026-12-30: strona sprzedażowa jest gdzie indziej
+- Marka oferty dla dog business to teraz **XinAutomate K9** (by Smart Bark Academy). Jej strona działa na **https://xinautomate.smartbarkacademy.com** (Netlify, projekt `xinautomatek9`), a źródło jest w osobnym, prywatnym repozytorium. Nie odtwarzaj jej tutaj.
+- `vercel.json` przekierowuje `/` i `/index.html` na nowy adres (tymczasowo, bez `permanent`). `index.html` i zdjęcia zostają w repo jako stara wersja; opis „SBA-K9 Business Hub” poniżej dotyczy tej starej wersji.
+- **`/trening/` zostaje na Vercelu pod dotychczasowym adresem.** Dane treningów są przypisane do adresu strony, więc nie przekierowuj tej ścieżki i nie odpinaj domeny `business.smartbarkacademy.com` od Vercela.
+
 ## Właścicielka i projekt
 - Magdalena (Magda / Maggie) Zając, marka **SBA-K9** (dawniej też MG Designs). Trenerka psów (Smart Bark Academy, Bolton UK), projektuje strony i automatyzacje dla małych firm z branży psiej.
 - Repozytorium `mgdesigns121/portfolio` zawiera dwie niezależne rzeczy:

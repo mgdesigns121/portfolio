@@ -15,6 +15,8 @@ Zasady stałe: `CLAUDE.md`. Pełny stan: `PROJECT_STATUS.md`.
 - Wcześniejszy podział z Gemini (lejki) jest nieaktualny — lejki robi MAGGIE AI.
 
 ## Dokładny następny krok
+**2026-12-30: strona sprzedażowa przeniesiona na https://xinautomate.smartbarkacademy.com (Netlify, marka XinAutomate K9).** To repo przekierowuje `/` na nowy adres i nadal udostępnia `/trening/`. Zmiany strony sprzedażowej robi się w prywatnym repozytorium. Cofnięcie przekierowania: usuń `vercel.json`. Poniżej zapis wcześniejszej fazy.
+
 **Faza: grafiki i demo automatyzacji — ✅ OPUBLIKOWANA w `main` (2026-12-20, zgoda Magdy).**
 - Na żywej stronie: demo „See it work” (3 telefony), ikony problemów, 12 prawdziwych zdjęć (hero, Proof, galeria „Real dogs. Real training.”). Magda potwierdziła zgodę właścicieli wszystkich psów na zdjęciach.
 1. Magda sprawdza business.smartbarkacademy.com na telefonie (Vercel wdraża `main` automatycznie w ok. 1 min).
